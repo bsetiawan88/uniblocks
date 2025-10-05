@@ -1,0 +1,136 @@
+/* Video playlist. Themable values are --uniblocks-* custom properties. */
+/* Specificity: themes style the images, buttons and lists of their content with rules such as `.content button:hover`
+	(0,2,1); the parts below are written with two of the component's own classes (0,2,0), the hover and focus states with three. */
+.uniblocks-video-playlist {
+	display: grid;
+	grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+	gap: 1rem;
+}
+
+.uniblocks-video-playlist .uniblocks-video-playlist__stage {
+	position: relative;
+	aspect-ratio: 16 / 9;
+	overflow: hidden;
+	border-radius: var(--uniblocks-radius, 0);
+	background: var(--uniblocks-video-bg, #000);
+}
+
+.uniblocks-video-playlist .uniblocks-video-playlist__player {
+	display: block;
+	width: 100%;
+	max-width: none;
+	height: 100%;
+	border: 0;
+}
+
+.uniblocks-video-playlist .uniblocks-video-playlist__play,
+.uniblocks-video-playlist .uniblocks-video-playlist__play:is(:hover, :focus) {
+	border: 0;
+	background: var(--uniblocks-video-plate, #3f3f46);
+	box-shadow: none;
+	color: var(--uniblocks-video-play-color, #fff);
+}
+
+.uniblocks-video-playlist .uniblocks-video-playlist__play {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	place-items: center;
+	width: 100%;
+	min-width: 0;
+	height: 100%;
+	min-height: 0;
+	margin: 0;
+	padding: 0;
+	border-radius: 0;
+	cursor: pointer;
+}
+
+.uniblocks-video-playlist .uniblocks-video-playlist__poster {
+	grid-area: 1 / 1;
+	width: 100%;
+	max-width: none;
+	height: 100%;
+	border-radius: 0;
+	object-fit: cover;
+}
+
+.uniblocks-video-playlist .uniblocks-video-playlist__plate {
+	grid-area: 1 / 1;
+	align-self: end;
+	padding: 1em;
+	font-weight: 600;
+}
+
+.uniblocks-video-playlist .uniblocks-video-playlist__icon {
+	box-sizing: content-box;
+	grid-area: 1 / 1;
+	width: 1.75em;
+	height: 1.75em;
+	padding: 1.125em;
+	border-radius: 50%;
+	background: var(--uniblocks-accent, rgb(0 0 0 / 0.7));
+	fill: currentColor;
+}
+
+.uniblocks-video-playlist .uniblocks-video-playlist__play:focus-visible {
+	outline: 0;
+}
+
+.uniblocks-video-playlist .uniblocks-video-playlist__play:focus-visible .uniblocks-video-playlist__icon {
+	box-shadow: 0 0 0 3px #000, 0 0 0 6px #fff;
+}
+
+.uniblocks-video-playlist .uniblocks-video-playlist__list {
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+	max-height: 24rem;
+	margin: 0;
+	padding: 0;
+	overflow: auto;
+	list-style: none;
+}
+
+.uniblocks-video-playlist .uniblocks-video-playlist__item,
+.uniblocks-video-playlist .uniblocks-video-playlist__item:is(:hover, :focus) {
+	box-shadow: none;
+	color: inherit;
+}
+
+.uniblocks-video-playlist .uniblocks-video-playlist__item {
+	display: flex;
+	justify-content: space-between;
+	gap: 0.75em;
+	width: 100%;
+	margin: 0;
+	padding: 0.6em 0.75em;
+	border: 0;
+	border-inline-start: 3px solid transparent;
+	border-radius: 0;
+	background: var(--uniblocks-video-playlist-bg, #f4f4f5);
+	font: inherit;
+	text-align: start;
+	cursor: pointer;
+}
+
+.uniblocks-video-playlist .uniblocks-video-playlist__item[aria-current] {
+	border-inline-start-color: var(--uniblocks-accent, currentColor);
+	font-weight: 600;
+}
+
+.uniblocks-video-playlist .uniblocks-video-playlist__item:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: -2px;
+}
+
+.uniblocks-video-playlist .uniblocks-video-playlist__duration {
+	flex: none;
+	opacity: 0.7;
+}
+
+@media (max-width: 640px) {
+	.uniblocks-video-playlist {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}

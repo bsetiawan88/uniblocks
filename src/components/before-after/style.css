@@ -1,0 +1,84 @@
+/* Before / after. The reveal position is the --uniblocks-before-after-position custom property. */
+.uniblocks-before-after {
+	position: relative;
+	overflow: hidden;
+	line-height: 0;
+	--uniblocks-before-after-position: 50%;
+}
+
+.uniblocks-before-after img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+.uniblocks-before-after__after {
+	position: absolute;
+	inset: 0;
+	height: 100%;
+	object-fit: cover;
+	clip-path: inset(0 0 0 var(--uniblocks-before-after-position));
+}
+
+.uniblocks-before-after--vertical .uniblocks-before-after__after {
+	clip-path: inset(var(--uniblocks-before-after-position) 0 0 0);
+}
+
+.uniblocks-before-after__handle {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: var(--uniblocks-before-after-position);
+	width: 3px;
+	margin-left: -1.5px;
+	background: var(--uniblocks-accent, #fff);
+	box-shadow: 0 0 4px rgba(0, 0, 0, 0.5);
+	pointer-events: none;
+}
+
+.uniblocks-before-after--vertical .uniblocks-before-after__handle {
+	inset: var(--uniblocks-before-after-position) 0 auto;
+	width: auto;
+	height: 3px;
+	margin: -1.5px 0 0;
+}
+
+.uniblocks-before-after__range {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	opacity: 0;
+	cursor: ew-resize;
+}
+
+.uniblocks-before-after--vertical .uniblocks-before-after__range {
+	writing-mode: vertical-lr;
+	cursor: ns-resize;
+}
+
+.uniblocks-before-after:has(:focus-visible) .uniblocks-before-after__handle {
+	outline: 2px solid var(--uniblocks-accent, #fff);
+	outline-offset: 2px;
+}
+
+.uniblocks-before-after__label {
+	position: absolute;
+	bottom: 0.5rem;
+	padding: 0.2rem 0.6rem;
+	border-radius: 4px;
+	background: rgba(0, 0, 0, 0.6);
+	color: #fff;
+	font-size: 0.85rem;
+	line-height: 1.4;
+	pointer-events: none;
+}
+
+.uniblocks-before-after__label--before {
+	left: 0.5rem;
+}
+
+.uniblocks-before-after__label--after {
+	right: 0.5rem;
+}

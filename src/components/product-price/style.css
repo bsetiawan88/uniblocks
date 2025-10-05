@@ -1,0 +1,9 @@
+/* Product price. The size is a --uniblocks-* custom property; colour comes from WooCommerce and the theme. */
+.uniblocks-product-price--left { text-align: left; }
+.uniblocks-product-price--center { text-align: center; }
+.uniblocks-product-price--right { text-align: right; }
+
+.uniblocks-product-price .price {
+	margin: 0;
+	font-size: var(--uniblocks-product-price-size, inherit);
+}

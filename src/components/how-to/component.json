@@ -1,0 +1,65 @@
+{
+	"name": "how-to",
+	"title": "How-to",
+	"description": "Step-by-step instructions with supplies, tools and images.",
+	"category": "content",
+	"icon": "list-ordered",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"title": { "type": "text", "label": "Title", "default": "How to brew pour-over coffee" },
+		"titleTag": {
+			"type": "select",
+			"label": "Title HTML tag",
+			"options": { "h2": "H2", "h3": "H3", "h4": "H4", "h5": "H5", "h6": "H6", "div": "div" },
+			"default": "h3"
+		},
+		"summary": { "type": "richtext", "label": "Description", "default": "A clean, bright cup in about four minutes." },
+		"suppliesLabel": { "type": "text", "label": "Heading of the supplies", "default": "Supplies" },
+		"supplies": {
+			"type": "repeater",
+			"label": "Supplies",
+			"titleField": "text",
+			"fields": {
+				"text": { "type": "text", "label": "Supply", "default": "" }
+			},
+			"default": [
+				{ "text": "20 g ground coffee" },
+				{ "text": "320 ml hot water" },
+				{ "text": "Paper filter" }
+			]
+		},
+		"toolsLabel": { "type": "text", "label": "Heading of the tools", "default": "Tools" },
+		"tools": {
+			"type": "repeater",
+			"label": "Tools",
+			"titleField": "text",
+			"fields": {
+				"text": { "type": "text", "label": "Tool", "default": "" }
+			},
+			"default": [
+				{ "text": "Dripper" },
+				{ "text": "Kettle" },
+				{ "text": "Scale" }
+			]
+		},
+		"steps": {
+			"type": "repeater",
+			"label": "Steps",
+			"titleField": "title",
+			"fields": {
+				"title": { "type": "text", "label": "Name", "default": "Step" },
+				"text": { "type": "richtext", "label": "Text", "default": "" },
+				"image": { "type": "image", "label": "Image" }
+			},
+			"default": [
+				{ "title": "Rinse the filter", "text": "Set the filter in the dripper and rinse it with hot water." },
+				{ "title": "Add the coffee", "text": "Add the ground coffee and level it with a gentle shake." },
+				{ "title": "Pour the water", "text": "Pour in slow circles until the scale shows 320 g, then let it drip through." }
+			]
+		},
+		"accentColor": { "type": "color", "label": "Step number color", "default": "", "cssVar": "--uniblocks-accent" },
+		"gap": { "type": "number", "label": "Gap between steps", "unit": "px", "min": 0, "max": 200, "step": 1, "cssVar": "--uniblocks-how-to-gap" }
+	}
+}

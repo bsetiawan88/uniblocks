@@ -1,0 +1,153 @@
+/* Elementor editor: the "Import template" dialog (assets/js/elementor-layouts.js). */
+.uniblocks-layouts {
+	position: fixed;
+	inset: 0;
+	width: min(960px, 90vw);
+	height: fit-content;
+	max-height: 85vh;
+	margin: auto;
+	padding: 20px;
+	overflow: auto;
+	border: 0;
+	border-radius: 8px;
+	background: #fff;
+	color: #1f2124;
+	font-size: 13px;
+	line-height: 1.4;
+}
+
+.uniblocks-layouts::backdrop {
+	background: rgb(0 0 0 / 50%);
+}
+
+.uniblocks-layouts header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 12px;
+}
+
+.uniblocks-layouts h2 {
+	margin: 0;
+	font-size: 18px;
+	color: inherit;
+}
+
+.uniblocks-layouts__close {
+	color: inherit;
+	border: 0;
+	background: none;
+	font-size: 18px;
+	cursor: pointer;
+}
+
+.uniblocks-layouts__search {
+	width: 100%;
+	padding: 8px 10px;
+	border: 1px solid #d5d8dc;
+	border-radius: 4px;
+	background: #fff;
+	color: inherit;
+}
+
+.uniblocks-layouts__error {
+	margin: 8px 0 0;
+	color: #b32d2e;
+}
+
+.uniblocks-layouts__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+	gap: 16px;
+	margin-top: 16px;
+}
+
+.uniblocks-layouts.is-busy .uniblocks-layouts__grid {
+	opacity: 0.5;
+	pointer-events: none;
+	cursor: wait;
+}
+
+.uniblocks-layouts__card {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 0 0 8px;
+	border: 1px solid #d5d8dc;
+	border-radius: 4px;
+	background: #fff;
+	color: inherit;
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+	overflow: hidden;
+}
+
+.uniblocks-layouts__card[hidden] {
+	display: none;
+}
+
+.uniblocks-layouts__card:hover,
+.uniblocks-layouts__card:focus-visible {
+	border-color: #93003f;
+}
+
+.uniblocks-layouts__card img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
+	object-position: top;
+}
+
+.uniblocks-layouts__card span,
+.uniblocks-layouts__card small {
+	padding: 0 8px;
+}
+
+.uniblocks-layouts__card span {
+	font-weight: 600;
+}
+
+.uniblocks-layouts__card small {
+	color: #69727d;
+	text-transform: capitalize;
+}
+
+/* The replace or append choice on a page with content, Beaver Builder's template actions: stacked buttons, Cancel primary. */
+.uniblocks-layouts--choice {
+	width: min(360px, 90vw);
+}
+
+.uniblocks-layouts--choice form {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.uniblocks-layouts--choice h2 {
+	margin-bottom: 8px;
+	text-align: center;
+}
+
+.uniblocks-layouts__action {
+	padding: 10px 16px;
+	border: 1px solid #d5d8dc;
+	border-radius: 4px;
+	background: #fff;
+	color: inherit;
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.uniblocks-layouts__action:hover,
+.uniblocks-layouts__action:focus-visible {
+	border-color: #93003f;
+}
+
+.uniblocks-layouts__action.is-primary {
+	border-color: #93003f;
+	background: #93003f;
+	color: #fff;
+}

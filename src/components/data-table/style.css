@@ -1,0 +1,73 @@
+/* Data table: a scrolling wrapper keeps wide tables inside narrow screens. */
+.uniblocks-data-table__scroll {
+	overflow-x: auto;
+}
+
+.uniblocks-data-table__table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.uniblocks-data-table__table caption {
+	padding: 0.5rem 0;
+	font-weight: 600;
+	text-align: start;
+}
+
+.uniblocks-data-table__table th,
+.uniblocks-data-table__table td {
+	padding: 0.5rem 0.75rem;
+	border-bottom: 1px solid rgb(128 128 128 / 0.3);
+	text-align: start;
+}
+
+.uniblocks-data-table__table thead th {
+	border-bottom: 2px solid var(--uniblocks-accent, currentColor);
+}
+
+.uniblocks-data-table.is-striped tbody tr:nth-child(even) {
+	background: rgb(128 128 128 / 0.1);
+}
+
+.uniblocks-data-table__sort {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.uniblocks-data-table__sort::after {
+	content: " \2195";
+	opacity: 0.4;
+}
+
+[aria-sort="ascending"] > .uniblocks-data-table__sort::after {
+	content: " \2191";
+	opacity: 1;
+}
+
+[aria-sort="descending"] > .uniblocks-data-table__sort::after {
+	content: " \2193";
+	opacity: 1;
+}
+
+.uniblocks-data-table__sort:focus-visible,
+.uniblocks-data-table__search:focus-visible {
+	outline: 2px solid var(--uniblocks-accent, currentColor);
+	outline-offset: 2px;
+}
+
+.uniblocks-data-table__search {
+	max-width: 100%;
+	margin-bottom: 0.5rem;
+	padding: 0.4rem 0.6rem;
+}
+
+.uniblocks-data-table__count {
+	margin-inline-start: 0.75rem;
+	font-size: 0.875rem;
+	opacity: 0.7;
+}

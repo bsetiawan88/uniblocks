@@ -1,0 +1,333 @@
+/* Icon list. Themable values are --uniblocks-* custom properties; font and text colour come from the theme. */
+/* Specificity: themes and page builders style every list, list item and link of their content with rules such as
+	`.content ul` (one class and one element: 0,1,1), which beat a single class (0,1,0). The rules that remove the
+	list markers and indents and the rules of the link are therefore written with two of the component's own classes
+	(0,2,0); the other rules keep one class. */
+/* The root is the list. Its top margin is cleared with one class only: that beats the list margin of a browser
+	or of a bare `ul` rule without outweighing the gap a layout puts above its children. The other margins, which
+	no layout needs, are cleared with two classes. */
+.uniblocks-icon-list {
+	display: flex;
+	flex-direction: column;
+	gap: var(--uniblocks-icon-list-gap, var(--uniblocks-space, 0.5rem));
+	margin-top: 0;
+}
+
+.uniblocks-icon-list.uniblocks-icon-list--vertical,
+.uniblocks-icon-list.uniblocks-icon-list--inline {
+	margin-right: 0;
+	margin-bottom: 0;
+	margin-left: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* Inline items share a row and wrap to the next one. */
+.uniblocks-icon-list--inline {
+	flex-flow: row wrap;
+	column-gap: var(--uniblocks-icon-list-gap, 1.5rem);
+}
+
+.uniblocks-icon-list .uniblocks-icon-list__item {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* A theme may draw its bullets as pseudo-elements. */
+.uniblocks-icon-list .uniblocks-icon-list__item::before {
+	content: none;
+}
+
+/* A row is the icon and the text side by side; in a linked row the link is that row. */
+.uniblocks-icon-list .uniblocks-icon-list__item,
+.uniblocks-icon-list .uniblocks-icon-list__link {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--uniblocks-icon-list-icon-gap, 0.5em);
+	min-width: 0;
+}
+
+.uniblocks-icon-list .uniblocks-icon-list__link {
+	color: inherit;
+	text-decoration: none;
+}
+
+.uniblocks-icon-list .uniblocks-icon-list__link:hover,
+.uniblocks-icon-list .uniblocks-icon-list__link:focus-visible {
+	text-decoration: underline;
+}
+
+.uniblocks-icon-list .uniblocks-icon-list__link:focus-visible {
+	outline: 2px solid var(--uniblocks-accent, currentColor);
+	outline-offset: 2px;
+}
+
+/* The icon is centred on the first line of the text: the smaller of the two, the icon or the line, is pushed
+	down by half of the difference. The icon keeps the font size of the text, so that its `1lh` is the line of the text. */
+.uniblocks-icon-list__icon {
+	flex: none;
+	width: var(--uniblocks-icon-list-icon-size, 1em);
+	height: var(--uniblocks-icon-list-icon-size, 1em);
+	margin-top: max(0px, (1lh - var(--uniblocks-icon-list-icon-size, 1em)) / 2);
+	color: var(--uniblocks-accent, currentColor);
+}
+
+.uniblocks-icon-list__text {
+	min-width: 0;
+	margin-top: max(0px, (var(--uniblocks-icon-list-icon-size, 1em) - 1lh) / 2);
+	overflow-wrap: anywhere;
+}
+
+/* Divider: a line after every item but the last, one gap away from the items on both of its sides. */
+.uniblocks-icon-list--vertical.uniblocks-icon-list--divider .uniblocks-icon-list__item:not(:last-child) {
+	padding-bottom: var(--uniblocks-icon-list-gap, var(--uniblocks-space, 0.5rem));
+	border-bottom: 1px solid var(--uniblocks-border, rgba(128, 128, 128, 0.4));
+}
+
+.uniblocks-icon-list--inline.uniblocks-icon-list--divider .uniblocks-icon-list__item:not(:last-child) {
+	padding-inline-end: var(--uniblocks-icon-list-gap, 1.5rem);
+	border-inline-end: 1px solid var(--uniblocks-border, rgba(128, 128, 128, 0.4));
+}
+
+/* Card variants: the root becomes a grid whose column count comes from its --cols-<n> class. The list keeps the flex column above. */
+.uniblocks-icon-list.uniblocks-icon-list--cards,
+.uniblocks-icon-list.uniblocks-icon-list--mini,
+.uniblocks-icon-list.uniblocks-icon-list--fancy,
+.uniblocks-icon-list.uniblocks-icon-list--compact,
+.uniblocks-icon-list.uniblocks-icon-list--badge {
+	display: grid;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.uniblocks-icon-list--cols-1 {
+	grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+.uniblocks-icon-list--cols-2 {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.uniblocks-icon-list--cols-3 {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.uniblocks-icon-list--cols-4 {
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* The card title sits on its own line; the paragraphs of a description lose the margins of the theme. */
+.uniblocks-icon-list .uniblocks-icon-list__title {
+	display: block;
+}
+
+.uniblocks-icon-list .uniblocks-icon-list__description > * {
+	margin: 0;
+}
+
+/* Cards: the info-box card look, with a circled icon above the title. */
+.uniblocks-icon-list--cards .uniblocks-icon-list__item {
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 24px;
+	padding: 50px;
+	border-radius: 24px;
+	background: #FAFAFA;
+}
+
+.uniblocks-icon-list--cards .uniblocks-icon-list__link {
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 24px;
+}
+
+.uniblocks-icon-list--cards .uniblocks-icon-list__icon--circle {
+	width: 36px;
+	height: 36px;
+	font-size: 36px;
+	margin-top: 0;
+	padding: 16px;
+	border-radius: 999px;
+	box-sizing: content-box;
+	background: #5EA977;
+	color: #fff;
+}
+
+.uniblocks-icon-list--cards .uniblocks-icon-list__title,
+.uniblocks-icon-list--mini .uniblocks-icon-list__title {
+	color: #1D1D1D;
+	font-size: 24px;
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+.uniblocks-icon-list--cards .uniblocks-icon-list__description,
+.uniblocks-icon-list--mini .uniblocks-icon-list__description {
+	color: #464646;
+	font-size: 16px;
+	line-height: 1.7;
+}
+
+/* Mini: the same card on white, with a smaller icon. */
+.uniblocks-icon-list--mini .uniblocks-icon-list__item {
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 12px;
+	padding: 24px;
+	border-radius: 24px;
+	background: #FFFFFF;
+}
+
+.uniblocks-icon-list--mini .uniblocks-icon-list__link {
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 12px;
+}
+
+.uniblocks-icon-list--mini .uniblocks-icon-list__icon--circle {
+	width: 40px;
+	height: 40px;
+	font-size: 40px;
+	margin-top: 0;
+	padding: 12px;
+	border-radius: 999px;
+	box-sizing: content-box;
+	background: #5EA977;
+	color: #fff;
+}
+
+/* Fancy: a soft panel, a dark plain icon and a description set off from the title. */
+.uniblocks-icon-list--fancy {
+	gap: 24px;
+}
+
+.uniblocks-icon-list--fancy .uniblocks-icon-list__item {
+	display: block;
+	padding: 40px;
+	border-radius: 12px;
+	background: #FAFAFA;
+}
+
+.uniblocks-icon-list--fancy .uniblocks-icon-list__link {
+	display: block;
+}
+
+.uniblocks-icon-list--fancy .uniblocks-icon-list__icon {
+	display: block;
+	margin: 0 0 16px;
+	color: #242424;
+}
+
+.uniblocks-icon-list--fancy .uniblocks-icon-list__title {
+	color: #1D1D1D;
+}
+
+.uniblocks-icon-list--fancy .uniblocks-icon-list__description {
+	margin-top: 13px;
+	color: #464646;
+	font-size: 16px;
+	line-height: 1.7;
+}
+
+/* Compact: a dark badge beside the title and the description. */
+.uniblocks-icon-list--compact {
+	gap: 20px;
+}
+
+.uniblocks-icon-list--compact .uniblocks-icon-list__item {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	align-items: start;
+	background: #FFFFFF;
+}
+
+.uniblocks-icon-list--compact .uniblocks-icon-list__link {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	align-items: start;
+}
+
+.uniblocks-icon-list--compact .uniblocks-icon-list__icon--circle {
+	grid-column: 1;
+	grid-row: 1 / span 2;
+	width: 14px;
+	height: 14px;
+	font-size: 14px;
+	margin: 0 16px 0 0;
+	padding: 6px;
+	border-radius: 999px;
+	box-sizing: content-box;
+	background: #242424;
+	color: #fff;
+}
+
+.uniblocks-icon-list--compact .uniblocks-icon-list__title {
+	grid-column: 2;
+	color: #464646;
+	font-size: 16px;
+	font-weight: 600;
+}
+
+.uniblocks-icon-list--compact .uniblocks-icon-list__description {
+	grid-column: 2;
+	color: #464646;
+	font-size: 16px;
+	line-height: 1.7;
+}
+
+/* Badge (R35): the icon in a tinted circle beside a bold title and a smaller description, on no panel. */
+.uniblocks-icon-list--badge {
+	gap: 18px;
+}
+
+.uniblocks-icon-list--badge .uniblocks-icon-list__item,
+.uniblocks-icon-list--badge .uniblocks-icon-list__link {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	column-gap: 14px;
+	align-items: center;
+}
+
+.uniblocks-icon-list--badge .uniblocks-icon-list__icon--circle {
+	grid-row: 1 / span 2;
+	width: 1em;
+	height: 1em;
+	margin: 0;
+	padding: 0.625em;
+	font-size: var(--uniblocks-icon-list-icon-size, 24px);
+	border-radius: 999px;
+	box-sizing: content-box;
+	background: var(--uniblocks-icon-list-badge, color-mix(in srgb, var(--uniblocks-accent, currentColor) 10%, transparent));
+	color: var(--uniblocks-accent, currentColor);
+}
+
+.uniblocks-icon-list--badge .uniblocks-icon-list__title {
+	align-self: end;
+	color: var(--uniblocks-icon-list-title-color, inherit);
+	font-size: 0.98rem;
+	font-weight: 700;
+	line-height: 1.5;
+}
+
+.uniblocks-icon-list--badge .uniblocks-icon-list__description {
+	align-self: start;
+	grid-column: 2;
+	color: var(--uniblocks-icon-list-description-color, inherit);
+	font-size: 0.86rem;
+	font-weight: 400;
+	line-height: 1.6;
+}
+
+/* A phone (the layouts' mobile breakpoint) packs the badge closer, as the template's two-up benefits do. */
+@media (max-width: 767px) {
+	.uniblocks-icon-list--badge .uniblocks-icon-list__item,
+	.uniblocks-icon-list--badge .uniblocks-icon-list__link {
+		column-gap: 8px;
+	}
+
+	.uniblocks-icon-list--badge .uniblocks-icon-list__title {
+		font-size: 0.92rem;
+	}
+}

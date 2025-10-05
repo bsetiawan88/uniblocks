@@ -1,0 +1,14 @@
+{
+	"name": "product-gallery",
+	"title": "Product Gallery",
+	"description": "The image gallery of a WooCommerce product, with zoom, slider and lightbox.",
+	"category": "store",
+	"plugin": "woocommerce",
+	"icon": "images",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"product": { "type": "product", "label": "Product" }
+	}
+}

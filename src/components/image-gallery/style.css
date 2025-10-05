@@ -1,0 +1,60 @@
+/* Image gallery. Themable values are --uniblocks-* custom properties. */
+.uniblocks-image-gallery {
+	--uniblocks-image-gallery-columns: 3;
+	--uniblocks-image-gallery-gap: 8px;
+	display: grid;
+	grid-template-columns: repeat(var(--uniblocks-image-gallery-columns), 1fr);
+	gap: var(--uniblocks-image-gallery-gap);
+}
+
+.uniblocks-image-gallery__item {
+	display: block;
+	min-width: 0;
+}
+
+.uniblocks-image-gallery img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+.uniblocks-image-gallery--grid img {
+	aspect-ratio: 1;
+	object-fit: cover;
+}
+
+.uniblocks-image-gallery--masonry {
+	display: block;
+	column-count: var(--uniblocks-image-gallery-columns);
+	column-gap: var(--uniblocks-image-gallery-gap);
+}
+
+.uniblocks-image-gallery--masonry .uniblocks-image-gallery__item {
+	margin-bottom: var(--uniblocks-image-gallery-gap);
+	break-inside: avoid;
+}
+
+.uniblocks-image-gallery--justified {
+	display: flex;
+	flex-wrap: wrap;
+}
+
+.uniblocks-image-gallery--justified .uniblocks-image-gallery__item {
+	flex: 1 1 calc(100% / var(--uniblocks-image-gallery-columns) - var(--uniblocks-image-gallery-gap));
+}
+
+.uniblocks-image-gallery--justified img {
+	height: 12rem;
+	object-fit: cover;
+}
+
+.uniblocks-image-gallery a:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+	.uniblocks-image-gallery {
+		--uniblocks-image-gallery-columns: 2;
+	}
+}

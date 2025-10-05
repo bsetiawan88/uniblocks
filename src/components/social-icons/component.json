@@ -1,0 +1,44 @@
+{
+	"name": "social-icons",
+	"title": "Social Icons",
+	"description": "Row of icon links to social profiles.",
+	"category": "content",
+	"icon": "share-2",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"items": {
+			"type": "repeater",
+			"label": "Items",
+			"titleField": "icon",
+			"fields": {
+				"icon": { "type": "icon", "label": "Icon", "default": "brand-facebook" },
+				"link": { "type": "link", "label": "Link" },
+				"label": { "type": "text", "label": "Accessible label", "default": "" }
+			},
+			"default": [
+				{ "icon": "brand-facebook" },
+				{ "icon": "brand-instagram" },
+				{ "icon": "brand-x" },
+				{ "icon": "brand-youtube" }
+			]
+		},
+		"shape": {
+			"type": "select",
+			"label": "Shape",
+			"options": { "none": "None", "circle": "Circle", "rounded": "Rounded", "square": "Square" },
+			"default": "circle"
+		},
+		"alignment": {
+			"type": "select",
+			"label": "Alignment",
+			"options": { "left": "Left", "center": "Center", "right": "Right" },
+			"default": "left"
+		},
+		"iconColor": { "type": "color", "label": "Icon color", "default": "", "cssVar": "--uniblocks-social-icons-color" },
+		"backgroundColor": { "type": "color", "label": "Background color", "default": "", "cssVar": "--uniblocks-social-icons-bg" },
+		"size": { "type": "number", "label": "Icon size", "unit": "px", "min": 8, "max": 200, "step": 1, "cssVar": "--uniblocks-social-icons-size" },
+		"gap": { "type": "number", "label": "Gap", "unit": "px", "min": 0, "max": 100, "step": 1, "cssVar": "--uniblocks-social-icons-gap" }
+	}
+}

@@ -1,0 +1,19 @@
+{
+	"name": "data-table",
+	"title": "Data Table",
+	"description": "A table from pasted CSV, with optional sorting, search and striped rows.",
+	"category": "content",
+	"icon": "table",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"data": { "type": "code", "sanitize": "plain", "label": "CSV data (one row per line, commas between cells)", "default": "Name,Role,Score\nAda,Engineer,92\nGrace,Admiral,88\nLinus,Maintainer,75" },
+		"caption": { "type": "text", "label": "Caption", "default": "" },
+		"header": { "type": "boolean", "label": "First row is the header", "default": true },
+		"sortable": { "type": "boolean", "label": "Sortable columns", "default": true },
+		"searchable": { "type": "boolean", "label": "Search field", "default": false },
+		"striped": { "type": "boolean", "label": "Striped rows", "default": true },
+		"accentColor": { "type": "color", "label": "Accent color", "default": "", "cssVar": "--uniblocks-accent" }
+	}
+}

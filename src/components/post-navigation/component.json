@@ -1,0 +1,17 @@
+{
+	"name": "post-navigation",
+	"title": "Post Navigation",
+	"description": "Links to the previous and next post, optionally within the same term. Prints nothing when there is neither.",
+	"category": "content",
+	"icon": "arrow-left-right",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["elementor", "beaver"],
+	"properties": {
+		"sameTerm": { "type": "boolean", "label": "Only posts of the same term", "default": false },
+		"taxonomy": { "type": "pick", "from": "taxonomies", "label": "Taxonomy of the term (empty: categories)" },
+		"showTitles": { "type": "boolean", "label": "Show the post titles", "default": true },
+		"prevLabel": { "type": "text", "label": "Previous label", "default": "Previous" },
+		"nextLabel": { "type": "text", "label": "Next label", "default": "Next" }
+	}
+}

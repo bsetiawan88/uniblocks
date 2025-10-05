@@ -1,0 +1,23 @@
+{
+	"name": "category-grid",
+	"title": "Category Grid",
+	"description": "WooCommerce product categories with their images, in WooCommerce's own category list.",
+	"category": "store",
+	"plugin": "woocommerce",
+	"icon": "grid-2x2",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"number": { "type": "number", "label": "Categories to show", "min": 1, "max": 48, "step": 1, "default": 8 },
+		"columns": { "type": "number", "label": "Columns", "min": 1, "max": 6, "step": 1, "default": 4 },
+		"parent": { "type": "select", "label": "Show", "options": { "top": "Top level only", "all": "All levels" }, "default": "top" },
+		"hideEmpty": { "type": "boolean", "label": "Hide empty categories", "default": true },
+		"orderBy": {
+			"type": "select",
+			"label": "Order by",
+			"options": { "name": "Name", "count": "Product count", "id": "Newest", "menu_order": "Menu order" },
+			"default": "name"
+		}
+	}
+}

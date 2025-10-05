@@ -1,0 +1,19 @@
+{
+	"name": "catalog-pagination",
+	"title": "Catalog Pagination",
+	"description": "WooCommerce's page links of the current product archive. Prints nothing elsewhere.",
+	"category": "store",
+	"plugin": "woocommerce",
+	"icon": "chevrons-right",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"alignment": {
+			"type": "select",
+			"label": "Alignment",
+			"options": { "start": "Start", "center": "Center", "end": "End" },
+			"default": "center"
+		}
+	}
+}

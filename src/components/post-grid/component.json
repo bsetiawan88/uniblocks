@@ -1,0 +1,21 @@
+{
+	"name": "post-grid",
+	"title": "Post Grid",
+	"description": "Published posts of a public post type in a grid or a list, by post type and terms, with link pagination. Drafts, private and password-protected posts never show.",
+	"category": "content",
+	"icon": "layout-grid",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"query": true,
+	"properties": {
+		"layout": { "type": "select", "label": "Layout", "options": { "grid": "Grid", "list": "List" }, "default": "grid" },
+		"columns": { "type": "number", "label": "Columns", "min": 1, "max": 6, "step": 1, "default": 3, "cssVar": "--uniblocks-post-grid-columns" },
+		"gap": { "type": "number", "label": "Gap", "unit": "px", "min": 0, "max": 100, "step": 1, "cssVar": "--uniblocks-post-grid-gap" },
+		"showImage": { "type": "boolean", "label": "Show the featured image", "default": true },
+		"showMeta": { "type": "boolean", "label": "Show the date", "default": true },
+		"showExcerpt": { "type": "boolean", "label": "Show the excerpt", "default": true },
+		"excerptLength": { "type": "number", "label": "Excerpt length (words)", "min": 5, "max": 100, "step": 1, "default": 20 },
+		"readMore": { "type": "text", "label": "Read more label (empty for none)", "default": "Read more" }
+	}
+}

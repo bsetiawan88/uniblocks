@@ -1,0 +1,48 @@
+{
+	"name": "team-member",
+	"title": "Team Member",
+	"description": "Photo, name, role and bio of a person, with links to social profiles.",
+	"category": "content",
+	"icon": "user",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"features": ["link", "entrance", "sticky", "visibility"],
+	"requires": ["social-icons"],
+	"properties": {
+		"photo": { "type": "image", "label": "Photo" },
+		"memberName": { "type": "text", "label": "Name", "default": "Jane Doe" },
+		"nameTag": {
+			"type": "select",
+			"label": "Name HTML tag",
+			"options": { "h2": "H2", "h3": "H3", "h4": "H4", "h5": "H5", "h6": "H6", "div": "div" },
+			"default": "h3"
+		},
+		"role": { "type": "text", "label": "Role", "default": "Marketing Lead" },
+		"bio": { "type": "richtext", "label": "Bio", "default": "Jane has led campaigns for brands of every size and still answers every email herself." },
+		"socialLinks": {
+			"type": "repeater",
+			"label": "Social links",
+			"titleField": "icon",
+			"fields": {
+				"icon": { "type": "icon", "label": "Icon", "default": "brand-facebook" },
+				"link": { "type": "link", "label": "Link" },
+				"label": { "type": "text", "label": "Accessible label", "default": "" }
+			},
+			"default": [
+				{ "icon": "brand-facebook" },
+				{ "icon": "brand-instagram" },
+				{ "icon": "brand-x" }
+			]
+		},
+		"alignment": {
+			"type": "select",
+			"label": "Alignment",
+			"options": { "left": "Left", "center": "Center", "right": "Right" },
+			"default": "center"
+		},
+		"backgroundColor": { "type": "color", "label": "Background color", "default": "", "cssVar": "--uniblocks-team-member-bg" },
+		"textColor": { "type": "color", "label": "Text color", "default": "", "cssVar": "--uniblocks-team-member-color" },
+		"photoSize": { "type": "number", "label": "Photo size", "unit": "px", "min": 24, "max": 400, "step": 1, "cssVar": "--uniblocks-team-member-photo-size" }
+	}
+}

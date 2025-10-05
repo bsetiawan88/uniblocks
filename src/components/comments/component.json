@@ -1,0 +1,14 @@
+{
+	"name": "comments",
+	"title": "Comments",
+	"description": "The comments and the comment form of the current post or page, through the theme's own comments template. WordPress's moderation, spam checks and cookie consent apply. Avatars are off by default because they load from an outside host (Gravatar).",
+	"category": "content",
+	"icon": "message-square",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["elementor", "beaver"],
+	"properties": {
+		"showForm": { "type": "boolean", "label": "Show the comment form", "default": true },
+		"showAvatars": { "type": "boolean", "label": "Show avatars (they follow the Show Avatars setting of WordPress)", "default": false }
+	}
+}

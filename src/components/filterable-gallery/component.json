@@ -1,0 +1,31 @@
+{
+	"name": "filterable-gallery",
+	"title": "Filterable Gallery",
+	"description": "A lightbox gallery whose images are filtered by category buttons.",
+	"category": "media",
+	"icon": "images",
+	"schemaVersion": 2,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"helpers": ["lightbox"],
+	"properties": {
+		"items": {
+			"type": "repeater",
+			"label": "Images",
+			"titleField": "category",
+			"fields": {
+				"image": { "type": "image", "label": "Image" },
+				"category": { "type": "text", "label": "Category", "default": "" }
+			},
+			"default": [
+				{ "image": { "url": "assets/placeholder.svg", "alt": "Placeholder image 1" }, "category": "Nature" },
+				{ "image": { "url": "assets/placeholder.svg", "alt": "Placeholder image 2" }, "category": "City" },
+				{ "image": { "url": "assets/placeholder.svg", "alt": "Placeholder image 3" }, "category": "Nature" }
+			]
+		},
+		"allLabel": { "type": "text", "label": "\"All\" label", "default": "All" },
+		"columns": { "type": "number", "label": "Columns", "min": 1, "max": 8, "step": 1, "default": 3, "cssVar": "--uniblocks-filterable-gallery-columns" },
+		"gap": { "type": "number", "label": "Gap", "unit": "px", "min": 0, "max": 100, "step": 1, "cssVar": "--uniblocks-filterable-gallery-gap" },
+		"accentColor": { "type": "color", "label": "Accent color", "default": "", "cssVar": "--uniblocks-accent" }
+	}
+}

@@ -1,0 +1,89 @@
+/* Price list. Themable values are --uniblocks-* custom properties; font and text colour come from the theme. */
+/* Specificity: themes and page builders style every heading, list, list item and image of their content with rules
+	such as `.content ul` (one class and one element: 0,1,1), which beat a single class (0,1,0). The rules of the
+	title, the list, its items and the thumbnail are therefore written with two of the component's own classes (0,2,0). */
+.uniblocks-price-list {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--uniblocks-space, 1rem);
+	overflow-wrap: anywhere;
+}
+
+/* The title keeps the font of a theme heading. */
+.uniblocks-price-list .uniblocks-price-list__title {
+	margin: 0;
+}
+
+.uniblocks-price-list .uniblocks-price-list__items {
+	display: grid;
+	gap: var(--uniblocks-price-list-gap, 1.25rem);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* An item is the thumbnail, when it has one, beside the text. */
+.uniblocks-price-list .uniblocks-price-list__item {
+	display: flex;
+	align-items: flex-start;
+	gap: 1em;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* A theme may draw its bullets as pseudo-elements. */
+.uniblocks-price-list .uniblocks-price-list__item::before {
+	content: none;
+}
+
+.uniblocks-price-list .uniblocks-price-list__thumb {
+	flex: none;
+	width: var(--uniblocks-price-list-thumb-size, 4rem);
+	height: auto;
+	aspect-ratio: 1;
+	border-radius: var(--uniblocks-radius, 0.375rem);
+	object-fit: cover;
+}
+
+.uniblocks-price-list__body {
+	flex: 1;
+	min-width: 0;
+}
+
+/* The name is at the start of the line and the price at its end, joined by a dotted leader the stylesheet draws. */
+.uniblocks-price-list__head {
+	display: flex;
+	align-items: baseline;
+	gap: 0.5em;
+}
+
+.uniblocks-price-list__head::after {
+	content: "";
+	flex: 1;
+	order: 1;
+	min-width: 1em;
+	border-bottom: 1px dotted var(--uniblocks-border, rgba(128, 128, 128, 0.6));
+}
+
+.uniblocks-price-list__name {
+	min-width: 0;
+	font-weight: 600;
+}
+
+.uniblocks-price-list__price {
+	flex: none;
+	order: 2;
+	max-width: 50%;
+	color: var(--uniblocks-price-list-price-color, inherit);
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	text-align: end;
+}
+
+.uniblocks-price-list__summary {
+	margin-top: 0.25em;
+	color: var(--uniblocks-muted, inherit);
+	font-size: 0.875em;
+	opacity: 0.85;
+}

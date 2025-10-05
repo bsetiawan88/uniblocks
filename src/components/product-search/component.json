@@ -1,0 +1,20 @@
+{
+	"name": "product-search",
+	"title": "Product Search",
+	"description": "WooCommerce's product search form: a search returns products only.",
+	"category": "store",
+	"plugin": "woocommerce",
+	"icon": "search",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"alignment": {
+			"type": "select",
+			"label": "Alignment",
+			"options": { "left": "Left", "center": "Center", "right": "Right" },
+			"default": "left"
+		},
+		"width": { "type": "number", "label": "Width", "unit": "%", "min": 10, "max": 100, "step": 1, "default": 100, "cssVar": "--uniblocks-product-search-width" }
+	}
+}

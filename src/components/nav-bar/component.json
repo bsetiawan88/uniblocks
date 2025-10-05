@@ -1,0 +1,68 @@
+{
+	"name": "nav-bar",
+	"title": "Nav Bar",
+	"description": "Navigation bar with a logo, a row of links and a call to action button.",
+	"category": "content",
+	"icon": "menu",
+	"schemaVersion": 1,
+	"version": "1.5.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"features": ["sticky", "visibility"],
+	"requires": ["button"],
+	"helpers": ["dialog"],
+	"properties": {
+		"logo": { "type": "image", "label": "Logo" },
+		"logoWidth": { "type": "number", "label": "Logo width", "unit": "px", "min": 0, "max": 400, "step": 1, "presets": [120, 150, 180], "cssVar": "--uniblocks-navbar-logo-width" },
+		"links": {
+			"type": "repeater",
+			"label": "Links",
+			"titleField": "label",
+			"fields": {
+				"label": { "type": "text", "label": "Label", "default": "Link" },
+				"link": { "type": "link", "label": "Link" }
+			},
+			"default": [ { "label": "Home" }, { "label": "Security" }, { "label": "Company" }, { "label": "Resources" } ]
+		},
+		"buttonLabel": { "type": "text", "label": "Button label", "default": "" },
+		"buttonLink": { "type": "link", "label": "Button link" },
+		"buttonIcon": { "type": "icon", "label": "Button icon", "default": "" },
+		"buttonSize": {
+			"type": "select",
+			"label": "Button size",
+			"options": { "medium": "Medium", "xlarge": "Extra large" },
+			"default": "xlarge"
+		},
+		"buttonWeight": {
+			"type": "select",
+			"label": "Button weight",
+			"options": { "inherit": "Inherit", "400": "Regular", "500": "Medium", "600": "Semibold" },
+			"default": "inherit"
+		},
+		"shape": {
+			"type": "select",
+			"label": "Shape",
+			"options": { "rounded": "Rounded", "pill": "Pill" },
+			"default": "pill"
+		},
+		"collapse": {
+			"type": "select",
+			"label": "Collapse links",
+			"help": "From this width down (tablet 1024 px, mobile 767 px) the links and the button give way to a toggle that opens them in a dialog.",
+			"options": { "none": "Never", "tablet": "On tablet and mobile", "mobile": "On mobile" },
+			"default": "none"
+		},
+		"toggleLabel": { "type": "text", "label": "Toggle label", "help": "Shown next to the menu icon of a collapsed bar; empty leaves the icon alone, named Menu.", "default": "Menu" },
+		"gap": { "type": "number", "label": "Gap", "unit": "px", "min": 0, "max": 100, "step": 1, "presets": [0, 16, 20, 24, 32], "cssVar": "--uniblocks-navbar-gap" },
+		"linkSize": { "type": "number", "label": "Link size", "unit": "px", "min": 0, "max": 100, "step": 1, "presets": [14, 15, 16, 18], "cssVar": "--uniblocks-navbar-link-size" },
+		"backgroundColor": { "type": "color", "label": "Background color", "default": "", "cssVar": "--uniblocks-navbar-bg" },
+		"stuckColor": { "type": "color", "label": "Stuck background", "help": "Shown once the bar has reached its sticky edge, through the sticky feature.", "default": "", "cssVar": "--uniblocks-navbar-stuck-bg" },
+		"textColor": { "type": "color", "label": "Text color", "default": "", "cssVar": "--uniblocks-navbar-color" },
+		"buttonColor": { "type": "color", "label": "Button color", "default": "", "cssVar": "--uniblocks-button-bg" },
+		"buttonTextColor": { "type": "color", "label": "Button text color", "default": "", "cssVar": "--uniblocks-button-color" },
+		"linkHoverColor": { "type": "color", "label": "Link hover color", "default": "", "cssVar": "--uniblocks-navbar-link-hover" },
+		"linkActiveColor": { "type": "color", "label": "Link active color", "help": "Colours the link of the page being visited and marks it as current.", "default": "", "cssVar": "--uniblocks-navbar-link-active" },
+		"linkPadding": { "type": "number", "label": "Link vertical padding", "unit": "px", "min": 0, "max": 100, "step": 1, "presets": [0, 10, 15, 20], "cssVar": "--uniblocks-navbar-link-padding" },
+		"flush": { "type": "boolean", "label": "Flush", "help": "Lines the logo and the button up with the column edges: the bar drops its padding and paints its background around them.", "default": false },
+		"buttonFontSize": { "type": "number", "label": "Button font size", "unit": "px", "min": 8, "max": 100, "step": 1, "presets": [14, 15, 16, 18], "cssVar": "--uniblocks-button-font-size" }
+	}
+}

@@ -1,0 +1,91 @@
+{
+	"name": "button-group",
+	"title": "Button Group",
+	"description": "Several buttons in a row or a stack, with an optional connector between them.",
+	"category": "content",
+	"icon": "rectangle-ellipsis",
+	"schemaVersion": 1,
+	"version": "1.3.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"buttons": {
+			"type": "repeater",
+			"label": "Buttons",
+			"titleField": "label",
+			"fields": {
+				"label": { "type": "text", "label": "Label", "default": "Button" },
+				"link": { "type": "link", "label": "Link" },
+				"icon": { "type": "icon", "label": "Icon", "default": "" },
+				"variant": {
+					"type": "select",
+					"label": "Variant",
+					"options": { "filled": "Filled", "outline": "Outline" },
+					"default": "filled"
+				},
+				"iconPosition": {
+					"type": "select",
+					"label": "Icon position",
+					"options": { "before": "Before the label", "after": "After the label" },
+					"default": "before"
+				}
+			},
+			"default": [
+				{ "label": "Get started", "variant": "filled" },
+				{ "label": "Learn more", "variant": "outline" }
+			]
+		},
+		"layout": {
+			"type": "select",
+			"label": "Layout",
+			"options": { "row": "Row", "stack": "Stack" },
+			"default": "row"
+		},
+		"connector": { "type": "text", "label": "Connector text", "default": "" },
+		"alignment": {
+			"type": "select",
+			"label": "Alignment",
+			"options": { "left": "Left", "center": "Center", "right": "Right" },
+			"default": "left"
+		},
+		"shape": {
+			"type": "select",
+			"label": "Shape",
+			"options": { "rounded": "Rounded", "pill": "Pill" },
+			"default": "rounded"
+		},
+		"size": {
+			"type": "select",
+			"label": "Size",
+			"options": { "small": "Small", "medium": "Medium", "large": "Large", "xlarge": "Extra large", "hero": "Hero" },
+			"default": "medium"
+		},
+		"iconStyle": {
+			"type": "select",
+			"label": "Icon style",
+			"options": { "plain": "Plain", "bubble": "Circle" },
+			"default": "plain"
+		},
+		"iconBg": { "type": "color", "label": "Icon background color", "default": "", "cssVar": "--uniblocks-button-icon-bg" },
+		"iconColor": { "type": "color", "label": "Icon color", "default": "", "cssVar": "--uniblocks-button-icon-color" },
+		"iconGap": { "type": "number", "label": "Icon gap", "unit": "px", "min": 0, "max": 100, "step": 1, "presets": [8, 12, 16], "cssVar": "--uniblocks-button-icon-gap" },
+		"gap": { "type": "number", "label": "Gap", "unit": "px", "min": 0, "max": 100, "step": 1, "presets": [0, 8, 12, 16, 24, 32], "cssVar": "--uniblocks-button-group-gap" },
+		"backgroundColor": { "type": "color", "label": "Background color", "default": "", "cssVar": "--uniblocks-button-bg" },
+		"textColor": { "type": "color", "label": "Text color", "default": "", "cssVar": "--uniblocks-button-color" },
+		"radius": { "type": "number", "label": "Corner radius", "unit": "px", "min": 0, "max": 100, "step": 1, "presets": [0, 4, 8, 24, 100], "cssVar": "--uniblocks-button-radius" },
+		"weight": {
+			"type": "select",
+			"label": "Weight",
+			"options": { "inherit": "Inherit", "400": "Regular", "500": "Medium", "600": "Semibold" },
+			"default": "inherit"
+		},
+		"paddingY": { "type": "number", "label": "Vertical padding", "unit": "px", "min": 0, "max": 60, "step": 1, "presets": [8, 12, 16], "cssVar": "--uniblocks-button-padding-y" },
+		"paddingX": { "type": "number", "label": "Horizontal padding", "unit": "px", "min": 0, "max": 80, "step": 1, "presets": [8, 16, 24, 28, 32], "cssVar": "--uniblocks-button-padding-x" },
+		"borderWidth": { "type": "number", "label": "Border width", "unit": "px", "min": 0, "max": 8, "step": 1, "presets": [0, 1, 2], "cssVar": "--uniblocks-button-border-width" },
+		"borderColor": { "type": "color", "label": "Border color", "default": "", "cssVar": "--uniblocks-button-border-color" },
+		"borderOpacity": { "type": "number", "label": "Border opacity", "unit": "%", "min": 0, "max": 100, "step": 1, "presets": [10, 20, 30, 40, 100], "cssVar": "--uniblocks-button-border-opacity" },
+		"hoverBackgroundColor": { "type": "color", "label": "Hover background color", "default": "", "cssVar": "--uniblocks-button-hover-bg" },
+		"hoverTextColor": { "type": "color", "label": "Hover text color", "default": "", "cssVar": "--uniblocks-button-hover-color" },
+		"hoverIconColor": { "type": "color", "label": "Hover icon color", "default": "", "cssVar": "--uniblocks-button-hover-icon-color" },
+		"fontSize": { "type": "number", "label": "Font size", "unit": "px", "min": 8, "max": 100, "step": 1, "presets": [14, 15, 16, 18], "cssVar": "--uniblocks-button-font-size" }
+	}
+}

@@ -1,0 +1,23 @@
+{
+	"name": "off-canvas",
+	"title": "Off-canvas",
+	"description": "Any blocks, widgets or modules in a panel that slides in from a side, opened by a button or a link to its ID. The content is in the page source: not for private content.",
+	"category": "interactive",
+	"icon": "panel-right",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"features": [],
+	"helpers": ["dialog"],
+	"slot": true,
+	"properties": {
+		"side": { "type": "select", "label": "Side", "options": { "left": "Left", "right": "Right" }, "default": "right" },
+		"openId": { "type": "text", "label": "ID (a link to #ID opens the panel)", "default": "" },
+		"triggerLabel": { "type": "text", "label": "Button text", "default": "Menu" },
+		"triggerIcon": { "type": "icon", "label": "Button icon", "default": "menu" },
+		"closeLabel": { "type": "text", "label": "Close button label", "default": "Close" },
+		"width": { "type": "number", "label": "Width", "unit": "px", "min": 200, "max": 1000, "step": 10, "cssVar": "--uniblocks-off-canvas-width" },
+		"overlayColor": { "type": "color", "label": "Overlay color", "default": "", "cssVar": "--uniblocks-off-canvas-overlay" },
+		"backgroundColor": { "type": "color", "label": "Background color", "default": "", "cssVar": "--uniblocks-off-canvas-bg" }
+	}
+}

@@ -1,0 +1,59 @@
+/* Star rating. Themable values are --uniblocks-* custom properties; the font of the number and the count comes from the theme. */
+.uniblocks-star-rating {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5em;
+}
+
+/* Left is the start of the row and right its end, so both follow the reading direction. */
+.uniblocks-star-rating--center {
+	justify-content: center;
+}
+
+.uniblocks-star-rating--right {
+	justify-content: flex-end;
+}
+
+/* A star is 1em wide and high, so the font size of the row is the size of a star. */
+.uniblocks-star-rating__stars {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--uniblocks-star-rating-gap, 0.125em);
+	font-size: var(--uniblocks-star-rating-size, 1.25rem);
+	line-height: 1;
+}
+
+/* Every star is filled with its own colour: an empty one with a muted colour, a full one with the star colour. */
+.uniblocks-star-rating__star {
+	flex: none;
+	color: var(--uniblocks-star-rating-empty, rgba(128, 128, 128, 0.35));
+	fill: currentColor;
+}
+
+.uniblocks-star-rating__star--full {
+	color: var(--uniblocks-star-rating-color, #f59e0b);
+}
+
+/* A half star: the filled half lies on the empty star, and is the half at the start of the row. */
+.uniblocks-star-rating__half {
+	position: relative;
+	display: flex;
+}
+
+.uniblocks-star-rating__half .uniblocks-star-rating__star--full {
+	position: absolute;
+	inset: 0;
+}
+
+.uniblocks-star-rating__half:dir(rtl) {
+	transform: scaleX(-1);
+}
+
+.uniblocks-star-rating__label {
+	font-weight: 600;
+}
+
+.uniblocks-star-rating__count {
+	color: var(--uniblocks-muted, inherit);
+}

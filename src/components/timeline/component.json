@@ -1,0 +1,43 @@
+{
+	"name": "timeline",
+	"title": "Timeline",
+	"description": "Dated items along a connecting line, on one side or alternating.",
+	"category": "content",
+	"icon": "history",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"items": {
+			"type": "repeater",
+			"label": "Items",
+			"titleField": "title",
+			"fields": {
+				"date": { "type": "text", "label": "Date", "default": "" },
+				"title": { "type": "text", "label": "Title", "default": "Milestone" },
+				"text": { "type": "richtext", "label": "Text", "default": "" },
+				"icon": { "type": "icon", "label": "Icon", "default": "" }
+			},
+			"default": [
+				{ "date": "2022", "title": "The idea", "text": "Two friends sketch the first version on a napkin." },
+				{ "date": "2024", "title": "The launch", "text": "The product opens to its first hundred customers." },
+				{ "date": "2026", "title": "Today", "text": "A growing team serves customers in twelve countries." }
+			]
+		},
+		"layout": {
+			"type": "select",
+			"label": "Alignment",
+			"options": { "side": "One side", "alternating": "Alternating" },
+			"default": "side"
+		},
+		"titleTag": {
+			"type": "select",
+			"label": "Title HTML tag",
+			"options": { "h2": "H2", "h3": "H3", "h4": "H4", "h5": "H5", "h6": "H6", "div": "div" },
+			"default": "h3"
+		},
+		"accentColor": { "type": "color", "label": "Marker color", "default": "", "cssVar": "--uniblocks-accent" },
+		"lineColor": { "type": "color", "label": "Line color", "default": "", "cssVar": "--uniblocks-timeline-line" },
+		"gap": { "type": "number", "label": "Gap between items", "unit": "px", "min": 0, "max": 200, "step": 1, "cssVar": "--uniblocks-timeline-gap" }
+	}
+}

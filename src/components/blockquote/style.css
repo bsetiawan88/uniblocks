@@ -1,0 +1,100 @@
+/* Blockquote. Themable values are --uniblocks-* custom properties; the font comes from the theme. */
+/* Specificity: themes and page builders style every quote of their content, and the footer and the citation in it,
+	with rules such as `.content blockquote` (one class and one element: 0,1,1), which beat a single class (0,1,0).
+	The rules that undo the box and the quotation marks of a theme, and those of the footer, the citation and the
+	link, are therefore written with two of the component's own classes (0,2,0); the other rules keep one class. */
+/* The root is the quote. Its top margin is cleared with one class only: that beats the quote margin of a browser
+	or of a bare `blockquote` rule without outweighing the gap a layout puts above its children. The other margins,
+	which no layout needs, are cleared with two classes. */
+.uniblocks-blockquote {
+	margin-top: 0;
+}
+
+.uniblocks-blockquote:is(.uniblocks-blockquote--left, .uniblocks-blockquote--center, .uniblocks-blockquote--right) {
+	margin-right: 0;
+	margin-bottom: 0;
+	margin-left: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--uniblocks-blockquote-color, inherit);
+}
+
+/* A theme may draw its quotation marks as pseudo-elements. */
+.uniblocks-blockquote:is(.uniblocks-blockquote--left, .uniblocks-blockquote--center, .uniblocks-blockquote--right)::before,
+.uniblocks-blockquote:is(.uniblocks-blockquote--left, .uniblocks-blockquote--center, .uniblocks-blockquote--right)::after {
+	content: none;
+}
+
+/* Left is the start of the line and right its end, so both follow the reading direction. */
+.uniblocks-blockquote.uniblocks-blockquote--left {
+	text-align: start;
+}
+
+.uniblocks-blockquote.uniblocks-blockquote--center {
+	text-align: center;
+}
+
+.uniblocks-blockquote.uniblocks-blockquote--right {
+	text-align: end;
+}
+
+/* Line: a line along the start of the quote. */
+.uniblocks-blockquote.uniblocks-blockquote--line {
+	padding-inline-start: 1em;
+	border-inline-start: 4px solid var(--uniblocks-blockquote-accent, var(--uniblocks-accent, currentColor));
+}
+
+/* Quotation mark: the icon above the text; it is 1em wide and high, so its font size is its size. */
+.uniblocks-blockquote__icon {
+	margin-bottom: 0.25em;
+	color: var(--uniblocks-blockquote-accent, var(--uniblocks-accent, currentColor));
+	font-size: 2em;
+	vertical-align: top;
+	fill: currentColor;
+}
+
+.uniblocks-blockquote__text {
+	font-size: var(--uniblocks-blockquote-size, 1.125em);
+}
+
+.uniblocks-blockquote__text > :first-child {
+	margin-top: 0;
+}
+
+.uniblocks-blockquote__text > :last-child {
+	margin-bottom: 0;
+}
+
+.uniblocks-blockquote .uniblocks-blockquote__footer {
+	margin: 0.75em 0 0;
+	padding: 0;
+	color: inherit;
+	font-size: 0.875em;
+	font-style: normal;
+}
+
+.uniblocks-blockquote .uniblocks-blockquote__footer::before,
+.uniblocks-blockquote .uniblocks-blockquote__cite::before {
+	content: none;
+}
+
+.uniblocks-blockquote__author {
+	font-weight: 600;
+}
+
+.uniblocks-blockquote .uniblocks-blockquote__cite {
+	display: inline;
+	color: inherit;
+	font-size: inherit;
+	font-style: italic;
+}
+
+.uniblocks-blockquote .uniblocks-blockquote__footer a {
+	color: inherit;
+}
+
+.uniblocks-blockquote .uniblocks-blockquote__footer a:focus-visible {
+	outline: 2px solid var(--uniblocks-accent, currentColor);
+	outline-offset: 2px;
+}

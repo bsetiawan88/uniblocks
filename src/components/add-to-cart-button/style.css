@@ -1,0 +1,6 @@
+/* Add to cart button. WooCommerce styles the button; this only removes the shortcode's paragraph margin. */
+.uniblocks-add-to-cart-button .add_to_cart_inline {
+	margin: 0;
+	border: 0;
+	padding: 0;
+}

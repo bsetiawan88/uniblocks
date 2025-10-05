@@ -1,0 +1,34 @@
+{
+	"name": "product-carousel",
+	"title": "Product Carousel",
+	"description": "WooCommerce products in a swipeable row with arrows and autoplay.",
+	"category": "store",
+	"plugin": "woocommerce",
+	"icon": "gallery-horizontal",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"helpers": ["carousel"],
+	"properties": {
+		"preset": {
+			"type": "select",
+			"label": "Show",
+			"options": { "all": "All products", "featured": "Featured", "on_sale": "On sale", "best_selling": "Best selling", "top_rated": "Top rated" },
+			"default": "all"
+		},
+		"category": { "type": "text", "label": "Categories (slugs, comma separated, e.g. shoes,bags)", "default": "" },
+		"tag": { "type": "text", "label": "Tags (slugs, comma separated)", "default": "" },
+		"limit": { "type": "number", "label": "Products to show", "min": 1, "max": 48, "step": 1, "default": 8 },
+		"orderBy": {
+			"type": "select",
+			"label": "Order by",
+			"options": { "date": "Newest", "title": "Title", "price": "Price", "popularity": "Popularity", "rating": "Rating", "menu_order": "Menu order", "rand": "Random" },
+			"default": "date"
+		},
+		"order": { "type": "select", "label": "Order", "options": { "DESC": "Descending", "ASC": "Ascending" }, "default": "DESC" },
+		"arrows": { "type": "boolean", "label": "Show arrows", "default": true },
+		"autoplay": { "type": "number", "label": "Autoplay (ms, 0 for off)", "unit": "ms", "min": 0, "max": 20000, "step": 500, "default": 0 },
+		"perView": { "type": "number", "label": "Products per view", "min": 1, "max": 6, "step": 1, "default": 4, "cssVar": "--uniblocks-product-carousel-per-view" },
+		"gap": { "type": "number", "label": "Gap", "unit": "px", "min": 0, "max": 100, "step": 1, "cssVar": "--uniblocks-product-carousel-gap" }
+	}
+}

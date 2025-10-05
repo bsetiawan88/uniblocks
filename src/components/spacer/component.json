@@ -1,0 +1,13 @@
+{
+	"name": "spacer",
+	"title": "Spacer",
+	"description": "Empty vertical space between two elements.",
+	"category": "content",
+	"icon": "move-vertical",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"height": { "type": "number", "label": "Height", "unit": "px", "min": 0, "max": 1000, "step": 1, "cssVar": "--uniblocks-spacer-height" }
+	}
+}

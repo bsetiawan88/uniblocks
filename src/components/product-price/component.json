@@ -1,0 +1,21 @@
+{
+	"name": "product-price",
+	"title": "Product Price",
+	"description": "The price of a WooCommerce product, with its sale and range display.",
+	"category": "store",
+	"plugin": "woocommerce",
+	"icon": "tag",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"product": { "type": "product", "label": "Product" },
+		"alignment": {
+			"type": "select",
+			"label": "Alignment",
+			"options": { "left": "Left", "center": "Center", "right": "Right" },
+			"default": "left"
+		},
+		"size": { "type": "number", "label": "Size", "unit": "px", "min": 10, "max": 200, "step": 1, "cssVar": "--uniblocks-product-price-size" }
+	}
+}

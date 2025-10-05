@@ -1,0 +1,54 @@
+{
+	"name": "icon-list",
+	"title": "Icon List",
+	"description": "List of items, each with an icon and an optional link.",
+	"category": "content",
+	"icon": "list",
+	"schemaVersion": 1,
+	"version": "1.2.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"items": {
+			"type": "repeater",
+			"label": "Items",
+			"titleField": "text",
+			"fields": {
+				"text": { "type": "text", "label": "Text", "default": "List item" },
+				"title": { "type": "text", "label": "Title", "default": "" },
+				"description": { "type": "richtext", "label": "Description", "default": "" },
+				"icon": { "type": "icon", "label": "Icon", "default": "check" },
+				"link": { "type": "link", "label": "Link" }
+			},
+			"default": [
+				{ "text": "First benefit", "icon": "check" },
+				{ "text": "Second benefit", "icon": "check" },
+				{ "text": "Third benefit", "icon": "check" }
+			]
+		},
+		"layout": {
+			"type": "select",
+			"label": "Layout",
+			"options": { "vertical": "Vertical", "inline": "Inline" },
+			"default": "vertical"
+		},
+		"divider": { "type": "boolean", "label": "Divider between items", "default": false },
+		"iconColor": { "type": "color", "label": "Icon color", "default": "", "cssVar": "--uniblocks-accent" },
+		"iconSize": { "type": "number", "label": "Icon size", "unit": "px", "min": 8, "max": 100, "step": 1, "presets": [16, 20, 24], "cssVar": "--uniblocks-icon-list-icon-size" },
+		"gap": { "type": "number", "label": "Gap", "unit": "px", "min": 0, "max": 100, "step": 1, "cssVar": "--uniblocks-icon-list-gap" },
+		"columns": {
+			"type": "select",
+			"label": "Columns",
+			"options": { "1": "1", "2": "2", "3": "3", "4": "4" },
+			"default": "1"
+		},
+		"variant": {
+			"type": "select",
+			"label": "Variant",
+			"options": { "list": "List", "cards": "Cards", "mini": "Mini", "fancy": "Fancy", "compact": "Compact", "badge": "Badge" },
+			"default": "list"
+		},
+		"badgeColor": { "type": "color", "label": "Badge color", "help": "Badge variant only; unset, a tint of the icon colour.", "default": "", "cssVar": "--uniblocks-icon-list-badge" },
+		"titleColor": { "type": "color", "label": "Title color", "help": "Badge variant only.", "default": "", "cssVar": "--uniblocks-icon-list-title-color" },
+		"descriptionColor": { "type": "color", "label": "Description color", "help": "Badge variant only.", "default": "", "cssVar": "--uniblocks-icon-list-description-color" }
+	}
+}

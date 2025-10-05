@@ -1,0 +1,14 @@
+{
+	"name": "product-attributes",
+	"title": "Product Attributes",
+	"description": "The weight, dimensions and attributes of a WooCommerce product.",
+	"category": "store",
+	"plugin": "woocommerce",
+	"icon": "list-checks",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"product": { "type": "product", "label": "Product" }
+	}
+}

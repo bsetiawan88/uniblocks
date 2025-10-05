@@ -1,0 +1,19 @@
+{
+	"name": "brand-showcase",
+	"title": "Brand Showcase",
+	"description": "The product brands of the store (WooCommerce 9.6 and later) as logos, logos with description, or an A to Z list. It prints nothing without brands.",
+	"category": "store",
+	"plugin": "woocommerce",
+	"icon": "award",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"layout": { "type": "select", "label": "Layout", "options": { "logos": "Logos", "description": "Logos with description", "list": "A to Z list" }, "default": "logos" },
+		"number": { "type": "number", "label": "Brands to show (logos)", "min": 1, "max": 100, "step": 1, "default": 12 },
+		"columns": { "type": "number", "label": "Columns (logos)", "min": 1, "max": 6, "step": 1, "default": 4 },
+		"hideEmpty": { "type": "boolean", "label": "Hide brands without products", "default": true },
+		"orderBy": { "type": "select", "label": "Order by (logos)", "options": { "name": "Name", "count": "Product count" }, "default": "name" },
+		"showTopLinks": { "type": "boolean", "label": "Show the letter links (A to Z list)", "default": true }
+	}
+}

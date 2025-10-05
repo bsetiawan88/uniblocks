@@ -1,0 +1,129 @@
+{
+	"name": "hero-header",
+	"title": "Hero Header",
+	"description": "Large intro with an eyebrow, a title, a subtitle, up to two buttons and a background image.",
+	"category": "content",
+	"icon": "panel-top",
+	"schemaVersion": 1,
+	"version": "1.3.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"requires": ["button-group"],
+	"properties": {
+		"eyebrow": { "type": "text", "label": "Eyebrow", "default": "Welcome" },
+		"title": { "type": "text", "label": "Title", "default": "Build something people love" },
+		"titleTag": {
+			"type": "select",
+			"label": "Title HTML tag",
+			"options": { "h1": "H1", "h2": "H2", "h3": "H3", "div": "div" },
+			"default": "h1"
+		},
+		"subtitle": { "type": "richtext", "label": "Subtitle", "default": "One clear line about what you offer and why it matters to your visitors." },
+		"primaryLabel": { "type": "text", "label": "First button label", "default": "Get started" },
+		"primaryLink": { "type": "link", "label": "First button link" },
+		"secondaryLabel": { "type": "text", "label": "Second button label", "default": "Learn more" },
+		"secondaryLink": { "type": "link", "label": "Second button link" },
+		"secondaryVisibility": {
+			"type": "select",
+			"label": "Second button visibility",
+			"help": "Hides the second button on tablets or phones, as the Visibility effect hides a whole component.",
+			"options": { "always": "Always", "hide-tablet": "Hide on tablet", "hide-mobile": "Hide on mobile", "hide-tablet-mobile": "Hide on tablet and mobile" },
+			"default": "always"
+		},
+		"image": { "type": "image", "label": "Background image" },
+		"alignment": {
+			"type": "select",
+			"label": "Alignment",
+			"options": { "left": "Left", "center": "Center", "right": "Right" },
+			"default": "center"
+		},
+		"buttonShape": {
+			"type": "select",
+			"label": "Button shape",
+			"options": { "rounded": "Rounded", "pill": "Pill" },
+			"default": "rounded"
+		},
+		"surface": {
+			"type": "select",
+			"label": "Box background",
+			"options": { "box": "Box", "none": "None (the section shows through)" },
+			"default": "box"
+		},
+		"minHeight": { "type": "number", "label": "Minimum height", "unit": "px", "min": 0, "max": 1200, "step": 10, "presets": [0, 480, 600, 720], "cssVar": "--uniblocks-hero-header-min-height" },
+		"overlayColor": { "type": "color", "label": "Overlay color", "default": "", "cssVar": "--uniblocks-hero-header-overlay" },
+		"overlayOpacity": { "type": "number", "label": "Overlay opacity", "unit": "%", "min": 0, "max": 100, "step": 1, "default": 50, "cssVar": "--uniblocks-hero-header-overlay-opacity" },
+		"textColor": { "type": "color", "label": "Text color", "default": "", "cssVar": "--uniblocks-hero-header-color" },
+		"buttonColor": { "type": "color", "label": "Button color", "default": "", "cssVar": "--uniblocks-button-bg" },
+		"buttonTextColor": { "type": "color", "label": "Button text color", "default": "", "cssVar": "--uniblocks-button-color" },
+		"titleSize": { "type": "number", "label": "Title size", "unit": "px", "min": 0, "max": 200, "step": 1, "presets": [32, 40, 48, 52, 56, 64], "cssVar": "--uniblocks-hero-header-title-size" },
+		"titleWeight": {
+			"type": "select",
+			"label": "Title weight",
+			"options": { "inherit": "Inherit", "400": "Regular", "500": "Medium", "600": "Semibold", "700": "Bold" },
+			"default": "inherit"
+		},
+		"titleLineHeight": {
+			"type": "select",
+			"label": "Title line height",
+			"options": { "inherit": "Inherit", "1": "1", "1.1": "1.1" },
+			"default": "inherit"
+		},
+		"subtitleSize": { "type": "number", "label": "Subtitle size", "unit": "px", "min": 10, "max": 100, "step": 1, "presets": [15, 16, 18], "cssVar": "--uniblocks-hero-header-subtitle-size" },
+		"subtitleWeight": {
+			"type": "select",
+			"label": "Subtitle weight",
+			"options": { "inherit": "Inherit", "300": "Light", "400": "Regular", "500": "Medium" },
+			"default": "inherit"
+		},
+		"subtitleLineHeight": {
+			"type": "select",
+			"label": "Subtitle line height",
+			"options": { "inherit": "Inherit", "1.5": "1.5", "1.6": "1.6", "1.7": "1.7" },
+			"default": "inherit"
+		},
+		"subtitleColor": { "type": "color", "label": "Subtitle color", "default": "", "cssVar": "--uniblocks-hero-header-subtitle-color" },
+		"subtitleGap": { "type": "number", "label": "Subtitle gap", "unit": "px", "min": 0, "max": 100, "step": 1, "presets": [0, 16, 24, 32], "cssVar": "--uniblocks-hero-header-subtitle-gap" },
+		"contentWidth": { "type": "number", "label": "Content width", "unit": "px", "min": 0, "max": 1200, "step": 1, "presets": [720, 950], "cssVar": "--uniblocks-hero-header-content-width" },
+		"textWidth": { "type": "number", "label": "Text width", "unit": "px", "min": 0, "max": 1200, "step": 1, "presets": [560, 586, 667], "cssVar": "--uniblocks-hero-header-text-width" },
+		"gap": { "type": "number", "label": "Gap", "unit": "px", "min": 0, "max": 100, "step": 1, "presets": [16, 20, 24], "cssVar": "--uniblocks-hero-header-gap" },
+		"padding": {
+			"type": "select",
+			"label": "Padding",
+			"options": { "default": "Default", "none": "None" },
+			"default": "default"
+		},
+		"buttonSize": {
+			"type": "select",
+			"label": "Button size",
+			"options": { "small": "Small", "medium": "Medium", "large": "Large", "xlarge": "Extra large", "hero": "Hero" },
+			"default": "medium"
+		},
+		"buttonIcon": { "type": "icon", "label": "Button icon", "default": "" },
+		"buttonIconStyle": {
+			"type": "select",
+			"label": "Button icon style",
+			"options": { "plain": "Plain", "bubble": "Circle" },
+			"default": "plain"
+		},
+		"iconPosition": {
+			"type": "select",
+			"label": "Button icon position",
+			"options": { "before": "Before the label", "after": "After the label" },
+			"default": "before"
+		},
+		"buttonsGap": { "type": "number", "label": "Gap between buttons", "unit": "px", "min": 0, "max": 100, "step": 1, "presets": [8, 12, 16, 24], "cssVar": "--uniblocks-button-group-gap", "forwarded": true },
+		"buttonWeight": {
+			"type": "select",
+			"label": "Button weight",
+			"options": { "inherit": "Inherit", "400": "Regular", "500": "Medium", "600": "Semibold" },
+			"default": "inherit"
+		},
+		"buttonPaddingY": { "type": "number", "label": "Button vertical padding", "unit": "px", "min": 0, "max": 60, "step": 1, "presets": [8, 12, 16], "cssVar": "--uniblocks-button-padding-y", "forwarded": true },
+		"buttonPaddingX": { "type": "number", "label": "Button horizontal padding", "unit": "px", "min": 0, "max": 80, "step": 1, "presets": [8, 16, 24, 28, 32], "cssVar": "--uniblocks-button-padding-x", "forwarded": true },
+		"buttonBorderWidth": { "type": "number", "label": "Button border width", "unit": "px", "min": 0, "max": 8, "step": 1, "presets": [0, 1, 2], "cssVar": "--uniblocks-button-border-width", "forwarded": true },
+		"buttonBorderColor": { "type": "color", "label": "Button border color", "default": "", "cssVar": "--uniblocks-button-border-color" },
+		"buttonBorderOpacity": { "type": "number", "label": "Button border opacity", "unit": "%", "min": 0, "max": 100, "step": 1, "presets": [10, 20, 30, 40, 100], "cssVar": "--uniblocks-button-border-opacity", "forwarded": true },
+		"buttonHoverBackgroundColor": { "type": "color", "label": "Button hover background color", "default": "", "cssVar": "--uniblocks-button-hover-bg" },
+		"buttonHoverTextColor": { "type": "color", "label": "Button hover text color", "default": "", "cssVar": "--uniblocks-button-hover-color" },
+		"buttonHoverIconColor": { "type": "color", "label": "Button hover icon color", "default": "", "cssVar": "--uniblocks-button-hover-icon-color" }
+	}
+}

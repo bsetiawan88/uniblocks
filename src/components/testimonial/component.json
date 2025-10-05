@@ -1,0 +1,40 @@
+{
+	"name": "testimonial",
+	"title": "Testimonial",
+	"description": "Quote of a customer with name, role, photo and star rating.",
+	"category": "content",
+	"icon": "message-square-quote",
+	"schemaVersion": 1,
+	"version": "1.2.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"features": ["link", "entrance", "sticky", "visibility"],
+	"requires": ["star-rating"],
+	"properties": {
+		"quote": { "type": "richtext", "label": "Quote", "default": "This is exactly what we were looking for. Clear, fast and easy to work with." },
+		"author": { "type": "text", "label": "Name", "default": "Jane Doe" },
+		"role": { "type": "text", "label": "Role", "default": "Founder, Example Co." },
+		"photo": { "type": "image", "label": "Photo" },
+		"rating": { "type": "number", "label": "Rating (0 for none)", "min": 0, "max": 5, "step": 0.5, "default": 5 },
+		"alignment": {
+			"type": "select",
+			"label": "Alignment",
+			"options": { "left": "Left", "center": "Center", "right": "Right" },
+			"default": "left"
+		},
+		"backgroundColor": { "type": "color", "label": "Background color", "default": "", "cssVar": "--uniblocks-testimonial-bg" },
+		"textColor": { "type": "color", "label": "Text color", "default": "", "cssVar": "--uniblocks-testimonial-color" },
+		"nameColor": { "type": "color", "label": "Name color", "default": "", "cssVar": "--uniblocks-testimonial-name-color" },
+		"roleColor": { "type": "color", "label": "Role color", "default": "", "cssVar": "--uniblocks-testimonial-role-color" },
+		"starColor": { "type": "color", "label": "Star color", "default": "", "cssVar": "--uniblocks-star-rating-color" },
+		"photoSize": { "type": "number", "label": "Photo size", "unit": "px", "min": 24, "max": 200, "step": 1, "cssVar": "--uniblocks-testimonial-photo-size", "presets": [40, 48, 60, 72] },
+		"variant": { "type": "select", "label": "Variant", "options": { "plain": "Plain", "card": "Card" }, "default": "plain" },
+		"order": {
+			"type": "select",
+			"label": "Order",
+			"options": { "quote-first": "Quote first", "author-first": "Author first" },
+			"default": "quote-first"
+		},
+		"quoteSize": { "type": "number", "label": "Quote size", "unit": "px", "min": 0, "max": 100, "step": 1, "cssVar": "--uniblocks-testimonial-quote-size", "presets": [16, 18, 20] },
+		"roleSize": { "type": "number", "label": "Role size", "unit": "px", "min": 0, "max": 100, "step": 1, "cssVar": "--uniblocks-testimonial-role-size", "presets": [14, 16] }
+	}
+}

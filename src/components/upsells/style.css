@@ -1,0 +1,2 @@
+/* Upsells. WooCommerce styles the product list; in a builder preview its add to cart buttons do nothing. */
+.uniblocks-upsells.is-preview .button { pointer-events: none; }

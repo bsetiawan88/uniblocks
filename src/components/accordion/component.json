@@ -1,0 +1,34 @@
+{
+	"name": "accordion",
+	"title": "Accordion",
+	"description": "Expandable list of items.",
+	"category": "interactive",
+	"icon": "list-collapse",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"items": {
+			"type": "repeater",
+			"label": "Items",
+			"titleField": "title",
+			"fields": {
+				"title": { "type": "text", "label": "Title", "default": "Accordion item" },
+				"content": { "type": "richtext", "label": "Content", "default": "" }
+			},
+			"default": [
+				{ "title": "First item", "content": "Content of the first item." },
+				{ "title": "Second item", "content": "Content of the second item." }
+			]
+		},
+		"allowMultiple": { "type": "boolean", "label": "Allow multiple open items", "default": false },
+		"titleTag": {
+			"type": "select",
+			"label": "Title HTML tag",
+			"options": { "h2": "H2", "h3": "H3", "h4": "H4", "h5": "H5", "h6": "H6", "div": "div" },
+			"default": "h3"
+		},
+		"accentColor": { "type": "color", "label": "Accent color", "default": "", "cssVar": "--uniblocks-accent" },
+		"textColor": { "type": "color", "label": "Text color", "default": "", "cssVar": "--uniblocks-accordion-color" }
+	}
+}

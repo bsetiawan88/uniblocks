@@ -1,0 +1,104 @@
+/* Video. Themable values are --uniblocks-* custom properties. */
+/* Specificity: themes and page builders style every image, video and button of their content with rules such as
+	`.content img` (one class and one element: 0,1,1) and `.content button:hover` (0,2,1). The rules of the player,
+	the poster, the play button and its icon are therefore written with two of the component's own classes (0,2,0) and those
+	of the button's hover and focus states with three. */
+/* The root keeps the width its container gives it: the maximum width limits the frame inside it. */
+.uniblocks-video__frame {
+	position: relative;
+	max-width: var(--uniblocks-video-max-width, none);
+	aspect-ratio: 16 / 9;
+	overflow: hidden;
+	border-radius: var(--uniblocks-radius, 0);
+	background: var(--uniblocks-video-bg, #000);
+}
+
+.uniblocks-video--4-3 .uniblocks-video__frame {
+	aspect-ratio: 4 / 3;
+}
+
+.uniblocks-video--1-1 .uniblocks-video__frame {
+	aspect-ratio: 1;
+}
+
+/* An upright video is as narrow as a phone unless a maximum width is set. */
+.uniblocks-video--9-16 .uniblocks-video__frame {
+	max-width: var(--uniblocks-video-max-width, 22.5em);
+	aspect-ratio: 9 / 16;
+}
+
+/* The player fills the frame: the video file, or the frame of the outside player a click loads. */
+.uniblocks-video .uniblocks-video__player {
+	display: block;
+	width: 100%;
+	max-width: none;
+	height: 100%;
+	border: 0;
+}
+
+/* The play button covers the frame, with the poster behind its icon; without a poster it is a dark plate, a shade lighter than the disc of the icon. */
+.uniblocks-video .uniblocks-video__play,
+.uniblocks-video .uniblocks-video__play:is(:hover, :focus) {
+	border: 0;
+	background: var(--uniblocks-video-plate, #3f3f46);
+	box-shadow: none;
+	color: var(--uniblocks-video-play-color, #fff);
+}
+
+.uniblocks-video .uniblocks-video__play {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	place-items: center;
+	width: 100%;
+	min-width: 0;
+	height: 100%;
+	min-height: 0;
+	margin: 0;
+	padding: 0;
+	border-radius: 0;
+	font-size: max(1em, 16px);
+	line-height: 1;
+	cursor: pointer;
+}
+
+.uniblocks-video .uniblocks-video__poster {
+	grid-area: 1 / 1;
+	width: 100%;
+	max-width: none;
+	height: 100%;
+	border-radius: 0;
+	object-fit: cover;
+}
+
+/* The icon is a filled triangle on a disc of 4em, in the accent colour when one is set. */
+.uniblocks-video .uniblocks-video__icon {
+	box-sizing: content-box;
+	grid-area: 1 / 1;
+	width: 1.75em;
+	height: 1.75em;
+	padding: 1.125em;
+	border-radius: 50%;
+	background: var(--uniblocks-accent, rgb(0 0 0 / 0.7));
+	fill: currentColor;
+	transition: transform 0.15s;
+}
+
+.uniblocks-video .uniblocks-video__play:is(:hover, :focus-visible) .uniblocks-video__icon {
+	transform: scale(1.08);
+}
+
+/* The focus ring is drawn around the disc, dark inside and light outside, so it shows on any poster. */
+.uniblocks-video .uniblocks-video__play:focus-visible {
+	outline: 0;
+}
+
+.uniblocks-video .uniblocks-video__play:focus-visible .uniblocks-video__icon {
+	box-shadow: 0 0 0 3px #000, 0 0 0 6px #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.uniblocks-video .uniblocks-video__icon {
+		transition: none;
+	}
+}

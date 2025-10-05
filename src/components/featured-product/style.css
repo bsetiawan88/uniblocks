@@ -1,0 +1,28 @@
+/* Featured product. The panel background is a --uniblocks-* custom property; the rest comes from WooCommerce and the theme. */
+.uniblocks-featured-product {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 24px;
+	align-items: center;
+}
+
+.uniblocks-featured-product--right { flex-direction: row-reverse; }
+.uniblocks-featured-product--top { flex-direction: column; align-items: stretch; }
+
+.uniblocks-featured-product__image { flex: 1 1 280px; }
+
+.uniblocks-featured-product__image img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+.uniblocks-featured-product__body {
+	flex: 1 1 280px;
+	padding: 16px;
+	background: var(--uniblocks-featured-product-overlay, transparent);
+}
+
+.uniblocks-featured-product__title { margin: 0 0 8px; }
+.uniblocks-featured-product__title a { text-decoration: none; color: inherit; }
+.uniblocks-featured-product .price { margin: 0 0 12px; }

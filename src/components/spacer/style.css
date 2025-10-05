@@ -1,0 +1,4 @@
+/* Spacer. Its height is the --uniblocks-spacer-height custom property. */
+.uniblocks-spacer {
+	height: var(--uniblocks-spacer-height, 2rem);
+}

@@ -1,0 +1,143 @@
+/* Call to action. Themable values are --uniblocks-* custom properties; the font comes from the theme. */
+/* Specificity: themes and page builders style every heading of their content with rules such as `.content h2`
+	(one class and one element: 0,1,1), which beat a single class (0,1,0). The rule of the title is therefore
+	written with two of the component's own classes (0,2,0). */
+/* The button is the Button component and is styled by its stylesheet. */
+/* Border box: a max width from the builder (Gutenberg's constrained layout content size) includes the padding. */
+.uniblocks-call-to-action {
+	position: relative;
+	isolation: isolate;
+	box-sizing: border-box;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	align-content: start;
+	gap: var(--uniblocks-call-to-action-gap, var(--uniblocks-space, 1rem));
+	padding: var(--uniblocks-call-to-action-padding, 2rem);
+	border-radius: var(--uniblocks-call-to-action-radius, var(--uniblocks-radius, 0.5rem));
+	background: var(--uniblocks-call-to-action-bg, rgba(128, 128, 128, 0.1));
+	color: var(--uniblocks-call-to-action-color, inherit);
+	overflow-wrap: anywhere;
+}
+
+/* Left is the start of the row and right its end, so both follow the reading direction. */
+.uniblocks-call-to-action--left {
+	justify-items: start;
+	text-align: start;
+}
+
+.uniblocks-call-to-action--center {
+	justify-items: center;
+	text-align: center;
+}
+
+.uniblocks-call-to-action--right {
+	justify-items: end;
+	text-align: end;
+}
+
+/* The default padding is the rule of the panel; the two sizes replace it. */
+.uniblocks-call-to-action--padding-compact {
+	padding: 40px;
+}
+
+.uniblocks-call-to-action--padding-roomy {
+	padding: 80px;
+}
+
+/* Cover is the rule of the image; these classes name the other two fits for backgrounds a theme sets on the panel. */
+.uniblocks-call-to-action--fit-contain {
+	background-size: contain;
+}
+
+.uniblocks-call-to-action--fit-auto {
+	background-size: auto;
+}
+
+/* The background image fills the panel under its content, with the corners of the panel. */
+.uniblocks-call-to-action .uniblocks-call-to-action__image {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	width: 100%;
+	max-width: none;
+	height: 100%;
+	margin: 0;
+	border-radius: inherit;
+	object-fit: cover;
+}
+
+/* The background is printed as an <img>: the same classes carry the fit to it, so contain and auto also work on the printed image. */
+.uniblocks-call-to-action--fit-contain .uniblocks-call-to-action__image {
+	object-fit: contain;
+}
+
+.uniblocks-call-to-action--fit-auto .uniblocks-call-to-action__image {
+	object-fit: none;
+}
+
+/* The icon is 1em wide and high, so its font size is its size. */
+.uniblocks-call-to-action__icon {
+	font-size: var(--uniblocks-call-to-action-icon-size, 2.5rem);
+}
+
+/* The title keeps the font of a theme heading and follows the text colour of the panel. */
+.uniblocks-call-to-action .uniblocks-call-to-action__title {
+	margin: 0;
+	max-width: var(--uniblocks-call-to-action-content-width, none);
+	color: inherit;
+}
+
+/* A title size set in the component replaces the size the theme gives the title's tag; without one the heading keeps the theme size. */
+.uniblocks-call-to-action--has-title-size .uniblocks-call-to-action__title {
+	font-size: var(--uniblocks-call-to-action-title-size, inherit);
+}
+
+/* The text shares the readable width of the title and takes its own size. */
+.uniblocks-call-to-action .uniblocks-call-to-action__text {
+	max-width: var(--uniblocks-call-to-action-content-width, none);
+	font-size: var(--uniblocks-call-to-action-text-size, inherit);
+}
+
+.uniblocks-call-to-action__text > :first-child {
+	margin-top: 0;
+}
+
+.uniblocks-call-to-action__text > :last-child {
+	margin-bottom: 0;
+}
+
+/* Split layout (R35): the title and text beside the button, stacked again on phones (Layouts::BREAKPOINTS mobile). */
+.uniblocks-call-to-action--split {
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: center;
+	column-gap: 28px;
+}
+
+.uniblocks-call-to-action__body {
+	display: grid;
+	gap: 8px;
+}
+
+@media (max-width: 767px) {
+	.uniblocks-call-to-action--split {
+		grid-template-columns: minmax(0, 1fr);
+		align-items: start;
+	}
+
+	.uniblocks-call-to-action--split.uniblocks-call-to-action--padding-roomy {
+		padding: 32px 25px;
+	}
+}
+
+/* A title weight set in the component replaces the theme's heading weight (R35). */
+.uniblocks-call-to-action--tw-400 .uniblocks-call-to-action__title {
+	font-weight: 400;
+}
+
+.uniblocks-call-to-action--tw-600 .uniblocks-call-to-action__title {
+	font-weight: 600;
+}
+
+.uniblocks-call-to-action--tw-700 .uniblocks-call-to-action__title {
+	font-weight: 700;
+}

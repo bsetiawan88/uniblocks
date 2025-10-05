@@ -1,0 +1,14 @@
+{
+	"name": "product-page",
+	"title": "Product Page",
+	"description": "A complete WooCommerce product page: gallery, summary, add to cart form, tabs and related products.",
+	"category": "store",
+	"plugin": "woocommerce",
+	"icon": "layout-template",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"product": { "type": "product", "label": "Product" }
+	}
+}

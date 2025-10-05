@@ -1,0 +1,166 @@
+/* Heading. Themable values are --uniblocks-* custom properties; font and text colour come from the theme. */
+/* Specificity: themes and page builders style every heading, paragraph and link of their content with rules such as
+	`.content h2` (one class and one element: 0,1,1), which beat a single class (0,1,0). The title, link and
+	subheading rules are therefore written with two of the component's own classes (0,2,0), and the link states
+	with a pseudo-class more, as a theme's `a:hover` rule can carry two classes; the other rules keep one class. */
+/* One column that cannot grow past its container; the alignment places the eyebrow, the title, the separator and the subheading in it. */
+.uniblocks-heading {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--uniblocks-heading-gap, var(--uniblocks-space, 0.5rem));
+	overflow-wrap: break-word;
+}
+
+/* The bottom margin is set only when the component asks for one: a fallback would replace the margin the theme gives the heading's tag. */
+.uniblocks-heading.uniblocks-heading--mb {
+	margin-bottom: var(--uniblocks-heading-margin, 0);
+}
+
+.uniblocks-heading--left {
+	justify-items: start;
+	text-align: left;
+}
+
+.uniblocks-heading--center {
+	justify-items: center;
+	text-align: center;
+}
+
+.uniblocks-heading--right {
+	justify-items: end;
+	text-align: right;
+}
+
+.uniblocks-heading .uniblocks-heading__title {
+	max-width: var(--uniblocks-heading-max-width, 100%);
+	margin: 0;
+}
+
+/* The colour and the size sit on the element inside the title: left unset they inherit what the theme gives the
+	title's tag, which a declaration on the title itself would replace. As a block it has no line of the title's
+	own size around it, so a smaller size also brings the lines closer. The line height is a plain number: the one
+	a theme or page builder gives the tag can be a fixed length, which would not follow the size. */
+.uniblocks-heading .uniblocks-heading__text,
+.uniblocks-heading .uniblocks-heading__link,
+.uniblocks-heading .uniblocks-heading__link:is(:hover, :focus) {
+	display: block;
+	color: var(--uniblocks-heading-color, inherit);
+	font-size: var(--uniblocks-heading-size, inherit);
+	line-height: var(--uniblocks-heading-line-height, 1.2);
+	text-decoration: none;
+}
+
+/* A line height chosen in the component replaces the 1.2 of the rule above: the modifiers set the variable that rule reads. */
+.uniblocks-heading--lh-1 {
+	--uniblocks-heading-line-height: 1;
+}
+
+.uniblocks-heading--lh-11 {
+	--uniblocks-heading-line-height: 1.1;
+}
+
+.uniblocks-heading--lh-12 {
+	--uniblocks-heading-line-height: 1.2;
+}
+
+.uniblocks-heading--lh-13 {
+	--uniblocks-heading-line-height: 1.3;
+}
+
+/* A weight set in the component replaces the weight the theme gives the title's tag; the inner element carries it, and the modifiers keep two of the component's own classes. */
+.uniblocks-heading--w-400 .uniblocks-heading__text,
+.uniblocks-heading--w-400 .uniblocks-heading__link {
+	font-weight: 400;
+}
+
+.uniblocks-heading--w-500 .uniblocks-heading__text,
+.uniblocks-heading--w-500 .uniblocks-heading__link {
+	font-weight: 500;
+}
+
+.uniblocks-heading--w-600 .uniblocks-heading__text,
+.uniblocks-heading--w-600 .uniblocks-heading__link {
+	font-weight: 600;
+}
+
+.uniblocks-heading--w-700 .uniblocks-heading__text,
+.uniblocks-heading--w-700 .uniblocks-heading__link {
+	font-weight: 700;
+}
+
+.uniblocks-heading .uniblocks-heading__link:is(:hover, :focus-visible) {
+	text-decoration: underline;
+}
+
+.uniblocks-heading .uniblocks-heading__link:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
+/* The highlight is underlined in the accent colour, so it shows before a highlight colour is chosen. */
+.uniblocks-heading__highlight {
+	color: var(--uniblocks-accent, inherit);
+	text-decoration: underline;
+	text-decoration-color: var(--uniblocks-accent, currentColor);
+	text-decoration-thickness: 0.12em;
+	text-underline-offset: 0.15em;
+}
+
+/* R49: the highlight in italic, without the underline (a display serif's accent words). */
+.uniblocks-heading--hl-italic .uniblocks-heading__highlight {
+	font-style: italic;
+	text-decoration: none;
+}
+
+/* The eyebrow introduces the title in the accent colour, at a fixed small size whatever the title's size. */
+.uniblocks-heading .uniblocks-heading__eyebrow {
+	color: var(--uniblocks-heading-eyebrow-color, var(--uniblocks-accent, inherit));
+	font-size: 1em;
+	font-weight: 500;
+	line-height: 1.4;
+	margin: 0;
+}
+
+/* Small capitals between two short lines (R35), centred with a centred heading. */
+.uniblocks-heading--eyebrow-caps .uniblocks-heading__eyebrow {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	font-size: 0.76rem;
+	font-weight: 800;
+	letter-spacing: 0.2em;
+	line-height: 1.6;
+	text-transform: uppercase;
+}
+
+.uniblocks-heading--eyebrow-caps .uniblocks-heading__eyebrow::before,
+.uniblocks-heading--eyebrow-caps .uniblocks-heading__eyebrow::after {
+	content: "";
+	width: 28px;
+	height: 1px;
+	background: currentColor;
+}
+
+.uniblocks-heading--eyebrow-caps.uniblocks-heading--center .uniblocks-heading__eyebrow {
+	justify-content: center;
+}
+
+.uniblocks-heading__separator {
+	display: block;
+	width: var(--uniblocks-heading-separator-width, 3rem);
+	max-width: 100%;
+	height: var(--uniblocks-heading-separator-height, 3px);
+	border-radius: var(--uniblocks-radius, 0);
+	background: var(--uniblocks-accent, currentColor);
+}
+
+.uniblocks-heading .uniblocks-heading__sub {
+	max-width: 100%;
+	margin: 0;
+	color: var(--uniblocks-muted, inherit);
+}
+
+/* Tight tracking (R35): the title's letters drawn closer, as display serifs are set. */
+.uniblocks-heading--tight .uniblocks-heading__title {
+	letter-spacing: -0.035em;
+}

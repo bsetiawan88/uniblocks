@@ -1,0 +1,16 @@
+/* Visibility feature (`Features::hide()`): hides the element that owns the component's space, so it takes none.
+	The ranges are the engine breakpoints (`Layouts::BREAKPOINTS`: tablet 768 to 1024 px, mobile up to 767 px), the ones
+	Gutenberg uses; Elementor and Beaver Builder put the class on their own wrapper but size their own devices with
+	breakpoints of their own, so a component may hide a few pixels earlier or later there. That drift is accepted, no
+	breakpoint is added. `!important` lets the class beat the display of any component rule, which a utility must. */
+@media (min-width: 768px) and (max-width: 1024px) {
+	.uniblocks-hide-tablet {
+		display: none !important;
+	}
+}
+
+@media (max-width: 767px) {
+	.uniblocks-hide-mobile {
+		display: none !important;
+	}
+}

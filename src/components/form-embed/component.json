@@ -1,0 +1,13 @@
+{
+	"name": "form-embed",
+	"title": "Form Embed",
+	"description": "A form of Contact Form 7, WPForms, Fluent Forms or Gravity Forms, printed through the plugin's own shortcode. The form plugin handles the entries and any spam protection it is set up with (such as reCAPTCHA or Turnstile, which load their scripts from an outside host as that plugin is configured).",
+	"category": "interactive",
+	"icon": "file-code",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"form": { "type": "pick", "from": "forms", "label": "Form" }
+	}
+}

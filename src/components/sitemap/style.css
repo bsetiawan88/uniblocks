@@ -1,0 +1,6 @@
+/* Sitemap. Colours come from the theme. */
+.uniblocks-sitemap__title { margin: 1.5rem 0 0.5rem; }
+.uniblocks-sitemap__title:first-child { margin-top: 0; }
+.uniblocks-sitemap__list { margin: 0; padding-left: 1.25rem; }
+.uniblocks-sitemap__list a { color: inherit; }
+.uniblocks-sitemap.is-preview a { pointer-events: none; }

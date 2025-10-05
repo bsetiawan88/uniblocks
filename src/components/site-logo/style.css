@@ -1,0 +1,2 @@
+/* Site Logo. */
+.uniblocks-site-logo__image { display: block; width: var(--uniblocks-site-logo-width, auto); max-width: 100%; height: auto; }

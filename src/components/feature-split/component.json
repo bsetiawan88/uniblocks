@@ -1,0 +1,50 @@
+{
+	"name": "feature-split",
+	"title": "Feature Split",
+	"description": "An image beside a column of any blocks, widgets or modules, with an optional soft panel and padding.",
+	"category": "content",
+	"icon": "panel-left",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"slot": true,
+	"properties": {
+		"image": { "type": "image", "label": "Image" },
+		"alt": { "type": "text", "label": "Alternative text", "default": "" },
+		"imagePosition": {
+			"type": "select",
+			"label": "Image position",
+			"options": { "left": "Left", "right": "Right" },
+			"default": "left"
+		},
+		"gap": { "type": "number", "label": "Gap", "unit": "px", "min": 0, "max": 200, "step": 1, "presets": [16, 24, 40, 60], "cssVar": "--uniblocks-feature-split-gap" },
+		"contentGap": { "type": "number", "label": "Content gap", "unit": "px", "min": 0, "max": 100, "step": 1, "presets": [16, 20, 24, 40], "cssVar": "--uniblocks-feature-split-content-gap" },
+		"padding": {
+			"type": "select",
+			"label": "Padding",
+			"options": { "none": "None", "compact": "Compact", "roomy": "Roomy" },
+			"default": "none"
+		},
+		"panel": {
+			"type": "select",
+			"label": "Panel",
+			"options": { "none": "None", "soft": "Soft" },
+			"default": "none"
+		},
+		"mediaPadding": { "type": "number", "label": "Media padding", "unit": "px", "min": 0, "max": 100, "step": 1, "presets": [0, 30, 40, 60], "cssVar": "--uniblocks-feature-split-media-padding" },
+		"imageRadius": { "type": "number", "label": "Image corner radius", "unit": "px", "min": 0, "max": 100, "step": 1, "presets": [0, 20, 24, 30], "cssVar": "--uniblocks-feature-split-image-radius" },
+		"imageWidth": { "type": "number", "label": "Image width (% of the row)", "step": 1, "presets": [40, 50, 60], "cssVar": "--uniblocks-feature-split-image-width" },
+		"imageFit": {
+			"type": "select",
+			"label": "Image fit",
+			"options": { "cover": "Cover", "contain": "Contain" },
+			"default": "cover"
+		},
+		"alignItems": {
+			"type": "select",
+			"label": "Vertical alignment",
+			"options": { "start": "Start", "center": "Center" },
+			"default": "center"
+		}
+	}
+}

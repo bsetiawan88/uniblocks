@@ -1,0 +1,17 @@
+{
+	"name": "search",
+	"title": "Search",
+	"description": "A search form for the site, inline or opened in a dialog by a button, optionally limited to one post type.",
+	"category": "interactive",
+	"icon": "search",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["elementor", "beaver"],
+	"helpers": ["lightbox"],
+	"properties": {
+		"mode": { "type": "select", "label": "Mode", "options": { "inline": "Inline form", "dialog": "Button that opens a dialog" }, "default": "inline" },
+		"postType": { "type": "pick", "from": "post-types", "label": "Search only this post type (empty: all)" },
+		"placeholder": { "type": "text", "label": "Placeholder", "default": "Search" },
+		"buttonIcon": { "type": "icon", "label": "Button icon", "default": "search" }
+	}
+}

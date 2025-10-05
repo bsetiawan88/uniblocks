@@ -1,0 +1,9 @@
+/* Product search. The width is a --uniblocks-* custom property; the form itself is WooCommerce's. */
+.uniblocks-product-search form {
+	width: var(--uniblocks-product-search-width, 100%);
+	max-width: 100%;
+}
+
+.uniblocks-product-search--left form { margin-right: auto; }
+.uniblocks-product-search--center form { margin-inline: auto; }
+.uniblocks-product-search--right form { margin-left: auto; }

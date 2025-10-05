@@ -1,0 +1,11 @@
+/vendor/
+src/vendor
+composer.lock
+.vscode/
+dist/
+*.zip
+node_modules
+.env
+.*/
+.DS_Store
+src/assets/layouts/zz-test/

@@ -1,0 +1,60 @@
+/* Team member. Themable values are --uniblocks-* custom properties; font and text colour come from the theme. */
+/* Specificity: themes and page builders style every heading and image of their content with rules such as
+	`.content h3` (one class and one element: 0,1,1), which beat a single class (0,1,0). The rules of the photo
+	and the name are therefore written with two of the component's own classes (0,2,0). */
+/* The links are the Social icons component and are styled by its stylesheet. */
+.uniblocks-team-member {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	align-content: start;
+	gap: var(--uniblocks-space, 0.5rem);
+	padding: var(--uniblocks-team-member-padding, 1.5rem);
+	border-radius: var(--uniblocks-radius, 0.5rem);
+	background: var(--uniblocks-team-member-bg, rgba(128, 128, 128, 0.1));
+	color: var(--uniblocks-team-member-color, inherit);
+	overflow-wrap: anywhere;
+}
+
+/* Left is the start of the row and right its end, so both follow the reading direction. */
+.uniblocks-team-member--left {
+	justify-items: start;
+	text-align: start;
+}
+
+.uniblocks-team-member--center {
+	justify-items: center;
+	text-align: center;
+}
+
+.uniblocks-team-member--right {
+	justify-items: end;
+	text-align: end;
+}
+
+.uniblocks-team-member .uniblocks-team-member__photo {
+	width: var(--uniblocks-team-member-photo-size, 6rem);
+	max-width: 100%;
+	height: auto;
+	aspect-ratio: 1;
+	border-radius: 50%;
+	object-fit: cover;
+}
+
+/* The name keeps the font of a theme heading and follows the text colour of the card. */
+.uniblocks-team-member .uniblocks-team-member__name {
+	margin: 0;
+	color: inherit;
+}
+
+.uniblocks-team-member__role {
+	color: var(--uniblocks-muted, inherit);
+	font-size: 0.875em;
+}
+
+.uniblocks-team-member__bio > :first-child {
+	margin-top: 0;
+}
+
+.uniblocks-team-member__bio > :last-child {
+	margin-bottom: 0;
+}

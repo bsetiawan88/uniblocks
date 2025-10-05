@@ -1,0 +1,29 @@
+{
+	"name": "image-gallery",
+	"title": "Image Gallery",
+	"description": "Images in a grid, masonry or justified layout, with an optional lightbox.",
+	"category": "media",
+	"icon": "images",
+	"schemaVersion": 2,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"helpers": ["lightbox"],
+	"properties": {
+		"images": { "type": "gallery", "label": "Images", "default": [{ "url": "assets/placeholder.svg", "alt": "Placeholder image 1" }, { "url": "assets/placeholder.svg", "alt": "Placeholder image 2" }, { "url": "assets/placeholder.svg", "alt": "Placeholder image 3" }] },
+		"layout": {
+			"type": "select",
+			"label": "Layout",
+			"options": { "grid": "Grid", "masonry": "Masonry", "justified": "Justified" },
+			"default": "grid"
+		},
+		"imageSize": {
+			"type": "select",
+			"label": "Image size",
+			"options": { "thumbnail": "Thumbnail", "medium": "Medium", "large": "Large", "full": "Full" },
+			"default": "medium"
+		},
+		"lightbox": { "type": "boolean", "label": "Open in lightbox", "default": true },
+		"columns": { "type": "number", "label": "Columns", "min": 1, "max": 8, "step": 1, "default": 3, "cssVar": "--uniblocks-image-gallery-columns" },
+		"gap": { "type": "number", "label": "Gap", "unit": "px", "min": 0, "max": 100, "step": 1, "cssVar": "--uniblocks-image-gallery-gap" }
+	}
+}

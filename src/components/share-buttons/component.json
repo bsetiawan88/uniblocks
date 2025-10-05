@@ -1,0 +1,33 @@
+{
+	"name": "share-buttons",
+	"title": "Share Buttons",
+	"description": "Buttons that share the current page on Facebook, X, WhatsApp or by email.",
+	"category": "content",
+	"icon": "share-2",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"showFacebook": { "type": "boolean", "label": "Facebook", "default": true },
+		"showX": { "type": "boolean", "label": "X", "default": true },
+		"showWhatsapp": { "type": "boolean", "label": "WhatsApp", "default": true },
+		"showEmail": { "type": "boolean", "label": "Email", "default": true },
+		"showLabels": { "type": "boolean", "label": "Show the names", "default": false },
+		"shape": {
+			"type": "select",
+			"label": "Shape",
+			"options": { "none": "None", "circle": "Circle", "rounded": "Rounded", "square": "Square" },
+			"default": "rounded"
+		},
+		"alignment": {
+			"type": "select",
+			"label": "Alignment",
+			"options": { "left": "Left", "center": "Center", "right": "Right" },
+			"default": "left"
+		},
+		"iconColor": { "type": "color", "label": "Icon and text color", "default": "", "cssVar": "--uniblocks-share-buttons-color" },
+		"backgroundColor": { "type": "color", "label": "Background color", "default": "", "cssVar": "--uniblocks-share-buttons-bg" },
+		"size": { "type": "number", "label": "Icon size", "unit": "px", "min": 8, "max": 100, "step": 1, "cssVar": "--uniblocks-share-buttons-size" },
+		"gap": { "type": "number", "label": "Gap", "unit": "px", "min": 0, "max": 100, "step": 1, "cssVar": "--uniblocks-share-buttons-gap" }
+	}
+}

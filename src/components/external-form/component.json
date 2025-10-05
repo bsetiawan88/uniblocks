@@ -1,0 +1,13 @@
+{
+	"name": "external-form",
+	"title": "External Form",
+	"description": "A slot for the form of an installed form plugin (Contact Form 7, WPForms, Fluent Forms, Forminator and others), placed by its shortcode. The form plugin handles entries, email and spam protection; this component only prints its shortcode.",
+	"category": "interactive",
+	"icon": "external-link",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"shortcode": { "type": "text", "label": "Shortcode", "help": "One shortcode of a form plugin, for example [contact-form-7 id=\"12\"].", "default": "" }
+	}
+}

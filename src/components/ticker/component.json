@@ -1,0 +1,48 @@
+{
+	"name": "ticker",
+	"title": "Ticker",
+	"description": "A line of items that scrolls endlessly, with an optional label.",
+	"category": "interactive",
+	"icon": "radio",
+	"schemaVersion": 1,
+	"version": "1.2.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"label": { "type": "text", "label": "Label", "default": "Latest" },
+		"items": {
+			"type": "repeater",
+			"label": "Items",
+			"titleField": "text",
+			"fields": {
+				"text": { "type": "text", "label": "Text", "default": "News item" },
+				"image": { "type": "image", "label": "Image" },
+				"link": { "type": "link", "label": "Link" }
+			},
+			"default": [
+				{ "text": "New release is out" },
+				{ "text": "Free shipping this week" },
+				{ "text": "Join the community" }
+			]
+		},
+		"media": {
+			"type": "select",
+			"label": "Media",
+			"options": { "text": "Text", "image": "Images" },
+			"default": "text"
+		},
+		"speed": { "type": "number", "label": "Seconds per loop", "unit": "s", "min": 5, "max": 120, "step": 1, "default": 30, "cssVar": "--uniblocks-ticker-duration" },
+		"direction": {
+			"type": "select",
+			"label": "Direction",
+			"options": { "left": "Left", "right": "Right" },
+			"default": "left"
+		},
+		"pauseOnHover": { "type": "boolean", "label": "Pause on hover", "default": true },
+		"fade": { "type": "boolean", "label": "Fade edges", "default": true },
+		"imageHeight": { "type": "number", "label": "Image height", "unit": "px", "min": 0, "max": 200, "step": 1, "presets": [24, 32, 40, 50, 60], "cssVar": "--uniblocks-ticker-image-height" },
+		"gap": { "type": "number", "label": "Gap", "unit": "px", "min": 0, "max": 100, "step": 1, "presets": [0, 16, 24, 32, 50], "cssVar": "--uniblocks-ticker-gap" },
+		"itemPadding": { "type": "number", "label": "Item padding", "unit": "px", "min": 0, "max": 100, "step": 1, "presets": [0, 16, 30], "cssVar": "--uniblocks-ticker-item-padding" },
+		"textColor": { "type": "color", "label": "Text color", "default": "", "cssVar": "--uniblocks-ticker-color" },
+		"accentColor": { "type": "color", "label": "Label color", "default": "", "cssVar": "--uniblocks-accent" }
+	}
+}

@@ -1,0 +1,27 @@
+{
+	"name": "image",
+	"title": "Image",
+	"description": "Image with an optional caption and link.",
+	"category": "media",
+	"icon": "image-plus",
+	"schemaVersion": 1,
+	"version": "1.1.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"features": ["entrance", "tooltip", "sticky", "visibility"],
+	"properties": {
+		"image": { "type": "image", "label": "Image" },
+		"alt": { "type": "text", "label": "Alternative text", "default": "" },
+		"caption": { "type": "text", "label": "Caption", "default": "" },
+		"link": { "type": "link", "label": "Link" },
+		"maxWidth": { "type": "number", "label": "Maximum width", "unit": "px", "min": 50, "max": 2000, "step": 10, "cssVar": "--uniblocks-image-max-width" },
+		"alignment": {
+			"type": "select",
+			"label": "Alignment",
+			"options": { "none": "None", "left": "Left", "center": "Center", "right": "Right" },
+			"default": "none"
+		},
+		"height": { "type": "number", "label": "Height", "help": "Crops the image to this height across its width (object-fit cover); unset, it keeps its own ratio.", "unit": "px", "min": 40, "max": 1200, "step": 1, "presets": [125, 145, 190, 220, 300, 394, 420], "cssVar": "--uniblocks-image-height" },
+		"radius": { "type": "number", "label": "Corner radius", "unit": "px", "min": 0, "max": 100, "step": 1, "presets": [13, 18], "cssVar": "--uniblocks-image-radius" },
+		"frameColor": { "type": "color", "label": "Frame color", "help": "An offset outline 18 px below and to the right of the image, with its corner radius; empty, no frame.", "default": "", "cssVar": "--uniblocks-image-frame-color" }
+	}
+}

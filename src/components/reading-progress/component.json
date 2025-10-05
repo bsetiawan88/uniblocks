@@ -1,0 +1,21 @@
+{
+	"name": "reading-progress",
+	"title": "Reading Progress",
+	"description": "A thin bar that fills as the visitor scrolls down the page.",
+	"category": "interactive",
+	"icon": "bar-chart-horizontal",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"features": [],
+	"properties": {
+		"position": {
+			"type": "select",
+			"label": "Position",
+			"options": { "top": "Top", "bottom": "Bottom" },
+			"default": "top"
+		},
+		"height": { "type": "number", "label": "Height", "unit": "px", "min": 1, "max": 20, "step": 1, "default": 4, "cssVar": "--uniblocks-reading-progress-height" },
+		"accentColor": { "type": "color", "label": "Bar color", "default": "", "cssVar": "--uniblocks-accent" }
+	}
+}

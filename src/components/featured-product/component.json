@@ -1,0 +1,30 @@
+{
+	"name": "featured-product",
+	"title": "Featured Product",
+	"description": "A product spotlight with its image, name, price, short description and add to cart button.",
+	"category": "store",
+	"plugin": "woocommerce",
+	"icon": "star",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"requires": ["add-to-cart-button"],
+	"properties": {
+		"product": { "type": "product", "label": "Product" },
+		"layout": {
+			"type": "select",
+			"label": "Layout",
+			"options": { "left": "Image left", "right": "Image right", "top": "Image top" },
+			"default": "left"
+		},
+		"size": {
+			"type": "select",
+			"label": "Image size",
+			"options": { "woocommerce_single": "Single product", "woocommerce_thumbnail": "Thumbnail", "full": "Full" },
+			"default": "woocommerce_single"
+		},
+		"showDescription": { "type": "boolean", "label": "Show the short description", "default": true },
+		"button": { "type": "boolean", "label": "Show the add to cart button", "default": true },
+		"overlayColor": { "type": "color", "label": "Panel background color", "default": "", "cssVar": "--uniblocks-featured-product-overlay" }
+	}
+}

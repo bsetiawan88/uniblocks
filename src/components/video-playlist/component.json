@@ -1,0 +1,32 @@
+{
+	"name": "video-playlist",
+	"title": "Video Playlist",
+	"description": "A player with a list of videos; the player of YouTube or Vimeo loads only when a video is played.",
+	"category": "media",
+	"icon": "list-video",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"items": {
+			"type": "repeater",
+			"label": "Videos",
+			"titleField": "title",
+			"fields": {
+				"title": { "type": "text", "label": "Title", "default": "Video" },
+				"source": {
+					"type": "select",
+					"label": "Source",
+					"options": { "hosted": "Media library", "external": "YouTube or Vimeo" },
+					"default": "external"
+				},
+				"file": { "type": "media", "label": "Video file", "mime": "video" },
+				"externalUrl": { "type": "text", "label": "YouTube or Vimeo URL", "default": "" },
+				"poster": { "type": "image", "label": "Poster image" },
+				"duration": { "type": "text", "label": "Duration", "default": "" }
+			},
+			"default": [{ "title": "Video", "source": "external", "externalUrl": "", "duration": "" }]
+		},
+		"accentColor": { "type": "color", "label": "Accent color", "default": "", "cssVar": "--uniblocks-accent" }
+	}
+}

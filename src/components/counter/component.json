@@ -1,0 +1,22 @@
+{
+	"name": "counter",
+	"title": "Counter",
+	"description": "A number that counts up when it scrolls into view.",
+	"category": "interactive",
+	"icon": "calculator",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"features": ["link", "entrance", "sticky", "visibility"],
+	"helpers": ["in-view"],
+	"properties": {
+		"start": { "type": "number", "label": "Start", "step": 1, "default": 0 },
+		"end": { "type": "number", "label": "End", "step": 1, "default": 1200 },
+		"duration": { "type": "number", "label": "Duration", "unit": "ms", "min": 0, "max": 10000, "step": 100, "default": 2000 },
+		"prefix": { "type": "text", "label": "Prefix", "default": "" },
+		"suffix": { "type": "text", "label": "Suffix", "default": "+" },
+		"separator": { "type": "boolean", "label": "Thousands separator", "default": true },
+		"title": { "type": "text", "label": "Title", "default": "Happy customers" },
+		"accentColor": { "type": "color", "label": "Number color", "default": "", "cssVar": "--uniblocks-accent" }
+	}
+}

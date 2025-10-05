@@ -1,0 +1,22 @@
+/*
+ * Link helper (feature `link`): `Features::wrap()` prints the component inside `.uniblocks-linked` with an
+ * `a.uniblocks-linked__overlay` over all of it. Links and controls inside the component stay clickable above it.
+ */
+.uniblocks-linked {
+	position: relative;
+}
+
+.uniblocks-linked__overlay {
+	position: absolute;
+	inset: 0;
+}
+
+.uniblocks-linked__overlay:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: -2px;
+}
+
+.uniblocks-linked :is(a, button, input, select, textarea):not(.uniblocks-linked__overlay) {
+	position: relative;
+	z-index: 1;
+}

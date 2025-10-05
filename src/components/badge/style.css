@@ -1,0 +1,106 @@
+/* Badge. Themable values are --uniblocks-* custom properties; the font family comes from the theme. */
+/* Specificity: the body is a link when the badge has one, and themes and page builders style every link of their
+	content with rules such as `.content a` (one class and one element: 0,1,1) and `.content a:hover` (0,2,1).
+	The rules of the body are therefore written with two of the component's own classes (0,2,0) and those of its
+	hover and focus states with three; the text colour is set on the label and the icon, which no link rule reaches. */
+/* The root is a row without a box of its own: it places the body, which is as wide as its content. */
+.uniblocks-badge {
+	display: flex;
+}
+
+/* Left is the start of the row and right its end, so both follow the reading direction. */
+.uniblocks-badge--center {
+	justify-content: center;
+}
+
+.uniblocks-badge--right {
+	justify-content: flex-end;
+}
+
+/* A long label wraps inside the container. */
+.uniblocks-badge .uniblocks-badge__body {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.375em;
+	box-sizing: border-box;
+	max-width: 100%;
+	padding: 0.25em 0.75em;
+	border-radius: 999px;
+	background: var(--uniblocks-badge-bg, var(--uniblocks-badge-variant-bg));
+	box-shadow: none;
+	font-size: 0.875em;
+	font-weight: 600;
+	line-height: 1.25;
+	text-decoration: none;
+}
+
+.uniblocks-badge:is(.uniblocks-badge--left, .uniblocks-badge--center, .uniblocks-badge--right) .uniblocks-badge__body:hover,
+.uniblocks-badge:is(.uniblocks-badge--left, .uniblocks-badge--center, .uniblocks-badge--right) .uniblocks-badge__body:focus {
+	box-shadow: none;
+	text-decoration: none;
+}
+
+.uniblocks-badge:is(.uniblocks-badge--left, .uniblocks-badge--center, .uniblocks-badge--right) .uniblocks-badge__body:focus-visible {
+	outline: 2px solid var(--uniblocks-accent, currentColor);
+	outline-offset: 2px;
+}
+
+.uniblocks-badge .uniblocks-badge__body[href]:hover {
+	filter: brightness(0.92);
+}
+
+.uniblocks-badge__label,
+.uniblocks-badge__icon {
+	color: var(--uniblocks-badge-color, var(--uniblocks-badge-variant-color));
+}
+
+.uniblocks-badge__label {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.uniblocks-badge__icon {
+	flex: none;
+}
+
+/* Variants: a light background with a dark text of the same hue, at a contrast of 6:1 or more. */
+.uniblocks-badge--neutral {
+	--uniblocks-badge-variant-bg: var(--uniblocks-badge-neutral-bg, #e5e7eb);
+	--uniblocks-badge-variant-color: var(--uniblocks-badge-neutral-color, #1f2937);
+}
+
+.uniblocks-badge--info {
+	--uniblocks-badge-variant-bg: var(--uniblocks-badge-info-bg, #dbeafe);
+	--uniblocks-badge-variant-color: var(--uniblocks-badge-info-color, #1e40af);
+}
+
+.uniblocks-badge--success {
+	--uniblocks-badge-variant-bg: var(--uniblocks-badge-success-bg, #dcfce7);
+	--uniblocks-badge-variant-color: var(--uniblocks-badge-success-color, #166534);
+}
+
+.uniblocks-badge--warning {
+	--uniblocks-badge-variant-bg: var(--uniblocks-badge-warning-bg, #fef3c7);
+	--uniblocks-badge-variant-color: var(--uniblocks-badge-warning-color, #92400e);
+}
+
+.uniblocks-badge--danger {
+	--uniblocks-badge-variant-bg: var(--uniblocks-badge-danger-bg, #fee2e2);
+	--uniblocks-badge-variant-color: var(--uniblocks-badge-danger-color, #991b1b);
+}
+
+.uniblocks-badge--rounded .uniblocks-badge__body {
+	border-radius: var(--uniblocks-radius, 0.375em);
+}
+
+.uniblocks-badge--square .uniblocks-badge__body {
+	border-radius: 0;
+}
+
+.uniblocks-badge--small .uniblocks-badge__body {
+	font-size: 0.75em;
+}
+
+.uniblocks-badge--large .uniblocks-badge__body {
+	font-size: 1em;
+}

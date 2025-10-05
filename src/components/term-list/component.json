@@ -1,0 +1,17 @@
+{
+	"name": "term-list",
+	"title": "Term List",
+	"description": "The terms of a public taxonomy (categories, tags or a custom one) as a list or inline links. For WooCommerce product categories use Category List.",
+	"category": "content",
+	"icon": "tags",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"taxonomy": { "type": "pick", "from": "taxonomies", "label": "Taxonomy (empty: categories)" },
+		"showCount": { "type": "boolean", "label": "Show the post count", "default": true },
+		"hierarchical": { "type": "boolean", "label": "Show the hierarchy", "default": true },
+		"hideEmpty": { "type": "boolean", "label": "Hide empty terms", "default": true },
+		"layout": { "type": "select", "label": "Layout", "options": { "list": "List", "inline": "Inline" }, "default": "list" }
+	}
+}

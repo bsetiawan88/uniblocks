@@ -1,0 +1,6 @@
+/* Term List. Colours come from the theme. */
+.uniblocks-term-list__list { margin: 0; padding: 0; list-style: none; }
+.uniblocks-term-list__list ul { padding-left: 1em; list-style: none; }
+.uniblocks-term-list--inline > .uniblocks-term-list__list { display: flex; flex-wrap: wrap; gap: 0.5em 1em; }
+.uniblocks-term-list--inline ul { display: inline; padding-left: 0.5em; }
+.uniblocks-term-list__list .cat-item a { color: inherit; }

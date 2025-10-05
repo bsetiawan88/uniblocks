@@ -1,0 +1,35 @@
+{
+	"name": "slider",
+	"title": "Slider",
+	"description": "Full-width slides with a background image, heading, text and button, with arrows, dots and autoplay.",
+	"category": "interactive",
+	"icon": "gallery-horizontal",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"helpers": ["carousel"],
+	"requires": ["button"],
+	"properties": {
+		"slides": {
+			"type": "repeater",
+			"label": "Slides",
+			"titleField": "heading",
+			"fields": {
+				"image": { "type": "image", "label": "Background image" },
+				"heading": { "type": "text", "label": "Heading", "default": "Slide heading" },
+				"text": { "type": "text", "label": "Text", "default": "" },
+				"buttonLabel": { "type": "text", "label": "Button text", "default": "" },
+				"link": { "type": "link", "label": "Button link" }
+			},
+			"default": [
+				{ "heading": "First slide", "text": "Text of the first slide.", "buttonLabel": "Learn more" },
+				{ "heading": "Second slide", "text": "Text of the second slide." }
+			]
+		},
+		"arrows": { "type": "boolean", "label": "Show arrows", "default": true },
+		"dots": { "type": "boolean", "label": "Show dots", "default": true },
+		"autoplay": { "type": "number", "label": "Autoplay (ms, 0 for off)", "unit": "ms", "min": 0, "max": 20000, "step": 500, "default": 0 },
+		"height": { "type": "number", "label": "Height", "unit": "px", "min": 200, "max": 1000, "step": 10, "cssVar": "--uniblocks-slider-height" },
+		"overlayColor": { "type": "color", "label": "Overlay color", "default": "", "cssVar": "--uniblocks-slider-overlay" }
+	}
+}

@@ -1,0 +1,16 @@
+{
+	"name": "add-to-cart-button",
+	"title": "Add to Cart Button",
+	"description": "An add to cart button for a WooCommerce product, with an optional price.",
+	"category": "store",
+	"plugin": "woocommerce",
+	"icon": "circle-plus",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"product": { "type": "product", "label": "Product" },
+		"showPrice": { "type": "boolean", "label": "Show the price", "default": false },
+		"quantity": { "type": "number", "label": "Quantity", "min": 1, "max": 100, "step": 1, "default": 1 }
+	}
+}

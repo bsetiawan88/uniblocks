@@ -1,0 +1,2 @@
+/* Product page. WooCommerce styles the page; a preview ignores clicks. */
+.uniblocks-product-page--preview { pointer-events: none; }

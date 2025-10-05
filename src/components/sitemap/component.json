@@ -1,0 +1,29 @@
+{
+	"name": "sitemap",
+	"title": "Sitemap",
+	"description": "Lists of the published content of the site by section: the posts of a post type or the terms of a taxonomy. Drafts, private and password-protected posts never show.",
+	"category": "content",
+	"icon": "network",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"sections": {
+			"type": "repeater",
+			"label": "Sections",
+			"titleField": "title",
+			"fields": {
+				"title": { "type": "text", "label": "Title", "default": "" },
+				"postType": { "type": "pick", "from": "post-types", "label": "Post type" },
+				"taxonomy": { "type": "pick", "from": "taxonomies", "label": "Taxonomy (replaces the post type)" },
+				"limit": { "type": "number", "label": "Most items", "min": 1, "max": 200, "step": 1, "default": 50 }
+			},
+			"default": [
+				{ "title": "Pages", "postType": "page", "taxonomy": "", "limit": 50 },
+				{ "title": "Posts", "postType": "post", "taxonomy": "", "limit": 50 },
+				{ "title": "Categories", "postType": "", "taxonomy": "category", "limit": 50 }
+			]
+		},
+		"titleTag": { "type": "select", "label": "Section title tag", "options": { "h2": "H2", "h3": "H3", "h4": "H4", "h5": "H5", "h6": "H6", "p": "p" }, "default": "h2" }
+	}
+}

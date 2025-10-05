@@ -1,0 +1,46 @@
+{
+	"name": "comparison-table",
+	"title": "Comparison Table",
+	"description": "Up to four plans in columns against a list of features, each cell a check, a cross or a text.",
+	"category": "content",
+	"icon": "columns-3",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"plans": {
+			"type": "repeater",
+			"label": "Plans (the first four are shown, one column each)",
+			"titleField": "name",
+			"fields": {
+				"name": { "type": "text", "label": "Plan name", "default": "Plan" },
+				"price": { "type": "text", "label": "Price", "default": "" },
+				"highlighted": { "type": "boolean", "label": "Highlight this plan", "default": false }
+			},
+			"default": [{ "name": "Basic" }, { "name": "Pro", "highlighted": true }, { "name": "Team" }]
+		},
+		"features": {
+			"type": "repeater",
+			"label": "Features",
+			"titleField": "label",
+			"fields": {
+				"label": { "type": "text", "label": "Feature", "default": "Feature" },
+				"cell1": { "type": "select", "label": "Plan 1 value", "options": { "text": "Text", "check": "Check", "cross": "Cross" }, "default": "text" },
+				"text1": { "type": "text", "label": "Plan 1 text", "default": "" },
+				"cell2": { "type": "select", "label": "Plan 2 value", "options": { "text": "Text", "check": "Check", "cross": "Cross" }, "default": "text" },
+				"text2": { "type": "text", "label": "Plan 2 text", "default": "" },
+				"cell3": { "type": "select", "label": "Plan 3 value", "options": { "text": "Text", "check": "Check", "cross": "Cross" }, "default": "text" },
+				"text3": { "type": "text", "label": "Plan 3 text", "default": "" },
+				"cell4": { "type": "select", "label": "Plan 4 value", "options": { "text": "Text", "check": "Check", "cross": "Cross" }, "default": "text" },
+				"text4": { "type": "text", "label": "Plan 4 text", "default": "" }
+			},
+			"default": [
+				{ "label": "Projects", "cell1": "text", "text1": "10", "cell2": "text", "text2": "25", "cell3": "text", "text3": "Unlimited" },
+				{ "label": "Email support", "cell1": "check", "cell2": "check", "cell3": "check" },
+				{ "label": "Priority support", "cell1": "cross", "cell2": "check", "cell3": "check" },
+				{ "label": "Custom domain", "cell1": "cross", "cell2": "cross", "cell3": "check" }
+			]
+		},
+		"accentColor": { "type": "color", "label": "Accent color", "default": "", "cssVar": "--uniblocks-accent" }
+	}
+}

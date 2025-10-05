@@ -1,0 +1,14 @@
+{
+	"name": "recently-viewed",
+	"title": "Recently Viewed",
+	"description": "The products the visitor viewed last, newest first, from WooCommerce's own session cookie (product ids only). It prints nothing until a product was viewed. A full-page cache shows a stale list.",
+	"category": "store",
+	"plugin": "woocommerce",
+	"icon": "history",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"number": { "type": "number", "label": "Products to show", "min": 1, "max": 15, "step": 1, "default": 4 }
+	}
+}

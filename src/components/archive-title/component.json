@@ -1,0 +1,19 @@
+{
+	"name": "archive-title",
+	"title": "Archive Title",
+	"description": "The title of the current archive (category, tag, author, date, post type). Prints nothing outside an archive.",
+	"category": "content",
+	"icon": "heading",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["elementor", "beaver"],
+	"properties": {
+		"tag": {
+			"type": "select",
+			"label": "HTML tag",
+			"options": { "h1": "H1", "h2": "H2", "h3": "H3", "h4": "H4", "h5": "H5", "h6": "H6", "p": "p" },
+			"default": "h1"
+		},
+		"showPrefix": { "type": "boolean", "label": "Show the prefix (Category:)", "default": false }
+	}
+}

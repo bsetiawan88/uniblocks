@@ -1,0 +1,14 @@
+{
+	"name": "order-confirmation",
+	"title": "Order Confirmation",
+	"description": "WooCommerce's thank-you page after an order. It prints only on the order-received page, and WooCommerce checks the order key and owner itself.",
+	"category": "store",
+	"plugin": "woocommerce",
+	"icon": "circle-check-big",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"showDetails": { "type": "boolean", "label": "Show the order details table", "default": true }
+	}
+}

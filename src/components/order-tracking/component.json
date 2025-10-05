@@ -1,0 +1,14 @@
+{
+	"name": "order-tracking",
+	"title": "Order Tracking",
+	"description": "WooCommerce's order tracking form: the visitor enters the order number and billing email, and WooCommerce shows the order status.",
+	"category": "store",
+	"plugin": "woocommerce",
+	"icon": "truck",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"alignment": { "type": "select", "label": "Alignment", "options": { "left": "Left", "center": "Center", "right": "Right" }, "default": "left" }
+	}
+}

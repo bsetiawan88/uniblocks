@@ -1,0 +1,227 @@
+/* Nav bar. Themable values are --uniblocks-* custom properties; font and text colour come from the theme. */
+/* Specificity: themes and page builders style every link of their content with rules such as `.content a`
+	(one class and one element: 0,1,1), which beat a single class (0,1,0). The list, the link rules and the
+	button gap are therefore written with two of the component's own classes (0,2,0); the root and the logo
+	keep one class. The button gap also beats the rule its own component writes for every link. */
+.uniblocks-navbar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--uniblocks-navbar-gap, 20px);
+	box-sizing: border-box;
+	padding: 12px 20px;
+	background: var(--uniblocks-navbar-bg, transparent);
+	color: var(--uniblocks-navbar-color, inherit);
+	transition: background-color 250ms ease;
+}
+
+/* While stuck (feature `sticky`, `sticky.js` adds `is-stuck`) the bar takes its stuck background: the class sits on the
+	root in Gutenberg and on the builder's own wrapper in Elementor and Beaver Builder. Without a stuck colour the fallback
+	is the bar's own background, so a bar that only sets `backgroundColor` keeps it while stuck. */
+.uniblocks-sticky.is-stuck .uniblocks-navbar,
+.uniblocks-navbar.uniblocks-sticky.is-stuck {
+	background: var(--uniblocks-navbar-stuck-bg, var(--uniblocks-navbar-bg, transparent));
+}
+
+/* A flush bar has no padding, so its content lines up with the column; at rest its background is painted around it by
+	two shadows as wide as the regular padding (12px 20px). */
+.uniblocks-navbar--flush {
+	padding: 0;
+	box-shadow: -8px 0 0 12px var(--uniblocks-navbar-bg, transparent), 8px 0 0 12px var(--uniblocks-navbar-bg, transparent);
+}
+
+/* Stuck, it frames its content inside the column, as Element Pack's stuck row gains its padding: the sides as padding,
+	the top and bottom as its background drawn 12px beyond the box, and the bar moved down 12px. Nothing changes size, so
+	the page never moves. The background layer sits behind the content (the sticky element is its stacking context). */
+.uniblocks-sticky.is-stuck .uniblocks-navbar--flush,
+.uniblocks-navbar--flush.uniblocks-sticky.is-stuck {
+	padding-inline: 20px;
+	translate: 0 12px;
+	box-shadow: none;
+	background: transparent;
+}
+
+.uniblocks-sticky.is-stuck .uniblocks-navbar--flush {
+	position: relative;
+}
+
+.uniblocks-sticky.is-stuck .uniblocks-navbar--flush::before,
+.uniblocks-navbar--flush.uniblocks-sticky.is-stuck::before {
+	content: "";
+	position: absolute;
+	inset: -12px 0;
+	z-index: -1;
+	border-radius: inherit;
+	background: var(--uniblocks-navbar-stuck-bg, var(--uniblocks-navbar-bg, transparent));
+}
+
+.uniblocks-navbar--pill {
+	border-radius: 100px;
+}
+
+.uniblocks-navbar--rounded {
+	border-radius: var(--uniblocks-radius, 8px);
+}
+
+/* The brand keeps its logo at the set width and never wider than the bar. */
+.uniblocks-navbar__brand {
+	display: block;
+	flex: none;
+}
+
+.uniblocks-navbar__logo {
+	display: block;
+	width: var(--uniblocks-navbar-logo-width, 150px);
+	max-width: 100%;
+	height: auto;
+}
+
+/* The navigation keeps its links in one row that wraps. */
+.uniblocks-navbar__nav {
+	min-width: 0;
+}
+
+.uniblocks-navbar .uniblocks-navbar__list {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--uniblocks-navbar-gap, 20px);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.uniblocks-navbar .uniblocks-navbar__list > li {
+	margin: 0;
+}
+
+.uniblocks-navbar .uniblocks-navbar__link {
+	color: var(--uniblocks-navbar-color, #464646);
+	font-size: var(--uniblocks-navbar-link-size, 16px);
+	font-weight: 500;
+	line-height: 1.6;
+	text-decoration: none;
+}
+
+/* The vertical padding needs its own class: the link is inline, so the padding would only push the text around instead of
+	growing the line box, and the released link keeps its inline box without one. */
+.uniblocks-navbar.uniblocks-navbar--lpad .uniblocks-navbar__link {
+	display: inline-flex;
+	align-items: center;
+	padding-top: var(--uniblocks-navbar-link-padding, 0);
+	padding-bottom: var(--uniblocks-navbar-link-padding, 0);
+}
+
+.uniblocks-navbar .uniblocks-navbar__link:is(:hover, :focus-visible) {
+	color: var(--uniblocks-navbar-link-hover, #5EA977);
+}
+
+/* A chosen weight of the call to action replaces the one the theme gives it; two of the component's own classes
+	keep it ahead of the link rules of the theme. */
+.uniblocks-navbar--bw-400 .uniblocks-navbar__button {
+	font-weight: 400;
+}
+
+.uniblocks-navbar--bw-500 .uniblocks-navbar__button {
+	font-weight: 500;
+}
+
+.uniblocks-navbar--bw-600 .uniblocks-navbar__button {
+	font-weight: 600;
+}
+
+/* The link of the page being visited keeps its colour while hovered. */
+.uniblocks-navbar .uniblocks-navbar__link.is-current,
+.uniblocks-navbar .uniblocks-navbar__link.is-current:is(:hover, :focus-visible) {
+	color: var(--uniblocks-navbar-link-active, var(--uniblocks-navbar-color, #464646));
+}
+
+/* The CTA reuses the Button component's link; its icon sits one gap away from the label. */
+.uniblocks-navbar .uniblocks-navbar__button {
+	gap: 12px;
+}
+
+/* No JavaScript menu: below a tablet the bar wraps and the links take a row of their own. */
+@media (max-width: 900px) {
+	.uniblocks-navbar {
+		flex-wrap: wrap;
+	}
+
+	.uniblocks-navbar__nav {
+		flex-basis: 100%;
+	}
+
+	.uniblocks-navbar__list {
+		flex-basis: 100%;
+	}
+}
+
+/* Collapse (`collapse`): the toggle stays hidden until the chosen engine breakpoint (`Layouts::BREAKPOINTS`) hides the
+	row of links and the call to action, both direct children of the root; the dialog holds the same ones. */
+.uniblocks-navbar .uniblocks-navbar__toggle {
+	display: none;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	font-size: var(--uniblocks-navbar-link-size, 16px);
+	cursor: pointer;
+}
+
+.uniblocks-navbar .uniblocks-navbar__toggle-icon,
+.uniblocks-navbar .uniblocks-navbar__close-icon {
+	width: 24px;
+	height: 24px;
+}
+
+@media (max-width: 1024px) {
+	.uniblocks-navbar--collapse-tablet > .uniblocks-navbar__nav,
+	.uniblocks-navbar--collapse-tablet > .uniblocks-button {
+		display: none;
+	}
+
+	.uniblocks-navbar--collapse-tablet .uniblocks-navbar__toggle {
+		display: inline-flex;
+	}
+}
+
+@media (max-width: 767px) {
+	.uniblocks-navbar--collapse-mobile > .uniblocks-navbar__nav,
+	.uniblocks-navbar--collapse-mobile > .uniblocks-button {
+		display: none;
+	}
+
+	.uniblocks-navbar--collapse-mobile .uniblocks-navbar__toggle {
+		display: inline-flex;
+	}
+}
+
+/* The dialog takes the bar's colours, its stuck background first (a solid one over the page), and stacks the links. */
+.uniblocks-navbar .uniblocks-navbar__dialog {
+	box-sizing: border-box;
+	width: min(320px, calc(100vw - 2rem));
+	background: var(--uniblocks-navbar-stuck-bg, var(--uniblocks-navbar-bg, #fff));
+	color: var(--uniblocks-navbar-color, inherit);
+}
+
+.uniblocks-navbar .uniblocks-navbar__close {
+	display: flex;
+	margin: 0 0 24px auto;
+	padding: 4px;
+	border: 0;
+	background: none;
+	color: inherit;
+	cursor: pointer;
+}
+
+.uniblocks-navbar .uniblocks-navbar__menu .uniblocks-navbar__list {
+	flex-direction: column;
+	align-items: flex-start;
+}
+
+.uniblocks-navbar .uniblocks-navbar__dialog .uniblocks-button {
+	margin-top: 24px;
+}

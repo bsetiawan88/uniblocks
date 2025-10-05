@@ -1,0 +1,15 @@
+{
+	"name": "product-reviews",
+	"title": "Product Reviews",
+	"description": "The customer reviews and review form of a WooCommerce product, on its own product page. Product tabs already holds a reviews tab.",
+	"category": "store",
+	"plugin": "woocommerce",
+	"icon": "message-circle-heart",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"product": { "type": "product", "label": "Product" },
+		"showForm": { "type": "boolean", "label": "Show the review form", "default": true }
+	}
+}

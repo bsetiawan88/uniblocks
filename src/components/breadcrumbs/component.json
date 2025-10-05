@@ -1,0 +1,16 @@
+{
+	"name": "breadcrumbs",
+	"title": "Breadcrumbs",
+	"description": "The trail from the home page to the current page, post or archive. Prints nothing on pages without a trail.",
+	"category": "content",
+	"icon": "chevron-right",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"separator": { "type": "icon", "label": "Separator", "default": "chevron-right" },
+		"showHome": { "type": "boolean", "label": "Show the home link", "default": true },
+		"homeLabel": { "type": "text", "label": "Home label", "default": "Home" },
+		"showCurrent": { "type": "boolean", "label": "Show the current page", "default": true }
+	}
+}

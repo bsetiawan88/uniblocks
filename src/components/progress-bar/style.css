@@ -1,0 +1,37 @@
+/* Progress bar: the fill grows on .is-in-view (set by the in-view helper); without JavaScript or with reduced motion it is full at once. */
+.uniblocks-progress-bar {
+	display: grid;
+	gap: 1rem;
+}
+
+.uniblocks-progress-bar__head {
+	display: flex;
+	justify-content: space-between;
+	margin-bottom: 0.25rem;
+}
+
+.uniblocks-progress-bar__track {
+	height: 0.75rem;
+	overflow: hidden;
+	border-radius: 999px;
+	background: var(--uniblocks-track, rgba(128, 128, 128, 0.25));
+}
+
+.uniblocks-progress-bar__fill {
+	display: block;
+	width: var(--uniblocks-percent);
+	height: 100%;
+	border-radius: inherit;
+	background: var(--uniblocks-accent, currentColor);
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+	.uniblocks-progress-bar__fill {
+		width: 0;
+		transition: width 1s ease-out;
+	}
+
+	.uniblocks-progress-bar.is-in-view .uniblocks-progress-bar__fill {
+		width: var(--uniblocks-percent);
+	}
+}

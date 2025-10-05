@@ -1,0 +1,30 @@
+{
+	"name": "divider",
+	"title": "Divider",
+	"description": "Horizontal line with an optional icon or text on it.",
+	"category": "content",
+	"icon": "minus",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"lineStyle": {
+			"type": "select",
+			"label": "Line style",
+			"options": { "solid": "Solid", "dashed": "Dashed", "dotted": "Dotted", "double": "Double" },
+			"default": "solid"
+		},
+		"icon": { "type": "icon", "label": "Icon", "default": "" },
+		"text": { "type": "text", "label": "Text", "default": "" },
+		"alignment": {
+			"type": "select",
+			"label": "Alignment",
+			"options": { "left": "Left", "center": "Center", "right": "Right" },
+			"default": "center"
+		},
+		"lineColor": { "type": "color", "label": "Line color", "default": "", "cssVar": "--uniblocks-divider-color" },
+		"weight": { "type": "number", "label": "Weight", "unit": "px", "min": 1, "max": 20, "step": 1, "cssVar": "--uniblocks-divider-weight" },
+		"width": { "type": "number", "label": "Width", "unit": "%", "min": 1, "max": 100, "step": 1, "cssVar": "--uniblocks-divider-width" },
+		"spacing": { "type": "number", "label": "Spacing above and below", "unit": "px", "min": 0, "max": 200, "step": 1, "cssVar": "--uniblocks-divider-spacing" }
+	}
+}

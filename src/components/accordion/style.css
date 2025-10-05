@@ -1,0 +1,69 @@
+/* Accordion. Themable values are --uniblocks-* custom properties; font and text colour come from the theme. */
+/* Specificity: a site's heading typography can arrive as `.site-styles h3` (one class and one element: 0,1,1),
+	which beats a single class (0,1,0). The title rule, which keeps the heading at the size of the text around it,
+	is therefore written with two of the component's own classes (0,2,0); the other rules keep one class. */
+.uniblocks-accordion {
+	display: grid;
+	gap: var(--uniblocks-space, 0.75rem);
+}
+
+.uniblocks-accordion__item {
+	border: 1px solid var(--uniblocks-border, rgba(128, 128, 128, 0.4));
+	border-radius: var(--uniblocks-radius, 6px);
+}
+
+.uniblocks-accordion__item[open] {
+	border-color: var(--uniblocks-accent, var(--uniblocks-border, rgba(128, 128, 128, 0.4)));
+}
+
+.uniblocks-accordion__summary {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--uniblocks-space, 0.75rem);
+	padding: var(--uniblocks-space, 0.75rem);
+	border-radius: var(--uniblocks-radius, 6px);
+	cursor: pointer;
+	list-style: none;
+}
+
+.uniblocks-accordion__summary::-webkit-details-marker {
+	display: none;
+}
+
+.uniblocks-accordion__summary::after {
+	content: "+";
+	color: var(--uniblocks-accent, currentColor);
+}
+
+.uniblocks-accordion__item[open] > .uniblocks-accordion__summary::after {
+	content: "\2212";
+}
+
+.uniblocks-accordion__summary:focus-visible {
+	outline: 2px solid var(--uniblocks-accent, currentColor);
+	outline-offset: 2px;
+}
+
+.uniblocks-accordion .uniblocks-accordion__title {
+	margin: 0;
+	font-size: inherit;
+}
+
+/* R50: a text colour set in the component colours the titles and the content, over the colour a theme gives the title's tag. */
+.uniblocks-accordion.uniblocks-accordion--text,
+.uniblocks-accordion--text .uniblocks-accordion__title {
+	color: var(--uniblocks-accordion-color);
+}
+
+.uniblocks-accordion__content {
+	padding: 0 var(--uniblocks-space, 0.75rem) var(--uniblocks-space, 0.75rem);
+}
+
+.uniblocks-accordion__content > :first-child {
+	margin-top: 0;
+}
+
+.uniblocks-accordion__content > :last-child {
+	margin-bottom: 0;
+}

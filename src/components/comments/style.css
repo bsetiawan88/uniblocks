@@ -1,0 +1,7 @@
+/* Comments. The markup and the colours are the theme's. */
+.uniblocks-comments--no-form .comment-respond,
+.uniblocks-comments--no-form #respond,
+.uniblocks-comments--no-form .comment-reply-link { display: none; }
+.uniblocks-comments form,
+.uniblocks-comments input,
+.uniblocks-comments textarea { box-sizing: border-box; max-width: 100%; }

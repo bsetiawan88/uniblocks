@@ -1,0 +1,25 @@
+/*
+ * Motion helper (feature `entrance`): `Features::attrs()` prints `.uniblocks-entrance--<effect>` with the timing in
+ * `--uniblocks-entrance-delay` and `--uniblocks-entrance-duration`. The `in-view` helper adds `is-entrance-ready`
+ * before it watches the element, so without JavaScript the component stays visible, and `is-in-view` when it enters
+ * the viewport. Only `opacity`, `translate` and `scale` change, so the layout never shifts. The hidden state applies at once and only
+ * the reveal is animated, so nothing flashes; reduced motion and print show the component as it is.
+ */
+@media screen and (prefers-reduced-motion: no-preference) {
+	.uniblocks-entrance.is-entrance-ready {
+		opacity: 0;
+	}
+
+	.uniblocks-entrance--fade-up.is-entrance-ready { translate: 0 24px; }
+	.uniblocks-entrance--fade-down.is-entrance-ready { translate: 0 -24px; }
+	.uniblocks-entrance--zoom.is-entrance-ready { scale: 0.92; }
+	.uniblocks-entrance--slide-left.is-entrance-ready { translate: -48px 0; }
+	.uniblocks-entrance--slide-right.is-entrance-ready { translate: 48px 0; }
+
+	.uniblocks-entrance.is-entrance-ready.is-in-view {
+		opacity: 1;
+		translate: none;
+		scale: none;
+		transition: opacity var(--uniblocks-entrance-duration, 600ms) ease var(--uniblocks-entrance-delay, 0ms), translate var(--uniblocks-entrance-duration, 600ms) ease var(--uniblocks-entrance-delay, 0ms), scale var(--uniblocks-entrance-duration, 600ms) ease var(--uniblocks-entrance-delay, 0ms);
+	}
+}

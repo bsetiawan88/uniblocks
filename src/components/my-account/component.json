@@ -1,0 +1,14 @@
+{
+	"name": "my-account",
+	"title": "My Account",
+	"description": "WooCommerce's account area: login, register, orders, downloads, addresses and account details. It prints only on the page set as My account in WooCommerce settings, where WooCommerce sends its own no-cache headers.",
+	"category": "store",
+	"plugin": "woocommerce",
+	"icon": "user-round",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"alignment": { "type": "select", "label": "Alignment", "options": { "left": "Left", "center": "Center", "right": "Right" }, "default": "left" }
+	}
+}

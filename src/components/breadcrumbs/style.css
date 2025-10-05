@@ -1,0 +1,5 @@
+/* Breadcrumbs. Colours come from the theme. */
+.uniblocks-breadcrumbs__list { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5em; margin: 0; padding: 0; list-style: none; }
+.uniblocks-breadcrumbs__item { display: inline-flex; align-items: center; gap: 0.5em; }
+.uniblocks-breadcrumbs__item a { color: inherit; }
+.uniblocks-breadcrumbs__separator { width: 0.9em; height: 0.9em; opacity: 0.6; }

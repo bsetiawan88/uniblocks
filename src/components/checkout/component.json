@@ -1,0 +1,14 @@
+{
+	"name": "checkout",
+	"title": "Checkout",
+	"description": "WooCommerce's checkout. It prints only on the page set as Checkout in WooCommerce settings, where WooCommerce sends its own no-cache headers and gateways load their scripts.",
+	"category": "store",
+	"plugin": "woocommerce",
+	"icon": "credit-card",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"orderReceived": { "type": "select", "label": "Order received page", "options": { "show": "Show WooCommerce's thank-you", "leave": "Leave it to Order confirmation" }, "default": "show" }
+	}
+}

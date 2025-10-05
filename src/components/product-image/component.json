@@ -1,0 +1,22 @@
+{
+	"name": "product-image",
+	"title": "Product Image",
+	"description": "The main image of a WooCommerce product, with an optional sale badge and link.",
+	"category": "store",
+	"plugin": "woocommerce",
+	"icon": "image",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"product": { "type": "product", "label": "Product" },
+		"size": {
+			"type": "select",
+			"label": "Image size",
+			"options": { "woocommerce_single": "Single product", "woocommerce_thumbnail": "Thumbnail", "full": "Full" },
+			"default": "woocommerce_single"
+		},
+		"badge": { "type": "boolean", "label": "Show sale badge", "default": true },
+		"link": { "type": "boolean", "label": "Link to the product", "default": false }
+	}
+}

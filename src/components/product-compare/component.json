@@ -1,0 +1,31 @@
+{
+	"name": "product-compare",
+	"title": "Product Compare",
+	"description": "A table comparing two to four WooCommerce products side by side.",
+	"category": "store",
+	"plugin": "woocommerce",
+	"icon": "scale",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"requires": ["add-to-cart-button"],
+	"properties": {
+		"products": {
+			"type": "repeater",
+			"label": "Products (up to 4)",
+			"fields": {
+				"product": { "type": "product", "label": "Product" }
+			},
+			"default": [{ "product": 0 }, { "product": 0 }]
+		},
+		"showImage": { "type": "boolean", "label": "Image", "default": true },
+		"showPrice": { "type": "boolean", "label": "Price", "default": true },
+		"showRating": { "type": "boolean", "label": "Rating", "default": true },
+		"showStock": { "type": "boolean", "label": "Availability", "default": true },
+		"showSku": { "type": "boolean", "label": "SKU", "default": false },
+		"showDimensions": { "type": "boolean", "label": "Dimensions", "default": false },
+		"showWeight": { "type": "boolean", "label": "Weight", "default": false },
+		"showAttributes": { "type": "boolean", "label": "Attributes", "default": true },
+		"showButton": { "type": "boolean", "label": "Add to cart button", "default": true }
+	}
+}

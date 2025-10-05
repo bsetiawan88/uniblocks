@@ -1,0 +1,35 @@
+/* Reading progress: fixed to the top or bottom of the viewport; static in the builder editors so it never covers the canvas. */
+.uniblocks-reading-progress {
+	position: fixed;
+	left: 0;
+	right: 0;
+	z-index: 100;
+	height: var(--uniblocks-reading-progress-height, 4px);
+	pointer-events: none;
+}
+
+.uniblocks-reading-progress--top {
+	top: 0;
+}
+
+.uniblocks-reading-progress--bottom {
+	bottom: 0;
+}
+
+.uniblocks-reading-progress__bar {
+	display: block;
+	height: 100%;
+	background: var(--uniblocks-accent, currentColor);
+	transform: scaleX(0);
+	transform-origin: left;
+}
+
+.elementor-editor-active .uniblocks-reading-progress,
+.fl-builder-edit .uniblocks-reading-progress,
+.editor-styles-wrapper .uniblocks-reading-progress {
+	position: static;
+}
+
+[dir="rtl"] .uniblocks-reading-progress__bar {
+	transform-origin: right;
+}

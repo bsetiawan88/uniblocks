@@ -1,0 +1,59 @@
+/* Chart: the SVG scales to the width; the data table is for screen readers only. Colours: the main colour first, then a fixed palette. */
+.uniblocks-chart {
+	position: relative;
+	margin: 0;
+}
+
+.uniblocks-chart__title {
+	margin-bottom: 0.5rem;
+	font-weight: 600;
+}
+
+.uniblocks-chart__svg {
+	display: block;
+	width: 100%;
+	max-width: 100%;
+	height: auto;
+}
+
+.uniblocks-chart--pie .uniblocks-chart__svg {
+	max-width: 20rem;
+}
+
+.uniblocks-chart__axis {
+	fill: none;
+	stroke: currentColor;
+	stroke-opacity: 0.4;
+}
+
+.uniblocks-chart__line {
+	fill: none;
+	stroke: var(--uniblocks-accent, #2563eb);
+	stroke-width: 2;
+}
+
+.uniblocks-chart__label {
+	fill: currentColor;
+	font-size: 10px;
+}
+
+.uniblocks-chart__s0 { fill: var(--uniblocks-accent, #2563eb); }
+.uniblocks-chart__s1 { fill: #f59e0b; }
+.uniblocks-chart__s2 { fill: #16a34a; }
+.uniblocks-chart__s3 { fill: #dc2626; }
+.uniblocks-chart__s4 { fill: #9333ea; }
+.uniblocks-chart__s5 { fill: #0891b2; }
+
+.uniblocks-chart--pie path {
+	stroke: Canvas;
+	stroke-width: 1;
+}
+
+.uniblocks-chart__table {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+}

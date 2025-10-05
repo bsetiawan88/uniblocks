@@ -1,0 +1,39 @@
+{
+	"name": "business-hours",
+	"title": "Business Hours",
+	"description": "Weekly opening hours, with today highlighted.",
+	"category": "content",
+	"icon": "clock",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"hours": {
+			"type": "repeater",
+			"label": "Hours",
+			"titleField": "day",
+			"fields": {
+				"day": {
+					"type": "select",
+					"label": "Day",
+					"options": { "monday": "Monday", "tuesday": "Tuesday", "wednesday": "Wednesday", "thursday": "Thursday", "friday": "Friday", "saturday": "Saturday", "sunday": "Sunday" },
+					"default": "monday"
+				},
+				"opens": { "type": "text", "label": "Opens (empty with no closing time: closed)", "default": "" },
+				"closes": { "type": "text", "label": "Closes", "default": "" }
+			},
+			"default": [
+				{ "day": "monday", "opens": "09:00", "closes": "17:00" },
+				{ "day": "tuesday", "opens": "09:00", "closes": "17:00" },
+				{ "day": "wednesday", "opens": "09:00", "closes": "17:00" },
+				{ "day": "thursday", "opens": "09:00", "closes": "17:00" },
+				{ "day": "friday", "opens": "09:00", "closes": "17:00" },
+				{ "day": "saturday", "opens": "10:00", "closes": "14:00" },
+				{ "day": "sunday" }
+			]
+		},
+		"closedLabel": { "type": "text", "label": "Text of a closed day", "default": "Closed" },
+		"highlightColor": { "type": "color", "label": "Background color of today", "default": "", "cssVar": "--uniblocks-business-hours-today-bg" },
+		"highlightTextColor": { "type": "color", "label": "Text color of today", "default": "", "cssVar": "--uniblocks-business-hours-today-color" }
+	}
+}

@@ -1,0 +1,41 @@
+{
+	"name": "floating-contact-button",
+	"title": "Floating Contact Button",
+	"description": "A floating button that opens a list of ways to get in touch: phone, email, WhatsApp, Telegram or a link.",
+	"category": "interactive",
+	"icon": "phone-call",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"features": [],
+	"properties": {
+		"channels": {
+			"type": "repeater",
+			"label": "Channels",
+			"titleField": "label",
+			"fields": {
+				"type": {
+					"type": "select",
+					"label": "Channel",
+					"options": { "phone": "Phone", "email": "Email", "whatsapp": "WhatsApp", "telegram": "Telegram", "link": "Link" },
+					"default": "phone"
+				},
+				"value": { "type": "text", "label": "Number, address, username or URL", "default": "" },
+				"label": { "type": "text", "label": "Label", "default": "" }
+			},
+			"default": [
+				{ "type": "phone", "value": "+15555550123", "label": "Call us" },
+				{ "type": "email", "value": "hello@example.com", "label": "Email us" }
+			]
+		},
+		"icon": { "type": "icon", "label": "Icon", "default": "message-circle" },
+		"label": { "type": "text", "label": "Button label (read by screen readers)", "default": "Contact us" },
+		"position": {
+			"type": "select",
+			"label": "Position",
+			"options": { "right": "Bottom right", "left": "Bottom left" },
+			"default": "right"
+		},
+		"accentColor": { "type": "color", "label": "Accent color", "default": "", "cssVar": "--uniblocks-accent" }
+	}
+}

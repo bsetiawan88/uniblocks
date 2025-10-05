@@ -1,0 +1,93 @@
+/* Review box. Themable values are --uniblocks-* custom properties; the font comes from the theme. */
+/* Specificity: themes and page builders style every heading, list and list item of their content with rules such
+	as `.content ul` (one class and one element: 0,1,1), which beat a single class (0,1,0). The rules of the name,
+	the list and its items are therefore written with two of the component's own classes (0,2,0). */
+/* The overall rating is the Star rating component and is styled by its stylesheet. */
+.uniblocks-review-box {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	align-content: start;
+	gap: var(--uniblocks-space, 1rem);
+	box-sizing: border-box;
+	padding: var(--uniblocks-review-box-padding, 1.5rem);
+	border: 1px solid var(--uniblocks-border, rgba(128, 128, 128, 0.4));
+	border-radius: var(--uniblocks-radius, 0.5rem);
+	background: var(--uniblocks-review-box-bg, transparent);
+	color: var(--uniblocks-review-box-color, inherit);
+	overflow-wrap: anywhere;
+}
+
+/* The name is at the start of the line and the rating at its end; the rating moves under the name where both do not fit. */
+.uniblocks-review-box__header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem 1rem;
+}
+
+/* The name keeps the font of a theme heading and follows the text colour of the box. */
+.uniblocks-review-box .uniblocks-review-box__title {
+	min-width: 0;
+	margin: 0;
+	color: inherit;
+}
+
+.uniblocks-review-box .uniblocks-review-box__criteria {
+	display: grid;
+	gap: 0.75em;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* A criterion is its label and its score on one line, over its bar. */
+.uniblocks-review-box .uniblocks-review-box__criterion {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: baseline;
+	gap: 0.25em 1em;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* A theme may draw its bullets as pseudo-elements. */
+.uniblocks-review-box .uniblocks-review-box__criterion::before {
+	content: none;
+}
+
+.uniblocks-review-box__value {
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+
+/* The bar is a track with a shape as wide as the score, stretched over the width of the box; it fills from the start of the line. */
+.uniblocks-review-box__bar {
+	display: block;
+	grid-column: 1 / -1;
+	width: 100%;
+	height: var(--uniblocks-review-box-bar-height, 0.5em);
+	border-radius: 999px;
+	background: var(--uniblocks-review-box-track, rgba(128, 128, 128, 0.25));
+	fill: var(--uniblocks-accent, #1f2937);
+	overflow: hidden;
+}
+
+.uniblocks-review-box__bar:dir(rtl) {
+	transform: scaleX(-1);
+}
+
+.uniblocks-review-box__summary > :first-child {
+	margin-top: 0;
+}
+
+.uniblocks-review-box__summary > :last-child {
+	margin-bottom: 0;
+}
+
+.uniblocks-review-box__author {
+	color: var(--uniblocks-muted, inherit);
+	font-size: 0.875em;
+	opacity: 0.85;
+}

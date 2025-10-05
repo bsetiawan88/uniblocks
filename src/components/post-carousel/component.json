@@ -1,0 +1,25 @@
+{
+	"name": "post-carousel",
+	"title": "Post Carousel",
+	"description": "Published posts of a public post type in a swipeable row with arrows and autoplay. Drafts, private and password-protected posts never show.",
+	"category": "content",
+	"icon": "newspaper",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"helpers": ["carousel"],
+	"requires": ["post-grid"],
+	"query": true,
+	"properties": {
+		"pagination": { "type": "select", "label": "Pagination (a carousel has none)", "options": { "none": "None" }, "default": "none" },
+		"arrows": { "type": "boolean", "label": "Show arrows", "default": true },
+		"autoplay": { "type": "number", "label": "Autoplay (ms, 0 for off)", "unit": "ms", "min": 0, "max": 20000, "step": 500, "default": 0 },
+		"perView": { "type": "number", "label": "Posts per view", "min": 1, "max": 6, "step": 1, "default": 3, "cssVar": "--uniblocks-post-carousel-per-view" },
+		"gap": { "type": "number", "label": "Gap", "unit": "px", "min": 0, "max": 100, "step": 1, "cssVar": "--uniblocks-post-carousel-gap" },
+		"showImage": { "type": "boolean", "label": "Show the featured image", "default": true },
+		"showMeta": { "type": "boolean", "label": "Show the date", "default": true },
+		"showExcerpt": { "type": "boolean", "label": "Show the excerpt", "default": true },
+		"excerptLength": { "type": "number", "label": "Excerpt length (words)", "min": 5, "max": 100, "step": 1, "default": 20 },
+		"readMore": { "type": "text", "label": "Read more label (empty for none)", "default": "Read more" }
+	}
+}

@@ -1,0 +1,22 @@
+{
+	"name": "related-products",
+	"title": "Related Products",
+	"description": "The products WooCommerce relates to a product, in its own product list.",
+	"category": "store",
+	"plugin": "woocommerce",
+	"icon": "link",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"product": { "type": "product", "label": "Product" },
+		"count": { "type": "number", "label": "Products to show", "min": 1, "max": 24, "step": 1, "default": 4 },
+		"columns": { "type": "number", "label": "Columns", "min": 1, "max": 6, "step": 1, "default": 4 },
+		"orderBy": {
+			"type": "select",
+			"label": "Order by",
+			"options": { "rand": "Random", "date": "Newest", "price": "Price", "popularity": "Popularity" },
+			"default": "rand"
+		}
+	}
+}

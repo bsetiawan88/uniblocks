@@ -1,0 +1,19 @@
+{
+	"name": "code-block",
+	"title": "Code Block",
+	"description": "A code sample shown as text, with an optional file name, line numbers and a copy button.",
+	"category": "content",
+	"icon": "code",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"code": { "type": "code", "sanitize": "plain", "label": "Code", "default": "<?php\necho 'Hello';" },
+		"language": { "type": "text", "label": "Language label", "default": "" },
+		"fileName": { "type": "text", "label": "File name", "default": "" },
+		"lineNumbers": { "type": "boolean", "label": "Line numbers", "default": false },
+		"copyLabel": { "type": "text", "label": "Copy button label", "default": "Copy" },
+		"copiedLabel": { "type": "text", "label": "Copied message", "default": "Copied" },
+		"accentColor": { "type": "color", "label": "Accent color", "default": "", "cssVar": "--uniblocks-accent" }
+	}
+}

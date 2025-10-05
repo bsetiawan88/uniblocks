@@ -1,0 +1,24 @@
+{
+	"name": "featured-category",
+	"title": "Featured Category",
+	"description": "A WooCommerce product category spotlight with its image, name, description and a button to its page.",
+	"category": "store",
+	"plugin": "woocommerce",
+	"icon": "folder-open",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"category": { "type": "text", "label": "Category slug (empty: the first top-level category in the editor)", "default": "" },
+		"size": {
+			"type": "select",
+			"label": "Image size",
+			"options": { "woocommerce_single": "Single product", "woocommerce_thumbnail": "Thumbnail", "full": "Full" },
+			"default": "woocommerce_single"
+		},
+		"showDescription": { "type": "boolean", "label": "Show the description", "default": true },
+		"button": { "type": "text", "label": "Button text (empty: no button)", "default": "Shop now" },
+		"overlayColor": { "type": "color", "label": "Overlay color", "default": "", "cssVar": "--uniblocks-featured-category-overlay" },
+		"height": { "type": "number", "label": "Height", "unit": "px", "min": 120, "max": 1000, "step": 10, "default": 360, "cssVar": "--uniblocks-featured-category-height" }
+	}
+}

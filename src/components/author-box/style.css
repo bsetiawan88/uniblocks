@@ -1,0 +1,6 @@
+/* Author Box. Colours come from the theme. */
+.uniblocks-author-box { display: flex; align-items: flex-start; gap: 1em; }
+.uniblocks-author-box__avatar { border-radius: 50%; flex: none; }
+.uniblocks-author-box__name { margin: 0; font-weight: 600; }
+.uniblocks-author-box__name a { color: inherit; }
+.uniblocks-author-box__bio { margin: 0.25em 0 0; opacity: 0.8; }

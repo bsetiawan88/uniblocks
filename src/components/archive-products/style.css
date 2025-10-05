@@ -1,0 +1,2 @@
+/* Archive products. WooCommerce styles the loop. */
+.uniblocks-archive-products::after { content: ""; display: block; clear: both; }

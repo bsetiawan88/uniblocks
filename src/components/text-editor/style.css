@@ -1,0 +1,114 @@
+/* Text. Themable values are --uniblocks-* custom properties; font and text colour come from the theme. */
+/* Specificity: a rule keeps one class, except the line height, weight and paragraph gap modifiers, which carry two of the
+	component's own classes (0,2,0) so that a theme rule for a paragraph or a list item (`.content p` is 0,1,1) cannot
+	replace a value chosen in the component. The component styles its own root and the first letter of a paragraph, and
+	leaves the paragraphs, headings, lists and links of the content to the theme. */
+.uniblocks-text-editor {
+	color: var(--uniblocks-text-editor-color, inherit);
+	font-size: var(--uniblocks-text-editor-size, inherit);
+	max-width: var(--uniblocks-text-editor-max-width, none);
+	overflow-wrap: break-word;
+}
+
+.uniblocks-text-editor--left {
+	text-align: left;
+}
+
+/* A max width set on the text wins over a parent layout's cap: Gutenberg's constrained layout gives every child of a
+	section its content size with one class (0,1,0) printed after this file, so the chosen width carries an attribute
+	selector too (0,2,0); without one the layout's cap stays. */
+.uniblocks-text-editor[style*="--uniblocks-text-editor-max-width:"] {
+	max-width: var(--uniblocks-text-editor-max-width);
+}
+
+/* A centred text centres its box as well, so a max width keeps it in the middle of its column, as the heading does. */
+.uniblocks-text-editor--center {
+	text-align: center;
+	margin-inline: auto;
+}
+
+.uniblocks-text-editor--right {
+	text-align: right;
+}
+
+.uniblocks-text-editor--justify {
+	text-align: justify;
+}
+
+/* A line height or a weight chosen in the component sits on the root and on the text-carrying children, so a theme
+	rule for a paragraph or a list item cannot replace it with an inherited value; unset, both come from the theme. */
+.uniblocks-text-editor.uniblocks-text-editor--lh-15,
+.uniblocks-text-editor.uniblocks-text-editor--lh-15 :is(p, li) {
+	line-height: 1.5;
+}
+
+.uniblocks-text-editor.uniblocks-text-editor--lh-16,
+.uniblocks-text-editor.uniblocks-text-editor--lh-16 :is(p, li) {
+	line-height: 1.6;
+}
+
+.uniblocks-text-editor.uniblocks-text-editor--lh-17,
+.uniblocks-text-editor.uniblocks-text-editor--lh-17 :is(p, li) {
+	line-height: 1.7;
+}
+
+.uniblocks-text-editor.uniblocks-text-editor--lh-18,
+.uniblocks-text-editor.uniblocks-text-editor--lh-18 :is(p, li) {
+	line-height: 1.8;
+}
+
+.uniblocks-text-editor.uniblocks-text-editor--w-300,
+.uniblocks-text-editor.uniblocks-text-editor--w-300 :is(p, li) {
+	font-weight: 300;
+}
+
+.uniblocks-text-editor.uniblocks-text-editor--w-400,
+.uniblocks-text-editor.uniblocks-text-editor--w-400 :is(p, li) {
+	font-weight: 400;
+}
+
+.uniblocks-text-editor.uniblocks-text-editor--w-500,
+.uniblocks-text-editor.uniblocks-text-editor--w-500 :is(p, li) {
+	font-weight: 500;
+}
+
+.uniblocks-text-editor > :first-child {
+	margin-top: 0;
+}
+
+.uniblocks-text-editor > :last-child {
+	margin-bottom: 0;
+}
+
+/* The paragraph gap is set only when the component asks for one: a fallback would replace the margins the theme gives every paragraph. It covers the last paragraph too, so this rule beats the zero above. */
+.uniblocks-text-editor.uniblocks-text-editor--gap > p {
+	margin-bottom: var(--uniblocks-text-gap, 0);
+}
+
+/* The number of columns is a maximum: a column is never narrower than the column width, so a narrow container
+	(a phone, a sidebar) shows fewer columns, down to one. */
+/* A link colour chosen in the component; two classes beat a theme rule such as `.content a` (0,1,1). */
+.uniblocks-text-editor.uniblocks-text-editor--link a {
+	color: var(--uniblocks-text-editor-link-color);
+}
+
+.uniblocks-text-editor--columns-2 {
+	columns: 2 var(--uniblocks-text-editor-column-width, 16rem);
+	column-gap: var(--uniblocks-text-editor-column-gap, 2rem);
+}
+
+.uniblocks-text-editor--columns-3 {
+	columns: 3 var(--uniblocks-text-editor-column-width, 16rem);
+	column-gap: var(--uniblocks-text-editor-column-gap, 2rem);
+}
+
+/* The drop cap is the first letter of the content when it opens with a paragraph; it sits at the start of the line in either writing direction. */
+.uniblocks-text-editor--drop-cap > p:first-child::first-letter {
+	float: inline-start;
+	margin: 0.05em 0 0;
+	margin-inline-end: 0.1em;
+	color: var(--uniblocks-accent, inherit);
+	font-size: var(--uniblocks-text-editor-drop-cap-size, 3.4em);
+	font-weight: bold;
+	line-height: 0.85;
+}

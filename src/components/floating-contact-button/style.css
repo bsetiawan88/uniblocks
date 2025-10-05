@@ -1,0 +1,89 @@
+/* Floating contact button: fixed on the page; static in the builder editors so it never covers the canvas. */
+.uniblocks-floating-contact-button {
+	position: fixed;
+	bottom: 1.5rem;
+	z-index: 100;
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+}
+
+.uniblocks-floating-contact-button--right {
+	right: 1.5rem;
+	align-items: flex-end;
+}
+
+.uniblocks-floating-contact-button--left {
+	left: 1.5rem;
+	align-items: flex-start;
+}
+
+.uniblocks-floating-contact-button .uniblocks-floating-contact-button__toggle,
+.uniblocks-floating-contact-button .uniblocks-floating-contact-button__toggle:is(:hover, :focus) {
+	border: 0;
+	background: var(--uniblocks-accent, CanvasText);
+	box-shadow: 0 2px 8px rgb(0 0 0 / 0.25);
+	color: Canvas;
+}
+
+.uniblocks-floating-contact-button .uniblocks-floating-contact-button__toggle {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 3.25rem;
+	min-width: 0;
+	height: 3.25rem;
+	min-height: 0;
+	margin: 0;
+	padding: 0;
+	border-radius: 50%;
+	font-size: 1.5rem;
+	cursor: pointer;
+}
+
+.uniblocks-floating-contact-button .uniblocks-floating-contact-button__toggle:focus-visible {
+	outline: 2px solid var(--uniblocks-accent, currentColor);
+	outline-offset: 2px;
+}
+
+.uniblocks-floating-contact-button .uniblocks-floating-contact-button__list {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.uniblocks-floating-contact-button .uniblocks-floating-contact-button__list[hidden] {
+	display: none;
+}
+
+.uniblocks-floating-contact-button .uniblocks-floating-contact-button__link {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5em;
+	padding: 0.5em 1em;
+	border-radius: 2em;
+	background: Canvas;
+	box-shadow: 0 2px 8px rgb(0 0 0 / 0.25);
+	color: CanvasText;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.uniblocks-floating-contact-button .uniblocks-floating-contact-button__link:focus-visible {
+	outline: 2px solid var(--uniblocks-accent, currentColor);
+	outline-offset: 2px;
+}
+
+.uniblocks-floating-contact-button .uniblocks-floating-contact-button__icon {
+	width: 1.25em;
+	height: 1.25em;
+}
+
+.elementor-editor-active .uniblocks-floating-contact-button,
+.fl-builder-edit .uniblocks-floating-contact-button,
+.editor-styles-wrapper .uniblocks-floating-contact-button {
+	position: static;
+}

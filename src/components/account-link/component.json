@@ -1,0 +1,18 @@
+{
+	"name": "account-link",
+	"title": "Account Link",
+	"description": "A link to the WooCommerce account page that reads Log in for visitors and My account for customers, with an optional log out link. Full-page caches must skip logged-in visitors.",
+	"category": "store",
+	"plugin": "woocommerce",
+	"icon": "circle-user",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"icon": { "type": "icon", "label": "Icon", "default": "circle-user" },
+		"labelIn": { "type": "text", "label": "Label when logged in", "default": "My account" },
+		"labelOut": { "type": "text", "label": "Label when logged out", "default": "Log in" },
+		"showLogout": { "type": "boolean", "label": "Show a log out link when logged in", "default": false },
+		"logoutLabel": { "type": "text", "label": "Log out label", "default": "Log out" }
+	}
+}

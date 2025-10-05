@@ -1,0 +1,21 @@
+{
+	"name": "chart",
+	"title": "Chart",
+	"description": "A bar, line or pie chart from pasted CSV (label, value), drawn as SVG with a hidden data table for screen readers.",
+	"category": "content",
+	"icon": "chart-column",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"data": { "type": "code", "sanitize": "plain", "label": "CSV data (label,value per line; a first line with a text value is the header)", "default": "Month,Visits\nJan,120\nFeb,180\nMar,150\nApr,240" },
+		"chartType": {
+			"type": "select",
+			"label": "Chart type",
+			"options": { "bar": "Bar", "line": "Line", "pie": "Pie" },
+			"default": "bar"
+		},
+		"title": { "type": "text", "label": "Title", "default": "" },
+		"accentColor": { "type": "color", "label": "Main color", "default": "", "cssVar": "--uniblocks-accent" }
+	}
+}

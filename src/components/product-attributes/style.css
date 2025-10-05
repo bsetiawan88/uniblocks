@@ -1,0 +1,2 @@
+/* Product attributes. WooCommerce styles the table; this only fits it to its column. */
+.uniblocks-product-attributes .woocommerce-product-attributes { width: 100%; }

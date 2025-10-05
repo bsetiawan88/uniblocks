@@ -1,0 +1,21 @@
+{
+	"name": "modal",
+	"title": "Modal",
+	"description": "A link or button that opens a title, text and image in a dialog.",
+	"category": "interactive",
+	"icon": "app-window",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"features": [],
+	"helpers": ["lightbox"],
+	"properties": {
+		"triggerLabel": { "type": "text", "label": "Trigger text", "default": "Open" },
+		"icon": { "type": "icon", "label": "Trigger icon", "default": "" },
+		"title": { "type": "text", "label": "Title", "default": "Modal title" },
+		"content": { "type": "richtext", "label": "Content", "default": "<p>Modal content goes here.</p>" },
+		"image": { "type": "image", "label": "Image" },
+		"backgroundColor": { "type": "color", "label": "Trigger background", "default": "", "cssVar": "--uniblocks-modal-bg" },
+		"textColor": { "type": "color", "label": "Trigger text color", "default": "", "cssVar": "--uniblocks-modal-color" }
+	}
+}

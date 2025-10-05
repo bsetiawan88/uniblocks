@@ -1,0 +1,14 @@
+{
+	"name": "shortcode-html",
+	"title": "Shortcode / HTML",
+	"description": "Sanitized HTML, or a shortcode when the run switch is on.",
+	"category": "content",
+	"icon": "braces",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["elementor", "beaver"],
+	"properties": {
+		"content": { "type": "code", "label": "HTML or shortcode", "default": "" },
+		"runShortcodes": { "type": "boolean", "label": "Run shortcodes", "default": false }
+	}
+}

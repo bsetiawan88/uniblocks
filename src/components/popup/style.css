@@ -1,0 +1,49 @@
+/* Popup. The dialog helper owns open, close and focus; this file sizes and colours the dialog and styles the trigger. */
+.uniblocks-popup__dialog {
+	box-sizing: border-box;
+	width: var(--uniblocks-popup-width, 600px);
+	background: var(--uniblocks-popup-bg, #fff);
+	color: inherit;
+}
+
+.uniblocks-popup__dialog::backdrop {
+	background: var(--uniblocks-popup-overlay, rgba(0, 0, 0, 0.6));
+}
+
+.uniblocks-popup__trigger {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5em;
+	padding: 0.6em 1.2em;
+	border: 1px solid currentColor;
+	border-radius: 4px;
+	background: transparent;
+	color: inherit;
+	cursor: pointer;
+}
+
+.uniblocks-popup__close {
+	position: absolute;
+	top: 0.5rem;
+	right: 0.5rem;
+	z-index: 1;
+	border: 0;
+	background: none;
+	color: inherit;
+	font-size: 1.5rem;
+	line-height: 1;
+	cursor: pointer;
+}
+
+/* Builder preview: the dialog is open, inline and editable; its buttons do nothing. */
+.uniblocks-popup--preview .uniblocks-popup__dialog:not(:modal) {
+	position: relative;
+	margin: 0.5rem auto;
+	max-width: 100%;
+	box-sizing: border-box;
+	border: 1px dashed currentColor;
+}
+
+.uniblocks-popup--preview button {
+	pointer-events: none;
+}

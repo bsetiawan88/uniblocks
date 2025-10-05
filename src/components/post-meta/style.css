@@ -1,0 +1,5 @@
+/* Post Meta. Colours come from the theme. */
+.uniblocks-post-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25em 0.75em; }
+.uniblocks-post-meta__item { display: inline-flex; align-items: center; gap: 0.35em; }
+.uniblocks-post-meta__icon { width: 1em; height: 1em; }
+.uniblocks-post-meta a { color: inherit; }

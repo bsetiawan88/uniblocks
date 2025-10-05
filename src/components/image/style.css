@@ -1,0 +1,84 @@
+/* Image. Themable values are --uniblocks-* custom properties; font and text colour come from the theme. */
+/* Specificity: themes and page builders style every image of their content with rules such as `.content img`
+	(one class and one element: 0,1,1), which beat a single class (0,1,0). The image rule is therefore written
+	with two of the component's own classes (0,2,0); the other rules meet no such element rule and keep one class. */
+/* The figure keeps the width its container gives it: the maximum width limits the image inside it. */
+.uniblocks-image {
+	margin: 0;
+}
+
+.uniblocks-image__link {
+	display: block;
+}
+
+.uniblocks-image .uniblocks-image__img {
+	display: block;
+	max-width: min(100%, var(--uniblocks-image-max-width, 100%));
+	height: auto;
+	border-radius: var(--uniblocks-image-radius, var(--uniblocks-radius, 0));
+}
+
+/* A height crops the image across the figure's width (R35); the class is printed only when a height is set. */
+.uniblocks-image--fit .uniblocks-image__img {
+	width: 100%;
+	max-width: 100%;
+	height: var(--uniblocks-image-height, auto);
+	object-fit: cover;
+}
+
+/* Frame (R41): an outline offset 18 px below and to the right, under the image; the class is printed only when a colour is set. */
+.uniblocks-image--frame {
+	position: relative;
+}
+
+.uniblocks-image--frame::after {
+	content: "";
+	position: absolute;
+	inset: 18px -18px -18px 18px;
+	z-index: 0;
+	border: 1px solid var(--uniblocks-image-frame-color);
+	border-radius: var(--uniblocks-image-radius, var(--uniblocks-radius, 0));
+	pointer-events: none;
+}
+
+.uniblocks-image--frame .uniblocks-image__img {
+	position: relative;
+	z-index: 1;
+}
+
+/* On phones the framed image keeps 12 px clear on its right (a padding, as builders reset figure margins), so the frame stays on screen. */
+@media (max-width: 767px) {
+	.uniblocks-image--frame {
+		padding-right: 12px;
+	}
+
+	.uniblocks-image--frame::after {
+		right: -6px;
+	}
+}
+
+.uniblocks-image__caption {
+	margin-top: var(--uniblocks-space, 0.5rem);
+	color: var(--uniblocks-muted, inherit);
+	font-size: var(--uniblocks-caption-size, 0.875em);
+}
+
+/* Alignment places the image inside the figure (auto margins of the block image) and the caption text with it; the figure margins only matter where a container lets the figure shrink. */
+.uniblocks-image--left,
+.uniblocks-image--left .uniblocks-image__img {
+	margin-right: auto;
+	text-align: left;
+}
+
+.uniblocks-image--center,
+.uniblocks-image--center .uniblocks-image__img {
+	margin-right: auto;
+	margin-left: auto;
+	text-align: center;
+}
+
+.uniblocks-image--right,
+.uniblocks-image--right .uniblocks-image__img {
+	margin-left: auto;
+	text-align: right;
+}

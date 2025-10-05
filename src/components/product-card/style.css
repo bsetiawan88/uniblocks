@@ -1,0 +1,4 @@
+/* Product card. WooCommerce styles the loop; a preview ignores clicks. */
+.uniblocks-product-card ul.products { margin: 0; }
+.uniblocks-product-card ul.products li.product { float: none; width: auto; margin: 0; }
+.uniblocks-product-card--preview { pointer-events: none; }

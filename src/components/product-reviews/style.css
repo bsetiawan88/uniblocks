@@ -1,0 +1,2 @@
+/* Product reviews. WooCommerce styles the list; the form is hidden on request. */
+.uniblocks-product-reviews--no-form #review_form_wrapper { display: none; }

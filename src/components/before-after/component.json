@@ -1,0 +1,24 @@
+{
+	"name": "before-after",
+	"title": "Before / After",
+	"description": "Two images on top of each other, revealed by a draggable handle.",
+	"category": "media",
+	"icon": "sliders-horizontal",
+	"schemaVersion": 2,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"before": { "type": "image", "label": "Before image", "default": { "url": "assets/placeholder.svg", "alt": "Before" } },
+		"after": { "type": "image", "label": "After image", "default": { "url": "assets/placeholder.svg", "alt": "After" } },
+		"beforeLabel": { "type": "text", "label": "Before label", "default": "Before" },
+		"afterLabel": { "type": "text", "label": "After label", "default": "After" },
+		"orientation": {
+			"type": "select",
+			"label": "Orientation",
+			"options": { "horizontal": "Horizontal", "vertical": "Vertical" },
+			"default": "horizontal"
+		},
+		"position": { "type": "number", "label": "Start position", "unit": "%", "min": 0, "max": 100, "step": 1, "default": 50, "cssVar": "--uniblocks-before-after-position" },
+		"accentColor": { "type": "color", "label": "Handle color", "default": "", "cssVar": "--uniblocks-accent" }
+	}
+}

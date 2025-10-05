@@ -1,0 +1,118 @@
+/* Image accordion. The open panel grows; hover mode is CSS only, click mode is driven by script.js. */
+.uniblocks-image-accordion {
+	display: flex;
+	gap: 4px;
+	height: var(--uniblocks-image-accordion-height, 400px);
+}
+
+.uniblocks-image-accordion--vertical {
+	flex-direction: column;
+}
+
+.uniblocks-image-accordion__item {
+	position: relative;
+	flex: 1;
+	min-width: 0;
+	min-height: 0;
+	overflow: hidden;
+	background: rgba(128, 128, 128, 0.3);
+	transition: flex-grow 0.4s ease;
+}
+
+.uniblocks-image-accordion__item.is-open {
+	flex-grow: 4;
+}
+
+.uniblocks-image-accordion--hover:has(.uniblocks-image-accordion__item:hover) .uniblocks-image-accordion__item.is-open:not(:hover) {
+	flex-grow: 1;
+}
+
+.uniblocks-image-accordion--hover .uniblocks-image-accordion__item:hover {
+	flex-grow: 4;
+}
+
+.uniblocks-image-accordion__image {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.uniblocks-image-accordion__button {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: flex-start;
+	padding: 1rem;
+	border: 0;
+	background: linear-gradient(rgba(0, 0, 0, 0.6), transparent 50%, rgba(0, 0, 0, 0.6));
+	color: #fff;
+	font: inherit;
+	font-weight: 600;
+	text-align: left;
+	white-space: nowrap;
+	cursor: pointer;
+}
+
+/* A collapsed panel ends its title with an ellipsis; the open one wraps it in full. */
+.uniblocks-image-accordion__title {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.uniblocks-image-accordion__item.is-open .uniblocks-image-accordion__title,
+.uniblocks-image-accordion--hover .uniblocks-image-accordion__item:hover .uniblocks-image-accordion__title {
+	white-space: normal;
+}
+
+.uniblocks-image-accordion--hover:has(.uniblocks-image-accordion__item:hover) .uniblocks-image-accordion__item.is-open:not(:hover) .uniblocks-image-accordion__title {
+	white-space: nowrap;
+}
+
+.uniblocks-image-accordion__button:focus-visible {
+	outline: 2px solid var(--uniblocks-accent, #fff);
+	outline-offset: -4px;
+}
+
+.uniblocks-image-accordion__body {
+	position: absolute;
+	inset: auto 0 0;
+	z-index: 1;
+	padding: 0 1rem 1rem;
+	color: #fff;
+	visibility: hidden;
+	opacity: 0;
+	transition: opacity 0.3s ease;
+	pointer-events: none;
+}
+
+.uniblocks-image-accordion__item.is-open .uniblocks-image-accordion__body,
+.uniblocks-image-accordion--hover .uniblocks-image-accordion__item:hover .uniblocks-image-accordion__body {
+	visibility: visible;
+	opacity: 1;
+	pointer-events: auto;
+}
+
+.uniblocks-image-accordion__body p {
+	margin: 0 0 0.5rem;
+}
+
+.uniblocks-image-accordion__link {
+	color: var(--uniblocks-accent, #fff);
+	text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+	.uniblocks-image-accordion {
+		flex-direction: column;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.uniblocks-image-accordion__item,
+	.uniblocks-image-accordion__body {
+		transition: none;
+	}
+}

@@ -1,0 +1,18 @@
+{
+	"name": "category-list",
+	"title": "Category List",
+	"description": "WooCommerce product categories as a list, from WooCommerce's own category widget.",
+	"category": "store",
+	"plugin": "woocommerce",
+	"icon": "list-tree",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"showCount": { "type": "boolean", "label": "Show product counts", "default": true },
+		"hierarchical": { "type": "boolean", "label": "Show hierarchy", "default": true },
+		"hideEmpty": { "type": "boolean", "label": "Hide empty categories", "default": true },
+		"maxDepth": { "type": "number", "label": "Max depth (0 for all)", "min": 0, "max": 5, "step": 1, "default": 0 },
+		"orderBy": { "type": "select", "label": "Order by", "options": { "name": "Name", "order": "Menu order" }, "default": "name" }
+	}
+}

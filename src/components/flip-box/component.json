@@ -1,0 +1,28 @@
+{
+	"name": "flip-box",
+	"title": "Flip Box",
+	"description": "A box that turns over on hover or focus to show a second side.",
+	"category": "interactive",
+	"icon": "flip-horizontal-2",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"icon": { "type": "icon", "label": "Front icon", "default": "star" },
+		"image": { "type": "image", "label": "Front image" },
+		"frontTitle": { "type": "text", "label": "Front title", "default": "Front title" },
+		"frontText": { "type": "text", "label": "Front text", "default": "" },
+		"backTitle": { "type": "text", "label": "Back title", "default": "Back title" },
+		"backText": { "type": "text", "label": "Back text", "default": "Say more on the back." },
+		"link": { "type": "link", "label": "Back link" },
+		"linkLabel": { "type": "text", "label": "Back link label", "default": "Learn more" },
+		"titleTag": {
+			"type": "select",
+			"label": "Title HTML tag",
+			"options": { "h2": "H2", "h3": "H3", "h4": "H4", "h5": "H5", "h6": "H6", "div": "div" },
+			"default": "h3"
+		},
+		"accentColor": { "type": "color", "label": "Accent color", "default": "", "cssVar": "--uniblocks-accent" },
+		"height": { "type": "number", "label": "Height", "unit": "px", "min": 100, "max": 800, "step": 10, "default": 280, "cssVar": "--uniblocks-flip-box-height" }
+	}
+}

@@ -1,0 +1,21 @@
+{
+	"name": "portfolio",
+	"title": "Portfolio",
+	"description": "Published posts of a public post type as a grid of cards, filtered by the terms of a taxonomy through buttons. Drafts, private and password-protected posts never show.",
+	"category": "content",
+	"icon": "briefcase",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"requires": ["post-grid", "filterable-gallery"],
+	"query": true,
+	"properties": {
+		"filterTaxonomy": { "type": "pick", "from": "taxonomies", "label": "Filter by taxonomy (empty: categories)" },
+		"showAll": { "type": "text", "label": "\"All\" label", "default": "All" },
+		"columns": { "type": "number", "label": "Columns", "min": 1, "max": 6, "step": 1, "default": 3, "cssVar": "--uniblocks-post-grid-columns" },
+		"gap": { "type": "number", "label": "Gap", "unit": "px", "min": 0, "max": 100, "step": 1, "cssVar": "--uniblocks-post-grid-gap" },
+		"showImage": { "type": "boolean", "label": "Show the featured image", "default": true },
+		"showExcerpt": { "type": "boolean", "label": "Show the excerpt", "default": false },
+		"accentColor": { "type": "color", "label": "Accent color", "default": "", "cssVar": "--uniblocks-accent" }
+	}
+}

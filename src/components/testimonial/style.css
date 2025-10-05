@@ -1,0 +1,162 @@
+/* Testimonial. Themable values are --uniblocks-* custom properties; font and text colour come from the theme. */
+/* Specificity: themes and page builders style every quote, caption and image of their content with rules such as
+	`.content blockquote` (one class and one element: 0,1,1), which beat a single class (0,1,0). The rules of the
+	quote, the caption, the photo, the name and the role are therefore written with two of the component's own classes (0,2,0). */
+/* The stars are the Star rating component and are styled by its stylesheet; only the card variant gives their row a margin. */
+.uniblocks-testimonial {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--uniblocks-space, 1rem);
+	margin: 0;
+	padding: var(--uniblocks-testimonial-padding, 1.5rem);
+	border-radius: var(--uniblocks-radius, 0.5rem);
+	background: var(--uniblocks-testimonial-bg, rgba(128, 128, 128, 0.1));
+	color: var(--uniblocks-testimonial-color, inherit);
+}
+
+/* Left is the start of the row and right its end, so both follow the reading direction. */
+.uniblocks-testimonial--left {
+	justify-items: start;
+	text-align: start;
+}
+
+.uniblocks-testimonial--center {
+	justify-items: center;
+	text-align: center;
+}
+
+.uniblocks-testimonial--right {
+	justify-items: end;
+	text-align: end;
+}
+
+/* The quote loses the box and the quotation marks a theme gives to a quote; its font stays the theme's. */
+.uniblocks-testimonial .uniblocks-testimonial__quote {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	text-align: inherit;
+}
+
+.uniblocks-testimonial .uniblocks-testimonial__quote::before,
+.uniblocks-testimonial .uniblocks-testimonial__quote::after {
+	content: none;
+}
+
+.uniblocks-testimonial__quote > :first-child {
+	margin-top: 0;
+}
+
+.uniblocks-testimonial__quote > :last-child {
+	margin-bottom: 0;
+}
+
+/* The photo beside the name and the role; centred, it sits above them, and at the right it follows them. */
+.uniblocks-testimonial .uniblocks-testimonial__author {
+	display: flex;
+	align-items: center;
+	gap: 0.75em;
+	min-width: 0;
+	margin: 0;
+	color: inherit;
+	font-size: inherit;
+	text-align: inherit;
+}
+
+.uniblocks-testimonial--center .uniblocks-testimonial__author {
+	flex-direction: column;
+}
+
+.uniblocks-testimonial--right .uniblocks-testimonial__author {
+	flex-direction: row-reverse;
+}
+
+.uniblocks-testimonial .uniblocks-testimonial__photo {
+	flex: none;
+	width: var(--uniblocks-testimonial-photo-size, 3rem);
+	max-width: 100%;
+	height: auto;
+	aspect-ratio: 1;
+	border-radius: 50%;
+	object-fit: cover;
+}
+
+.uniblocks-testimonial__meta {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.uniblocks-testimonial__name,
+.uniblocks-testimonial__role {
+	display: block;
+}
+
+.uniblocks-testimonial__name {
+	font-weight: 600;
+	color: var(--uniblocks-testimonial-name-color, inherit);
+}
+
+.uniblocks-testimonial__role {
+	color: var(--uniblocks-testimonial-role-color, var(--uniblocks-muted, inherit));
+	font-size: 0.875em;
+}
+
+/* Card variant: a white panel with a roomier author row and the stars apart from the quote.
+	Two classes beat a theme rule such as `.entry-content figure` (0,1,1); the surface and the text colour keep their
+	style properties and fall back to the card's values. No gap: the margins of the order rule are the totals.
+	The order modifier separates the two arrangements: the stars close the author-first card, and open the quote-first one.
+	The empty stars take the card's grey through the Star rating component's own variable. */
+.uniblocks-testimonial.uniblocks-testimonial--card {
+	background: var(--uniblocks-testimonial-bg, #FFFFFF);
+	color: var(--uniblocks-testimonial-color, #0C0E17);
+	padding: 32px;
+	border-radius: 16px;
+	gap: 0;
+	--uniblocks-star-rating-empty: #e7e7e7;
+}
+
+.uniblocks-testimonial--card.uniblocks-testimonial--author-first .uniblocks-testimonial__author {
+	margin-bottom: 24px;
+}
+
+.uniblocks-testimonial--card.uniblocks-testimonial--quote-first > .uniblocks-star-rating {
+	margin-top: 0;
+	margin-bottom: 16px;
+}
+
+/* The card's photo is 60px unless the photo size property says otherwise; the radius stays the base circle. */
+.uniblocks-testimonial.uniblocks-testimonial--card .uniblocks-testimonial__photo {
+	width: var(--uniblocks-testimonial-photo-size, 60px);
+}
+
+.uniblocks-testimonial--card .uniblocks-testimonial__name {
+	color: var(--uniblocks-testimonial-name-color, #0B0B0C);
+	font-size: 20px;
+	font-weight: 600;
+	line-height: 1.7;
+}
+
+.uniblocks-testimonial--card .uniblocks-testimonial__role {
+	color: var(--uniblocks-testimonial-role-color, #5E6075);
+	font-size: var(--uniblocks-testimonial-role-size, 16px);
+	font-weight: 500;
+	line-height: 1.7;
+}
+
+.uniblocks-testimonial--card .uniblocks-testimonial__quote {
+	color: var(--uniblocks-testimonial-color, #0C0E17);
+	font-size: var(--uniblocks-testimonial-quote-size, 18px);
+	line-height: 1.7;
+}
+
+.uniblocks-testimonial--card.uniblocks-testimonial--author-first > .uniblocks-star-rating {
+	margin-top: 32px;
+}
+
+@media (max-width: 600px) {
+	.uniblocks-testimonial.uniblocks-testimonial--card {
+		padding: 24px;
+	}
+}

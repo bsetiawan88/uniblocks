@@ -1,0 +1,35 @@
+{
+	"name": "animated-headline",
+	"title": "Animated Headline",
+	"description": "A headline whose middle words rotate.",
+	"category": "interactive",
+	"icon": "type",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"helpers": ["in-view"],
+	"properties": {
+		"before": { "type": "text", "label": "Text before", "default": "We build" },
+		"words": {
+			"type": "repeater",
+			"label": "Rotating words",
+			"titleField": "word",
+			"fields": { "word": { "type": "text", "label": "Word", "default": "Word" } },
+			"default": [{ "word": "websites" }, { "word": "stores" }, { "word": "brands" }]
+		},
+		"after": { "type": "text", "label": "Text after", "default": "that last." },
+		"tag": {
+			"type": "select",
+			"label": "HTML tag",
+			"options": { "h1": "H1", "h2": "H2", "h3": "H3", "h4": "H4", "h5": "H5", "h6": "H6", "div": "div", "p": "p" },
+			"default": "h2"
+		},
+		"effect": {
+			"type": "select",
+			"label": "Effect",
+			"options": { "fade": "Fade", "type": "Type", "slide": "Slide" },
+			"default": "fade"
+		},
+		"accentColor": { "type": "color", "label": "Rotating word color", "default": "", "cssVar": "--uniblocks-accent" }
+	}
+}

@@ -1,0 +1,10 @@
+/* Product meta. Stacked puts each part on its own line (WooCommerce's default); inline wraps them side by side. */
+.uniblocks-product-meta--inline .product_meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem 1.5rem;
+}
+
+.uniblocks-product-meta--inline .product_meta > span {
+	display: inline;
+}

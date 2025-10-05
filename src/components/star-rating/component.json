@@ -1,0 +1,27 @@
+{
+	"name": "star-rating",
+	"title": "Star Rating",
+	"description": "Score shown as stars, with an optional number and review count.",
+	"category": "content",
+	"icon": "star",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"features": ["entrance", "tooltip", "sticky", "visibility"],
+	"properties": {
+		"rating": { "type": "number", "label": "Rating", "min": 0, "max": 10, "step": 0.1, "default": 4 },
+		"max": { "type": "number", "label": "Number of stars", "min": 1, "max": 10, "step": 1, "default": 5 },
+		"showLabel": { "type": "boolean", "label": "Show the rating as a number", "default": false },
+		"count": { "type": "number", "label": "Number of reviews", "min": 0, "step": 1, "default": 0 },
+		"alignment": {
+			"type": "select",
+			"label": "Alignment",
+			"options": { "left": "Left", "center": "Center", "right": "Right" },
+			"default": "left"
+		},
+		"starColor": { "type": "color", "label": "Star color", "default": "", "cssVar": "--uniblocks-star-rating-color" },
+		"emptyColor": { "type": "color", "label": "Empty star color", "default": "", "cssVar": "--uniblocks-star-rating-empty" },
+		"size": { "type": "number", "label": "Star size", "unit": "px", "min": 8, "max": 100, "step": 1, "cssVar": "--uniblocks-star-rating-size" },
+		"gap": { "type": "number", "label": "Gap", "unit": "px", "min": 0, "max": 50, "step": 1, "cssVar": "--uniblocks-star-rating-gap" }
+	}
+}

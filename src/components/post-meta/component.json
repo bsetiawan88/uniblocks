@@ -1,0 +1,29 @@
+{
+	"name": "post-meta",
+	"title": "Post Meta",
+	"description": "Date, author, terms and comment count of the current post, in a line.",
+	"category": "content",
+	"icon": "calendar",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["elementor", "beaver"],
+	"properties": {
+		"items": {
+			"type": "repeater",
+			"label": "Items",
+			"titleField": "type",
+			"fields": {
+				"type": {
+					"type": "select",
+					"label": "Show",
+					"options": { "date": "Date", "modified": "Modified date", "author": "Author", "terms": "Terms", "comments": "Comments" },
+					"default": "date"
+				}
+			},
+			"default": [{ "type": "date" }, { "type": "author" }]
+		},
+		"taxonomy": { "type": "pick", "from": "taxonomies", "label": "Taxonomy of the terms (empty: categories)" },
+		"separator": { "type": "text", "label": "Separator", "default": "·" },
+		"showIcons": { "type": "boolean", "label": "Show icons", "default": true }
+	}
+}

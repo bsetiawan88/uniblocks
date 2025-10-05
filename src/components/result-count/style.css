@@ -1,0 +1,4 @@
+/* Result count. */
+.uniblocks-result-count--start { text-align: start; }
+.uniblocks-result-count--end { text-align: end; }
+.uniblocks-result-count .woocommerce-result-count { float: none; margin: 0; }

@@ -1,0 +1,27 @@
+{
+	"name": "alert",
+	"title": "Alert",
+	"description": "Coloured message box with an optional icon, title and dismiss button.",
+	"category": "content",
+	"icon": "triangle-exclamation-point",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"variant": {
+			"type": "select",
+			"label": "Variant",
+			"options": { "info": "Info", "success": "Success", "warning": "Warning", "danger": "Danger" },
+			"default": "info"
+		},
+		"title": { "type": "text", "label": "Title", "default": "Heads up" },
+		"text": { "type": "richtext", "label": "Text", "default": "This is a message that deserves attention." },
+		"showIcon": { "type": "boolean", "label": "Show an icon", "default": true },
+		"icon": { "type": "icon", "label": "Icon (empty: the icon of the variant)", "default": "" },
+		"dismissible": { "type": "boolean", "label": "Show a dismiss button", "default": false },
+		"backgroundColor": { "type": "color", "label": "Background color", "default": "", "cssVar": "--uniblocks-alert-bg" },
+		"textColor": { "type": "color", "label": "Text color", "default": "", "cssVar": "--uniblocks-alert-color" },
+		"accentColor": { "type": "color", "label": "Border and icon color", "default": "", "cssVar": "--uniblocks-alert-accent" },
+		"radius": { "type": "number", "label": "Corner radius", "unit": "px", "min": 0, "max": 50, "step": 1, "cssVar": "--uniblocks-alert-radius" }
+	}
+}

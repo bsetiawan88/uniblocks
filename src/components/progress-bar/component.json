@@ -1,0 +1,30 @@
+{
+	"name": "progress-bar",
+	"title": "Progress Bar",
+	"description": "Labelled bars that fill to a percentage when they scroll into view.",
+	"category": "interactive",
+	"icon": "loader-pinwheel",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"helpers": ["in-view"],
+	"properties": {
+		"items": {
+			"type": "repeater",
+			"label": "Bars",
+			"titleField": "label",
+			"fields": {
+				"label": { "type": "text", "label": "Label", "default": "Skill" },
+				"percent": { "type": "number", "label": "Percent", "unit": "%", "min": 0, "max": 100, "step": 1, "default": 80 }
+			},
+			"default": [
+				{ "label": "Design", "percent": 90 },
+				{ "label": "Development", "percent": 75 },
+				{ "label": "Support", "percent": 60 }
+			]
+		},
+		"showPercent": { "type": "boolean", "label": "Show percent", "default": true },
+		"accentColor": { "type": "color", "label": "Bar color", "default": "", "cssVar": "--uniblocks-accent" },
+		"trackColor": { "type": "color", "label": "Track color", "default": "", "cssVar": "--uniblocks-track" }
+	}
+}
