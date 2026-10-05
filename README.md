@@ -11,7 +11,6 @@ This repository is an extract of an earlier builder plugin that keeps only what 
 ## Contents
 
 - [What is included](#what-is-included)
-- [What was removed](#what-was-removed)
 - [Names](#names)
 - [Requirements](#requirements)
 - [Installation](#installation)
@@ -19,6 +18,7 @@ This repository is an extract of an earlier builder plugin that keeps only what 
 - [Using the components](#using-the-components)
 - [Component anatomy](#component-anatomy)
 - [Property types](#property-types)
+- [How the plugin works](#how-the-plugin-works)
 - [Architecture](#architecture)
 - [REST API](#rest-api)
 - [Development](#development)
@@ -40,19 +40,6 @@ This repository is an extract of an earlier builder plugin that keeps only what 
 Each component declares its category in `component.json`. Examples: `heading`, `button`, `pricing-table`, `testimonial`,
 `timeline` and `accordion`. The WooCommerce store components (product, cart, checkout and similar) register only while
 WooCommerce is active.
-
-## What was removed
-
-Compared with the earlier builder plugin (version 1.3.0), the following were removed:
-
-- **Admin screen**: the admin menu, all six tabs, their panels and settings sub-tabs (`src/includes/admin/`, `src/templates/panel-*`, `src/templates/settings-*`), and the admin CSS and JavaScript.
-- **Settings and design tokens**: the `uniblocks_settings` option and everything that read it: the component and feature switches, the Pro-addon hiding, the design tokens with their CSS variables and Gutenberg palette sync, and the colour presets. Every component is registered and every feature is on.
-- **Admin library**: the shared admin dependency of the earlier plugin, its composer repository entry, and the vendor prefixing that existed only for it.
-- **AI page abilities**: the `uniblocks/*` Abilities API registrations (list components, list, read, update and create pages) and their MCP documentation.
-- **Element Pack tooling**: `tools/elementpack/` (the converter for the Element Pack corpus), its corpus folder and its tests.
-- **Packaging leftovers**: `AGENTS.md`, the planning documents under `docs/superpowers/`, the PRD, the local `memories/` notes and the `.superpowers/` working folder.
-
-Content saved with the names of the earlier plugin does not render here. Every component keeps the property names it had in that plugin.
 
 ## Names
 
@@ -187,6 +174,45 @@ The engine owns the root attributes: templates print the root through `Html::att
 The set of types is one list (`Registry::TYPES`). A new type needs an entry in the normaliser (`Schema`), the Gutenberg control
 map (`editor/fields.js`), the Elementor control map and the Beaver Builder field map.
 
+## How the plugin works
+
+Each component is written once, as a folder with a definition and a template. Three builder adapters turn every active component into that builder's own element: a Gutenberg block, an Elementor widget or a Beaver Builder module. The same component therefore looks the same in each builder and saves its content in that builder's own data.
+
+### Components
+
+A component folder under `src/components/` holds:
+
+- `component.json`: name, category, the builders it appears in, its engine `features`, and its `properties`. Each property has a type (see [Property types](#property-types)), a label and a default.
+- `render.php`: prints the HTML from the normalized values.
+- `style.css` and `script.js` (optional): the component's own styles and client code.
+
+The registry (`Engine\Registry`) finds and validates every definition on `init`. A new component needs no other wiring.
+
+### Startup
+
+1. `src/uniblocks.php` loads the autoloader and starts `Plugin::instance()`.
+2. The engine hooks up its assets, the canvas template, the fonts and the REST routes.
+3. On `plugins_loaded`, each adapter (Gutenberg, Elementor, Beaver Builder) checks whether its builder is active. An active adapter registers every component for its builder. An inactive one does nothing except show an admin notice to users who can update plugins.
+4. When the stored version changes, `uniblocks_upgraded` fires once, so each builder can drop anything it cached from the older version.
+
+### Rendering
+
+Every component on a page is printed by `Renderer::render()`, the single entry point used by all three builders. It normalizes the saved values, runs `render.php` and returns escaped HTML. Properties with a `cssVar` become CSS custom properties on the component's root element, which is how a color or size set in the builder reaches the CSS. When a builder writes those styles itself, the adapter leaves the variables to it.
+
+### Assets and features
+
+- A component's `style.css` and `script.js` load only on pages where the component appears.
+- Frontend helpers (carousel, dialog, lightbox, tooltip, sticky, in-view and others under `src/assets/helpers/`) load only when a component or feature uses them.
+- Features are engine behaviours a component opts into with `features`: `link`, `entrance`, `tooltip`, `sticky`, `visibility`. Without the key, `entrance`, `sticky` and `visibility` apply; `[]` turns them all off.
+
+### Saved content and layouts
+
+- **Storage.** Gutenberg saves a block named `uniblocks/<component>`, Elementor saves widget settings, and Beaver Builder saves module settings under the `uniblocks_` prefix. These names are part of the saved data, so they must not change.
+- **Layout adapters.** `*-layout.php` in `src/includes/adapters/` convert a page's sections and columns to and from each builder's own data. This is what the editor's import dialog and the REST layout routes rely on.
+- **Shipped layouts.** Layouts are JSON files in `layouts/` at the plugin root. The repository ships none.
+- **Remote catalog.** Off by default. A site can enable a remote pack of layouts by setting the `uniblocks_catalog_base` filter to its base URL. An empty value keeps it off, and nothing is requested.
+- **Blank canvas.** The `Blank canvas` page template shows only the page content. On block themes it is a block template; on other themes it is a page template.
+
 ## Architecture
 
 Boot order, from the main file:
@@ -253,25 +279,28 @@ can be trusted; until then, treat a failure there as a question to look at, not 
 ```
 .
 ├── composer.json          # autoloader only (PSR-4 Uniblocks\ => src/, classmap src/includes/)
-├── package.json           # build tools and the test script
+├── package.json           # npm scripts: build, zip, test
+├── package-lock.json
 ├── gulpfile.js            # build, dist and zip tasks
-├── run-tests.php          # test runner
-├── editor/                # Gutenberg editor source
-├── src/
-│   ├── uniblocks.php      # plugin entry point
-│   ├── readme.txt         # WordPress readme
+├── run-tests.php          # test runner, no WordPress needed
+├── editor/                # Gutenberg editor source: index.js, fields.js, icon.js, layouts.js
+├── src/                   # the plugin itself; this folder is what ships
+│   ├── uniblocks.php      # main file: plugin header and bootstrap
+│   ├── readme.txt         # WordPress.org readme
 │   ├── uninstall.php      # removes the stored options
 │   ├── components/        # 144 component folders
 │   ├── includes/
-│   │   ├── adapters/      # Gutenberg, Elementor and Beaver Builder
-│   │   ├── api/           # layout REST routes
-│   │   ├── engine/        # builder-agnostic core
-│   │   └── class-uniblocks-plugin.php
-│   ├── assets/            # helpers, icons, fonts, placeholder, and builder CSS/JS
-│   └── templates/canvas.php   # the blank canvas page template
-├── tests/                 # test groups and stand-ins
-└── tools/                 # icon generator and its source lists
+│   │   ├── class-uniblocks-plugin.php   # singleton: boots the engine and the REST routes
+│   │   ├── engine/        # builder-agnostic core: registry, renderer, features, layouts, assets
+│   │   ├── adapters/      # one class per builder (Gutenberg, Elementor, Beaver Builder)
+│   │   └── api/           # layout REST routes
+│   ├── assets/            # css/, js/ (builder scripts), helpers/ (frontend helpers), icons/, fonts/, placeholder.svg
+│   └── templates/canvas.php   # blank canvas page template
+├── tests/                 # test groups (*.php), stand-ins/ (WordPress fakes), fixtures/
+└── tools/                 # icon generator (build-icons.mjs) and its source lists
 ```
+
+Generated and not committed (see `.gitignore`): `vendor/`, `node_modules/`, `dist/` and the ZIP built by `npm run zip`.
 
 ## Licence
 
