@@ -1,0 +1,204 @@
+/* Hero header. Themable values are --uniblocks-* custom properties; the font family comes from the theme. */
+/* Specificity: themes and page builders style every heading and image of their content with rules such as
+	`.content img` (one class and one element: 0,1,1), which beat a single class (0,1,0). The rules of the image
+	and the title are therefore written with two of the component's own classes (0,2,0). */
+/* The box is dark and its text light unless the colours say otherwise. The image lies under the overlay and the
+	overlay under the content; without an image the overlay tints the background of the box. */
+.uniblocks-hero-header {
+	position: relative;
+	isolation: isolate;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	align-items: center;
+	box-sizing: border-box;
+	min-height: var(--uniblocks-hero-header-min-height, 24rem);
+	padding: var(--uniblocks-hero-header-padding, 3rem 1.5rem);
+	overflow: hidden;
+	border-radius: var(--uniblocks-radius, 0);
+	background: var(--uniblocks-hero-header-bg, #1f2937);
+	color: var(--uniblocks-hero-header-color, #fff);
+}
+
+.uniblocks-hero-header::before {
+	position: absolute;
+	inset: 0;
+	background: var(--uniblocks-hero-header-overlay, #000);
+	opacity: var(--uniblocks-hero-header-overlay-opacity, 50%);
+	content: "";
+}
+
+/* Without a box (surface "none") the section behind shows through: no background and no overlay. */
+.uniblocks-hero-header--plain {
+	background: none;
+}
+
+.uniblocks-hero-header--plain::before {
+	content: none;
+}
+
+/* Without padding the box keeps its height and the content sits on its edges. */
+.uniblocks-hero-header--padding-none {
+	padding: 0;
+}
+
+.uniblocks-hero-header .uniblocks-hero-header__image {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	width: 100%;
+	max-width: none;
+	height: 100%;
+	border-radius: 0;
+	object-fit: cover;
+}
+
+/* The content is a column no wider than a readable line, placed by the alignment. */
+.uniblocks-hero-header__content {
+	position: relative;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--uniblocks-hero-header-gap, var(--uniblocks-space, 1rem));
+	width: 100%;
+	max-width: var(--uniblocks-hero-header-content-width, 48rem);
+	overflow-wrap: anywhere;
+}
+
+/* Left is the start of the row and right its end, so both follow the reading direction. */
+.uniblocks-hero-header--left .uniblocks-hero-header__content {
+	justify-self: start;
+	text-align: start;
+}
+
+.uniblocks-hero-header--center .uniblocks-hero-header__content {
+	justify-self: center;
+	text-align: center;
+}
+
+.uniblocks-hero-header--right .uniblocks-hero-header__content {
+	justify-self: end;
+	text-align: end;
+}
+
+.uniblocks-hero-header__eyebrow {
+	font-size: 0.875em;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+/* The title keeps the font family of a theme heading and follows the text colour of the box. */
+.uniblocks-hero-header .uniblocks-hero-header__title {
+	margin: 0;
+	color: inherit;
+	font-size: var(--uniblocks-hero-header-title-size, clamp(2rem, 5vw, 3.5rem));
+	line-height: 1.1;
+}
+
+/* A weight set in the component replaces the weight the theme gives the title's tag; the modifiers keep two of the component's own classes. */
+.uniblocks-hero-header--tw-400 .uniblocks-hero-header__title {
+	font-weight: 400;
+}
+
+.uniblocks-hero-header--tw-500 .uniblocks-hero-header__title {
+	font-weight: 500;
+}
+
+.uniblocks-hero-header--tw-600 .uniblocks-hero-header__title {
+	font-weight: 600;
+}
+
+.uniblocks-hero-header--tw-700 .uniblocks-hero-header__title {
+	font-weight: 700;
+}
+
+/* A line height chosen in the component replaces the 1.1 of the title rule. */
+.uniblocks-hero-header--lh-1 .uniblocks-hero-header__title {
+	line-height: 1;
+}
+
+.uniblocks-hero-header--lh-11 .uniblocks-hero-header__title {
+	line-height: 1.1;
+}
+
+.uniblocks-hero-header__subtitle {
+	max-width: var(--uniblocks-hero-header-text-width, none);
+	font-size: var(--uniblocks-hero-header-subtitle-size, 1.125em);
+	color: var(--uniblocks-hero-header-subtitle-color, inherit);
+}
+
+/* The subtitle gap is set only when the component asks for one: a fallback would replace the margin the theme gives the paragraph. */
+.uniblocks-hero-header--sgap .uniblocks-hero-header__subtitle {
+	margin-bottom: var(--uniblocks-hero-header-subtitle-gap, 0);
+}
+
+/* A capped subtitle stays on the alignment of its column instead of falling back to the start. */
+.uniblocks-hero-header--center .uniblocks-hero-header__subtitle {
+	margin-inline: auto;
+}
+
+.uniblocks-hero-header--right .uniblocks-hero-header__subtitle {
+	margin-inline-start: auto;
+}
+
+.uniblocks-hero-header__subtitle > :first-child {
+	margin-top: 0;
+}
+
+.uniblocks-hero-header__subtitle > :last-child {
+	margin-bottom: 0;
+}
+
+/* A subtitle weight or line height chosen in the component replaces the one of the theme on the block and on its
+	text: a theme rule for a paragraph beats an inherited value, while a selector with two of the component's own
+	classes beats the theme's rule. */
+.uniblocks-hero-header--sw-300 .uniblocks-hero-header__subtitle,
+.uniblocks-hero-header--sw-300 .uniblocks-hero-header__subtitle > * {
+	font-weight: 300;
+}
+
+.uniblocks-hero-header--sw-400 .uniblocks-hero-header__subtitle,
+.uniblocks-hero-header--sw-400 .uniblocks-hero-header__subtitle > * {
+	font-weight: 400;
+}
+
+.uniblocks-hero-header--sw-500 .uniblocks-hero-header__subtitle,
+.uniblocks-hero-header--sw-500 .uniblocks-hero-header__subtitle > * {
+	font-weight: 500;
+}
+
+.uniblocks-hero-header--slh-15 .uniblocks-hero-header__subtitle,
+.uniblocks-hero-header--slh-15 .uniblocks-hero-header__subtitle > * {
+	line-height: 1.5;
+}
+
+.uniblocks-hero-header--slh-16 .uniblocks-hero-header__subtitle,
+.uniblocks-hero-header--slh-16 .uniblocks-hero-header__subtitle > * {
+	line-height: 1.6;
+}
+
+.uniblocks-hero-header--slh-17 .uniblocks-hero-header__subtitle,
+.uniblocks-hero-header--slh-17 .uniblocks-hero-header__subtitle > * {
+	line-height: 1.7;
+}
+
+/* The buttons are the Button group component. On the dark box a filled button is light, as is either button
+	while it is hovered or focused, and the outline button takes the button colour, else the text colour of the
+	box; the button colours replace these, and the hover colours replace them while hovered. The focus ring follows
+	the text colour, which shows on the box. */
+.uniblocks-hero-header .uniblocks-button-group .uniblocks-button-group__button--filled {
+	background: var(--uniblocks-button-bg, #fff);
+	color: var(--uniblocks-button-color, #111827);
+}
+
+.uniblocks-hero-header .uniblocks-button-group .uniblocks-button-group__button:is(:hover, :focus-visible) {
+	background: var(--uniblocks-button-hover-bg, var(--uniblocks-button-bg, #fff));
+	color: var(--uniblocks-button-hover-color, var(--uniblocks-button-color, #111827));
+}
+
+.uniblocks-hero-header .uniblocks-button-group .uniblocks-button-group__button--outline:not(:hover, :focus-visible) {
+	color: var(--uniblocks-button-bg, currentColor);
+}
+
+.uniblocks-hero-header .uniblocks-button-group .uniblocks-button-group__button:focus-visible {
+	outline-color: var(--uniblocks-hero-header-color, #fff);
+}

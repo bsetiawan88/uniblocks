@@ -1,0 +1,42 @@
+{
+	"name": "products-in-tabs",
+	"title": "Products in Tabs",
+	"description": "WooCommerce products grouped in tabs, each tab with its own preset and categories.",
+	"category": "store",
+	"plugin": "woocommerce",
+	"icon": "folder-tree",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"requires": ["tabs"],
+	"properties": {
+		"items": {
+			"type": "repeater",
+			"label": "Tabs",
+			"titleField": "title",
+			"fields": {
+				"title": { "type": "text", "label": "Title", "default": "Tab" },
+				"preset": {
+					"type": "select",
+					"label": "Show",
+					"options": { "all": "All products", "featured": "Featured", "on_sale": "On sale", "best_selling": "Best selling", "top_rated": "Top rated" },
+					"default": "all"
+				},
+				"category": { "type": "text", "label": "Categories (slugs, comma separated)", "default": "" }
+			},
+			"default": [
+				{ "title": "New arrivals", "preset": "all", "category": "" },
+				{ "title": "Best sellers", "preset": "best_selling", "category": "" },
+				{ "title": "On sale", "preset": "on_sale", "category": "" }
+			]
+		},
+		"limit": { "type": "number", "label": "Products per tab", "min": 1, "max": 24, "step": 1, "default": 4 },
+		"columns": { "type": "number", "label": "Columns", "min": 1, "max": 6, "step": 1, "default": 4 },
+		"orderBy": {
+			"type": "select",
+			"label": "Order by",
+			"options": { "date": "Newest", "title": "Title", "price": "Price", "popularity": "Popularity", "rating": "Rating", "menu_order": "Menu order", "rand": "Random" },
+			"default": "date"
+		}
+	}
+}

@@ -1,0 +1,92 @@
+/* Divider. Themable values are --uniblocks-* custom properties; font and text colour come from the theme. */
+/* The root keeps the width its container gives it and the line is drawn inside it, by the two pseudo-elements:
+	a layout that sets the width and the side margins of its children cannot move or resize the line. The space
+	above and below is padding for the same reason. The share of the width the line leaves free is a margin of the
+	outer line ends: a percentage margin of a flex item is measured on the root. Nothing leaves the root: a very
+	narrow line with a text on it is cut off instead of widening the page. */
+.uniblocks-divider {
+	--uniblocks-divider-rest: calc(100% - var(--uniblocks-divider-width, 100%));
+	display: flex;
+	align-items: center;
+	gap: var(--uniblocks-divider-gap, 0.75em);
+	padding: var(--uniblocks-divider-spacing, 1rem) 0;
+	overflow: hidden;
+}
+
+.uniblocks-divider::before,
+.uniblocks-divider::after {
+	content: "";
+	flex: 1;
+	border-top: var(--uniblocks-divider-weight, 1px) solid var(--uniblocks-divider-color, var(--uniblocks-border, rgba(128, 128, 128, 0.4)));
+}
+
+.uniblocks-divider--dashed::before,
+.uniblocks-divider--dashed::after {
+	border-top-style: dashed;
+}
+
+.uniblocks-divider--dotted::before,
+.uniblocks-divider--dotted::after {
+	border-top-style: dotted;
+}
+
+/* A double line needs three pixels to show its two strokes. */
+.uniblocks-divider--double::before,
+.uniblocks-divider--double::after {
+	border-top-width: var(--uniblocks-divider-weight, 3px);
+	border-top-style: double;
+}
+
+/* One segment is enough for a bare line (the root is empty), and for an icon or a text at the start or the end of the line. */
+.uniblocks-divider:empty::after,
+.uniblocks-divider--left:not(:empty)::before,
+.uniblocks-divider--right:not(:empty)::after {
+	content: none;
+}
+
+/* Next to an icon or a text a segment keeps a minimum length, so a long text wraps before the line is gone. */
+.uniblocks-divider:not(:empty)::before,
+.uniblocks-divider:not(:empty)::after {
+	min-width: 1em;
+}
+
+/* Left is the start of the row and right its end, so both follow the reading direction. */
+.uniblocks-divider--left:empty::before,
+.uniblocks-divider--left::after {
+	margin-inline-end: var(--uniblocks-divider-rest);
+}
+
+.uniblocks-divider--right {
+	text-align: end;
+}
+
+.uniblocks-divider--right::before {
+	margin-inline-start: var(--uniblocks-divider-rest);
+}
+
+.uniblocks-divider--center {
+	text-align: center;
+}
+
+.uniblocks-divider--center::before {
+	margin-inline-start: calc(var(--uniblocks-divider-rest) / 2);
+}
+
+.uniblocks-divider--center:empty::before,
+.uniblocks-divider--center::after {
+	margin-inline-end: calc(var(--uniblocks-divider-rest) / 2);
+}
+
+/* The icon and the text on the line; a long text wraps instead of pushing the line out of its container. */
+.uniblocks-divider__content {
+	display: flex;
+	align-items: center;
+	gap: var(--uniblocks-divider-icon-gap, 0.5em);
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.uniblocks-divider__icon {
+	flex: none;
+	color: var(--uniblocks-accent, currentColor);
+}

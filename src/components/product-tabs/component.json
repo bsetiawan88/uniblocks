@@ -1,0 +1,14 @@
+{
+	"name": "product-tabs",
+	"title": "Product Tabs",
+	"description": "The description, additional information and reviews tabs of a WooCommerce product.",
+	"category": "store",
+	"plugin": "woocommerce",
+	"icon": "panel-top-open",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"product": { "type": "product", "label": "Product" }
+	}
+}

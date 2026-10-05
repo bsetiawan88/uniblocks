@@ -1,0 +1,3 @@
+/* Post Timeline. The line, the markers and the items are the timeline's; the title link keeps the theme's colour. */
+.uniblocks-post-timeline .uniblocks-timeline__title a { color: inherit; text-decoration: none; }
+.uniblocks-post-timeline .uniblocks-post-card__image { margin: 0.5rem 0; }

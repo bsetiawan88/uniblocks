@@ -1,0 +1,16 @@
+{
+	"name": "author-box",
+	"title": "Author Box",
+	"description": "The author of the current post: name, optional avatar and biography, and a link to the author's posts.",
+	"category": "content",
+	"icon": "id-card",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["elementor", "beaver"],
+	"properties": {
+		"showAvatar": { "type": "boolean", "label": "Show the avatar", "default": false },
+		"avatarSize": { "type": "number", "label": "Avatar size", "unit": "px", "min": 24, "max": 256, "step": 1, "default": 80 },
+		"showBio": { "type": "boolean", "label": "Show the biography", "default": true },
+		"showLink": { "type": "boolean", "label": "Link to the author's posts", "default": true }
+	}
+}

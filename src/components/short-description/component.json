@@ -1,0 +1,14 @@
+{
+	"name": "short-description",
+	"title": "Short Description",
+	"description": "The short description of a WooCommerce product.",
+	"category": "store",
+	"plugin": "woocommerce",
+	"icon": "align-left",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"product": { "type": "product", "label": "Product" }
+	}
+}

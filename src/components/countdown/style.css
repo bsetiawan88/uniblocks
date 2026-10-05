@@ -1,0 +1,45 @@
+/* Countdown. */
+/* One row at every width: each shown unit is a column (four by default) of at most 6rem, shrinking on phones, and the numbers shrink with the viewport. */
+.uniblocks-countdown__units {
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: minmax(0, 6rem);
+	justify-content: center;
+	gap: clamp(0.5rem, 3vw, 1rem);
+}
+
+.uniblocks-countdown__unit {
+	display: grid;
+	min-width: 0;
+	text-align: center;
+	overflow-wrap: anywhere;
+}
+
+.uniblocks-countdown__number {
+	font-size: min(var(--uniblocks-countdown-number-size, 2.5rem), 9vw);
+	font-weight: 700;
+	line-height: 1.1;
+	color: var(--uniblocks-accent, inherit);
+	font-variant-numeric: tabular-nums;
+}
+
+.uniblocks-countdown__label {
+	font-size: var(--uniblocks-countdown-label-size, 0.875rem);
+}
+
+.uniblocks-countdown__summary {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+}
+
+.uniblocks-countdown__message {
+	margin: 0;
+	text-align: center;
+}
+
+.uniblocks-countdown.is-expired .uniblocks-countdown__units {
+	display: none;
+}

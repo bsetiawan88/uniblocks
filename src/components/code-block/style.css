@@ -1,0 +1,76 @@
+/* Code block: a dark panel with a title bar; line numbers come from a CSS counter on the line spans. */
+.uniblocks-code-block {
+	overflow: hidden;
+	border-radius: 0.5rem;
+	background: #1e1e2e;
+	color: #e6e6ef;
+	font-size: 0.875rem;
+}
+
+.uniblocks-code-block__bar {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	padding: 0.4rem 0.75rem;
+	background: rgb(255 255 255 / 0.06);
+}
+
+.uniblocks-code-block__title {
+	font-weight: 600;
+}
+
+.uniblocks-code-block__language {
+	margin-inline-end: auto;
+	opacity: 0.7;
+}
+
+.uniblocks-code-block__copy {
+	padding: 0.2rem 0.6rem;
+	border: 1px solid currentColor;
+	border-radius: 0.25rem;
+	background: none;
+	color: inherit;
+	font: inherit;
+	cursor: pointer;
+}
+
+.uniblocks-code-block__copy[hidden] {
+	display: none;
+}
+
+.uniblocks-code-block__copy:focus-visible,
+.uniblocks-code-block__pre:focus-visible {
+	outline: 2px solid var(--uniblocks-accent, #8ab4f8);
+	outline-offset: 2px;
+}
+
+.uniblocks-code-block__pre {
+	margin: 0;
+	padding: 0.75rem;
+	overflow: auto;
+	background: none;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	line-height: 1.6;
+	counter-reset: uniblocks-line;
+	border-top: 2px solid var(--uniblocks-accent, transparent);
+}
+
+.uniblocks-code-block.has-lines .uniblocks-code-block__line::before {
+	content: counter(uniblocks-line);
+	counter-increment: uniblocks-line;
+	display: inline-block;
+	width: 2.5em;
+	margin-inline-end: 1em;
+	text-align: end;
+	opacity: 0.5;
+	user-select: none;
+}
+
+.uniblocks-code-block__status {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+}

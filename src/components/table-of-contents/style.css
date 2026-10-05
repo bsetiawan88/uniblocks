@@ -1,0 +1,51 @@
+/* Table of contents. Themable values are --uniblocks-* custom properties. */
+.uniblocks-table-of-contents {
+	padding: 1em 1.25em;
+	border-inline-start: 3px solid var(--uniblocks-accent, currentColor);
+	background: var(--uniblocks-toc-bg, rgb(0 0 0 / 0.04));
+}
+
+.uniblocks-table-of-contents[hidden] {
+	display: none;
+}
+
+/* An empty list is hidden on the page, but kept in the builder editors so the component can be found. */
+.elementor-editor-active .uniblocks-table-of-contents[hidden],
+.fl-builder-edit .uniblocks-table-of-contents[hidden],
+.editor-styles-wrapper .uniblocks-table-of-contents[hidden] {
+	display: block;
+}
+
+.uniblocks-table-of-contents .uniblocks-table-of-contents__title {
+	margin: 0 0 0.5em;
+	font-weight: 700;
+	cursor: default;
+}
+
+.uniblocks-table-of-contents summary.uniblocks-table-of-contents__title {
+	cursor: pointer;
+}
+
+.uniblocks-table-of-contents .uniblocks-table-of-contents__list {
+	margin: 0;
+	padding: 0 0 0 1.25em;
+	list-style: decimal;
+}
+
+.uniblocks-table-of-contents--bullets .uniblocks-table-of-contents__list {
+	list-style: disc;
+}
+
+.uniblocks-table-of-contents--none .uniblocks-table-of-contents__list {
+	padding-left: 0;
+	list-style: none;
+}
+
+.uniblocks-table-of-contents .uniblocks-table-of-contents__list li {
+	margin: 0.25em 0 0.25em calc(var(--uniblocks-toc-level, 0) * 1em);
+}
+
+.uniblocks-table-of-contents .uniblocks-table-of-contents__link:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}

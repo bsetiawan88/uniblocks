@@ -1,0 +1,38 @@
+{
+	"name": "price-list",
+	"title": "Price List",
+	"description": "Menu-style list of items, each with a name, a price, a description and an optional thumbnail.",
+	"category": "content",
+	"icon": "receipt-text",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"title": { "type": "text", "label": "Section title", "default": "Menu" },
+		"titleTag": {
+			"type": "select",
+			"label": "Title HTML tag",
+			"options": { "h2": "H2", "h3": "H3", "h4": "H4", "h5": "H5", "h6": "H6", "div": "div" },
+			"default": "h3"
+		},
+		"items": {
+			"type": "repeater",
+			"label": "Items",
+			"titleField": "title",
+			"fields": {
+				"title": { "type": "text", "label": "Name", "default": "Item" },
+				"price": { "type": "text", "label": "Price (with its currency)", "default": "" },
+				"summary": { "type": "text", "label": "Description", "default": "" },
+				"image": { "type": "image", "label": "Thumbnail" }
+			},
+			"default": [
+				{ "title": "Espresso", "price": "$3", "summary": "A double shot of our house blend." },
+				{ "title": "Cappuccino", "price": "$4", "summary": "Espresso with steamed milk and foam." },
+				{ "title": "Croissant", "price": "$3.50", "summary": "Baked fresh every morning." }
+			]
+		},
+		"priceColor": { "type": "color", "label": "Price color", "default": "", "cssVar": "--uniblocks-price-list-price-color" },
+		"thumbSize": { "type": "number", "label": "Thumbnail size", "unit": "px", "min": 24, "max": 200, "step": 1, "cssVar": "--uniblocks-price-list-thumb-size" },
+		"gap": { "type": "number", "label": "Gap between items", "unit": "px", "min": 0, "max": 100, "step": 1, "cssVar": "--uniblocks-price-list-gap" }
+	}
+}

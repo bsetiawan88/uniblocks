@@ -1,0 +1,30 @@
+{
+	"name": "video",
+	"title": "Video",
+	"description": "Video from the media library, YouTube or Vimeo, with a poster image.",
+	"category": "media",
+	"icon": "video",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"source": {
+			"type": "select",
+			"label": "Source",
+			"options": { "hosted": "Media library", "external": "YouTube or Vimeo" },
+			"default": "hosted"
+		},
+		"file": { "type": "media", "label": "Video file", "mime": "video" },
+		"externalUrl": { "type": "text", "label": "YouTube or Vimeo URL", "default": "" },
+		"poster": { "type": "image", "label": "Poster image" },
+		"title": { "type": "text", "label": "Title (for screen readers)", "default": "" },
+		"ratio": {
+			"type": "select",
+			"label": "Aspect ratio",
+			"options": { "16-9": "16:9", "4-3": "4:3", "1-1": "1:1", "9-16": "9:16" },
+			"default": "16-9"
+		},
+		"accentColor": { "type": "color", "label": "Play button color", "default": "", "cssVar": "--uniblocks-accent" },
+		"maxWidth": { "type": "number", "label": "Maximum width", "unit": "px", "min": 200, "max": 2000, "step": 10, "cssVar": "--uniblocks-video-max-width" }
+	}
+}

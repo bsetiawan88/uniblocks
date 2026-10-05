@@ -1,0 +1,125 @@
+/* Slider. The snap layout is the carousel helper's (one slide per view); this file styles the slides, arrows and dots. */
+.uniblocks-slider {
+	position: relative;
+	overflow: hidden;
+}
+
+.uniblocks-slider .uniblocks-slider__track {
+	scrollbar-width: none;
+}
+
+.uniblocks-slider .uniblocks-slider__track::-webkit-scrollbar {
+	display: none;
+}
+
+.uniblocks-slider .uniblocks-slider__slide {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 0;
+	min-height: var(--uniblocks-slider-height, 24rem);
+	background: #1d2327;
+	color: #fff;
+	text-align: center;
+}
+
+.uniblocks-slider .uniblocks-slider__slide::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: var(--uniblocks-slider-overlay, rgba(0, 0, 0, 0.35));
+}
+
+.uniblocks-slider .uniblocks-slider__image {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.uniblocks-slider .uniblocks-slider__content {
+	position: relative;
+	z-index: 1;
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 48rem;
+	padding: 3.5rem 1.5rem;
+}
+
+.uniblocks-slider .uniblocks-slider__heading {
+	margin: 0 0 0.5em;
+	color: inherit;
+}
+
+.uniblocks-slider .uniblocks-slider__text {
+	margin: 0 0 1em;
+}
+
+.uniblocks-slider .uniblocks-button {
+	justify-content: center;
+}
+
+.uniblocks-slider__arrow {
+	position: absolute;
+	top: 50%;
+	z-index: 2;
+	width: 2.5rem;
+	height: 2.5rem;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.85);
+	box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+	color: #1d2327;
+	font-size: 1.5rem;
+	line-height: 1;
+	cursor: pointer;
+	transform: translateY(-50%);
+}
+
+.uniblocks-slider__arrow--prev {
+	left: 0.75rem;
+}
+
+.uniblocks-slider__arrow--next {
+	right: 0.75rem;
+}
+
+.uniblocks-slider__arrow:disabled {
+	opacity: 0.3;
+	cursor: default;
+}
+
+.uniblocks-slider__arrow:focus-visible,
+.uniblocks-slider__dots button:focus-visible {
+	outline: 2px solid #fff;
+	outline-offset: 2px;
+}
+
+.uniblocks-slider__dots {
+	position: absolute;
+	right: 0;
+	bottom: 0.75rem;
+	left: 0;
+	z-index: 2;
+	display: flex;
+	justify-content: center;
+	gap: 0.5rem;
+}
+
+.uniblocks-slider__dots button {
+	width: 0.65rem;
+	height: 0.65rem;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: #fff;
+	opacity: 0.4;
+	cursor: pointer;
+}
+
+.uniblocks-slider__dots button[aria-current="true"] {
+	opacity: 1;
+}

@@ -1,0 +1,57 @@
+{
+	"name": "heading",
+	"title": "Heading",
+	"description": "Title with an optional highlighted word, subheading and separator.",
+	"category": "content",
+	"icon": "heading-1",
+	"schemaVersion": 1,
+	"version": "1.3.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"text": { "type": "text", "label": "Text", "default": "Your heading" },
+		"tag": {
+			"type": "select",
+			"label": "HTML tag",
+			"options": { "h1": "H1", "h2": "H2", "h3": "H3", "h4": "H4", "h5": "H5", "h6": "H6", "div": "div", "p": "p" },
+			"default": "h2"
+		},
+		"link": { "type": "link", "label": "Link" },
+		"highlight": { "type": "text", "label": "Highlighted text", "default": "" },
+		"subheading": { "type": "text", "label": "Subheading", "default": "" },
+		"eyebrow": { "type": "text", "label": "Eyebrow", "default": "" },
+		"eyebrowColor": { "type": "color", "label": "Eyebrow color", "default": "", "cssVar": "--uniblocks-heading-eyebrow-color" },
+		"weight": {
+			"type": "select",
+			"label": "Weight",
+			"options": { "inherit": "Inherit", "400": "Regular", "500": "Medium", "600": "Semibold", "700": "Bold" },
+			"default": "inherit"
+		},
+		"lineHeight": {
+			"type": "select",
+			"label": "Line height",
+			"options": { "inherit": "Inherit", "1": "1", "1.1": "1.1", "1.2": "1.2", "1.3": "1.3" },
+			"default": "inherit"
+		},
+		"maxWidth": { "type": "number", "label": "Max width", "unit": "px", "min": 0, "max": 1200, "presets": [560, 586, 594, 667, 720, 950, 1000], "cssVar": "--uniblocks-heading-max-width" },
+		"gap": { "type": "number", "label": "Gap", "unit": "px", "min": 0, "max": 100, "presets": [0, 4, 8, 12, 16, 20], "cssVar": "--uniblocks-heading-gap" },
+		"marginBottom": { "type": "number", "label": "Bottom margin", "unit": "px", "min": 0, "max": 100, "step": 1, "presets": [0, 4, 8, 12, 16], "cssVar": "--uniblocks-heading-margin" },
+		"separator": { "type": "boolean", "label": "Separator", "default": false },
+		"alignment": {
+			"type": "select",
+			"label": "Alignment",
+			"options": { "left": "Left", "center": "Center", "right": "Right" },
+			"default": "left"
+		},
+		"textColor": { "type": "color", "label": "Text color", "default": "", "cssVar": "--uniblocks-heading-color" },
+		"highlightColor": { "type": "color", "label": "Highlight color", "default": "", "cssVar": "--uniblocks-accent" },
+		"size": { "type": "number", "label": "Size", "unit": "px", "min": 10, "max": 200, "step": 1, "presets": [16, 18, 20, 24, 28, 32, 35, 40, 44, 48, 52, 56, 57, 64, 80], "cssVar": "--uniblocks-heading-size" },
+		"eyebrowStyle": {
+			"type": "select",
+			"label": "Eyebrow style",
+			"options": { "plain": "Plain", "caps": "Small capitals between lines" },
+			"default": "plain"
+		},
+		"tracking": { "type": "select", "label": "Letter spacing", "options": { "normal": "Normal", "tight": "Tight" }, "default": "normal" },
+		"highlightStyle": { "type": "select", "label": "Highlight style", "options": { "underline": "Underline", "italic": "Italic, no underline" }, "default": "underline" }
+	}
+}

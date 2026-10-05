@@ -1,0 +1,70 @@
+/* Announcement bar. Themable values are --uniblocks-* custom properties. */
+.uniblocks-announcement-bar {
+	position: relative;
+	z-index: 100;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5em 1em;
+	box-sizing: border-box;
+	padding: 0.6em 3em 0.6em 1em;
+	background: var(--uniblocks-announcement-bar-bg, #1d2327);
+	color: var(--uniblocks-announcement-bar-color, #fff);
+	text-align: center;
+}
+
+.uniblocks-announcement-bar[hidden] {
+	display: none;
+}
+
+/* Sticky stays in the flow and sticks to its edge, so it never covers the builder editors' canvas. */
+.uniblocks-announcement-bar.is-sticky {
+	position: sticky;
+}
+
+.uniblocks-announcement-bar--top.is-sticky {
+	top: 0;
+}
+
+.uniblocks-announcement-bar--bottom.is-sticky {
+	bottom: 0;
+}
+
+.uniblocks-announcement-bar .uniblocks-announcement-bar__text > :first-child {
+	margin-top: 0;
+}
+
+.uniblocks-announcement-bar .uniblocks-announcement-bar__text > :last-child {
+	margin-bottom: 0;
+}
+
+.uniblocks-announcement-bar .uniblocks-announcement-bar__text a {
+	color: inherit;
+}
+
+.uniblocks-announcement-bar .uniblocks-announcement-bar__close,
+.uniblocks-announcement-bar .uniblocks-announcement-bar__close:is(:hover, :focus) {
+	border: 0;
+	background: transparent;
+	box-shadow: none;
+	color: inherit;
+}
+
+.uniblocks-announcement-bar .uniblocks-announcement-bar__close {
+	position: absolute;
+	top: 50%;
+	right: 0.5em;
+	min-width: 0;
+	margin: 0;
+	padding: 0.25em 0.5em;
+	font-size: 1.5rem;
+	line-height: 1;
+	cursor: pointer;
+	transform: translateY(-50%);
+}
+
+.uniblocks-announcement-bar .uniblocks-announcement-bar__close:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}

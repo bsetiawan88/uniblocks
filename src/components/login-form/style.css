@@ -1,0 +1,10 @@
+/* Login Form. Colours come from the theme. */
+.uniblocks-login-form form p { margin: 0 0 1rem; }
+.uniblocks-login-form label { display: block; }
+.uniblocks-login-form input[type="text"],
+.uniblocks-login-form input[type="password"] { box-sizing: border-box; width: 100%; padding: 0.5rem 0.75rem; border: 1px solid currentColor; border-radius: 4px; background: transparent; color: inherit; font: inherit; }
+.uniblocks-login-form input[type="submit"] { padding: 0.5rem 1rem; border: 1px solid currentColor; border-radius: 4px; background: none; color: inherit; font: inherit; cursor: pointer; }
+.uniblocks-login-form a { color: inherit; }
+.uniblocks-login-form input:focus-visible,
+.uniblocks-login-form a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.uniblocks-login-form.is-preview form, .uniblocks-login-form.is-preview a { pointer-events: none; }

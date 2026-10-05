@@ -1,0 +1,3 @@
+/* Product description. Typography comes from the theme. */
+.uniblocks-product-description > :first-child { margin-top: 0; }
+.uniblocks-product-description > :last-child { margin-bottom: 0; }

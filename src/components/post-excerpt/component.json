@@ -1,0 +1,14 @@
+{
+	"name": "post-excerpt",
+	"title": "Post Excerpt",
+	"description": "The excerpt of the current post, trimmed to a number of words if wanted, with an optional read more link.",
+	"category": "content",
+	"icon": "text",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["elementor", "beaver"],
+	"properties": {
+		"length": { "type": "number", "label": "Words (0: WordPress default)", "min": 0, "max": 100, "step": 1, "default": 0 },
+		"readMore": { "type": "text", "label": "Read more text", "default": "" }
+	}
+}

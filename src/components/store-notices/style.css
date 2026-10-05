@@ -1,0 +1,4 @@
+/* Store notices. WooCommerce styles the notices themselves. */
+.uniblocks-store-notices--left { text-align: left; }
+.uniblocks-store-notices--center { text-align: center; }
+.uniblocks-store-notices--right { text-align: right; }

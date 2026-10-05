@@ -1,0 +1,22 @@
+/* Counter. */
+.uniblocks-counter {
+	min-width: 0;
+	text-align: center;
+}
+
+/* One line, never broken inside a number or its suffix; scaled with the viewport and capped so "12,000+" fits a column of four in a narrow content area (about 125px). */
+.uniblocks-counter__number {
+	margin: 0;
+	font-size: clamp(1.5rem, 1rem + 0.75vw, 1.75rem);
+	font-weight: 700;
+	line-height: 1.1;
+	color: var(--uniblocks-accent, inherit);
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+	overflow-wrap: normal;
+	word-break: normal;
+}
+
+.uniblocks-counter__title {
+	margin: 0.25rem 0 0;
+}

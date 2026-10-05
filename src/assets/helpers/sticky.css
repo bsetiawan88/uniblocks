@@ -1,0 +1,21 @@
+/*
+ * Sticky helper (feature `sticky`): `Features::wrapper()` prints `.uniblocks-sticky--top|bottom` and the distance
+ * in `--uniblocks-sticky-offset`, on the component root (Gutenberg), on its link or tooltip box, or on the wrapper
+ * a builder owns. The element sticks while its parent scrolls and stops at the end of the parent; it does nothing in
+ * a parent that is as tall as it or clips its content. `sticky.js` adds `is-stuck` once the element has reached its
+ * edge: the only hook a component styles, and never a rule here.
+ */
+.uniblocks-sticky {
+	position: sticky;
+	z-index: 10;
+}
+
+.uniblocks-sticky--top { top: calc(var(--uniblocks-sticky-offset, 0px) + var(--uniblocks-sticky-admin, 0px)); }
+.uniblocks-sticky--bottom { bottom: var(--uniblocks-sticky-offset, 0px); }
+
+/* `is-stuck` is a hook the component styles on its own element; this file never paints anything for it. */
+
+/* The admin bar is fixed: keep a top sticky element below it (32px, 46px under 783px; it scrolls away under 601px). */
+body.admin-bar { --uniblocks-sticky-admin: 32px; }
+@media (max-width: 782px) { body.admin-bar { --uniblocks-sticky-admin: 46px; } }
+@media (max-width: 600px) { body.admin-bar { --uniblocks-sticky-admin: 0px; } }

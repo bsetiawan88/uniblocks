@@ -1,0 +1,12 @@
+/* Search. Colours come from the theme. */
+.uniblocks-search__form { display: flex; gap: 0.5rem; }
+.uniblocks-search__field { flex: 1 1 auto; min-width: 0; padding: 0.5rem 0.75rem; border: 1px solid currentColor; border-radius: 4px; background: transparent; color: inherit; font: inherit; }
+.uniblocks-search__submit,
+.uniblocks-search__trigger { display: inline-flex; align-items: center; padding: 0.5rem 0.75rem; border: 1px solid currentColor; border-radius: 4px; background: none; color: inherit; font: inherit; cursor: pointer; text-decoration: none; }
+.uniblocks-search__icon { width: 1.25em; height: 1.25em; }
+.uniblocks-search__dialog { box-sizing: border-box; min-width: min(30rem, 80vw); max-width: 90vw; padding: 3.5rem 1.5rem 1.5rem; background: Canvas; color: CanvasText; }
+.uniblocks-search__field:focus-visible,
+.uniblocks-search__submit:focus-visible,
+.uniblocks-search__trigger:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.uniblocks-search.is-preview .uniblocks-search__form,
+.uniblocks-search.is-preview .uniblocks-search__trigger { pointer-events: none; }

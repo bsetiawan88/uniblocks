@@ -1,0 +1,7 @@
+/* Product compare. Colours come from the theme. */
+.uniblocks-product-compare__scroll { overflow-x: auto; }
+.uniblocks-product-compare table { width: 100%; border-collapse: collapse; }
+.uniblocks-product-compare th,
+.uniblocks-product-compare td { padding: 8px 12px; border: 1px solid rgba(0, 0, 0, 0.12); text-align: left; vertical-align: top; }
+.uniblocks-product-compare thead th { min-width: 160px; }
+.uniblocks-product-compare img { max-width: 100%; height: auto; }

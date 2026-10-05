@@ -1,0 +1,19 @@
+{
+	"name": "store-notices",
+	"title": "Store Notices",
+	"description": "WooCommerce's pending notices, such as added to cart or errors. WooCommerce already prints notices on its own pages, so use this on custom pages.",
+	"category": "store",
+	"plugin": "woocommerce",
+	"icon": "bell",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"alignment": {
+			"type": "select",
+			"label": "Alignment",
+			"options": { "left": "Left", "center": "Center", "right": "Right" },
+			"default": "left"
+		}
+	}
+}

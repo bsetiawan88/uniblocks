@@ -1,0 +1,8 @@
+/* Product title. The size is a --uniblocks-* custom property; font and colour come from the theme. */
+.uniblocks-product-title--left { text-align: left; }
+.uniblocks-product-title--center { text-align: center; }
+.uniblocks-product-title--right { text-align: right; }
+
+.uniblocks-product-title .product_title {
+	font-size: var(--uniblocks-product-title-size, inherit);
+}

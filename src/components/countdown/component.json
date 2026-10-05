@@ -1,0 +1,40 @@
+{
+	"name": "countdown",
+	"title": "Countdown",
+	"description": "A timer that counts down to a date, or for a set time from each visitor's first view.",
+	"category": "interactive",
+	"icon": "timer",
+	"schemaVersion": 2,
+	"version": "1.1.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"mode": {
+			"type": "select",
+			"label": "Mode",
+			"options": { "fixed": "Fixed date", "visitor": "Per visitor" },
+			"default": "fixed"
+		},
+		"date": { "type": "date-time", "label": "End date and time (fixed date, site time)", "default": "2027-01-01 00:00" },
+		"days": { "type": "number", "label": "Days (per visitor)", "min": 0, "max": 365, "step": 1, "default": 0 },
+		"hours": { "type": "number", "label": "Hours (per visitor)", "min": 0, "max": 23, "step": 1, "default": 1 },
+		"minutes": { "type": "number", "label": "Minutes (per visitor)", "min": 0, "max": 59, "step": 1, "default": 0 },
+		"showDays": { "type": "boolean", "label": "Show days", "default": true },
+		"showHours": { "type": "boolean", "label": "Show hours", "default": true },
+		"showMinutes": { "type": "boolean", "label": "Show minutes", "default": true },
+		"showSeconds": { "type": "boolean", "label": "Show seconds", "default": true },
+		"labelDays": { "type": "text", "label": "Days label", "default": "Days" },
+		"labelHours": { "type": "text", "label": "Hours label", "default": "Hours" },
+		"labelMinutes": { "type": "text", "label": "Minutes label", "default": "Minutes" },
+		"labelSeconds": { "type": "text", "label": "Seconds label", "default": "Seconds" },
+		"expiry": {
+			"type": "select",
+			"label": "When it ends",
+			"options": { "message": "Show a message", "hide": "Hide the timer" },
+			"default": "message"
+		},
+		"message": { "type": "text", "label": "Message", "default": "The offer has ended." },
+		"accentColor": { "type": "color", "label": "Number color", "default": "", "cssVar": "--uniblocks-accent" },
+		"numberSize": { "type": "number", "label": "Number size", "unit": "px", "min": 10, "max": 200, "step": 1, "presets": [32, 36, 48, 60], "cssVar": "--uniblocks-countdown-number-size" },
+		"labelSize": { "type": "number", "label": "Label size", "unit": "px", "min": 8, "max": 100, "step": 1, "presets": [12, 14, 16, 18], "cssVar": "--uniblocks-countdown-label-size" }
+	}
+}

@@ -1,0 +1,16 @@
+{
+	"name": "audio",
+	"title": "Audio",
+	"description": "Audio file player with an optional title and cover image.",
+	"category": "media",
+	"icon": "headphones",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"file": { "type": "media", "label": "Audio file", "mime": "audio" },
+		"title": { "type": "text", "label": "Title", "default": "" },
+		"cover": { "type": "image", "label": "Cover image" },
+		"coverSize": { "type": "number", "label": "Cover size", "unit": "px", "min": 48, "max": 400, "step": 4, "cssVar": "--uniblocks-audio-cover-size" }
+	}
+}

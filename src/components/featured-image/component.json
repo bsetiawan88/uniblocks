@@ -1,0 +1,20 @@
+{
+	"name": "featured-image",
+	"title": "Featured Image",
+	"description": "The featured image of the current post, optionally as a link to it, with a fallback image.",
+	"category": "content",
+	"icon": "image",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["elementor", "beaver"],
+	"properties": {
+		"size": {
+			"type": "select",
+			"label": "Image size",
+			"options": { "thumbnail": "Thumbnail", "medium": "Medium", "large": "Large", "full": "Full" },
+			"default": "large"
+		},
+		"link": { "type": "boolean", "label": "Link to the post", "default": false },
+		"fallback": { "type": "image", "label": "Fallback image" }
+	}
+}

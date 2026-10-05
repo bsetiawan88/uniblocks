@@ -1,0 +1,53 @@
+/* Modal. The dialog is the lightbox helper's and sits in <body>, outside the component root: its content is styled by its own classes. */
+.uniblocks-modal .uniblocks-modal__trigger {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5em;
+	padding: 0.7em 1.4em;
+	border-radius: 0.375rem;
+	background: var(--uniblocks-modal-bg, #2271b1);
+	color: var(--uniblocks-modal-color, #fff);
+	font-weight: 600;
+	line-height: 1.2;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.uniblocks-modal .uniblocks-modal__trigger:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
+.uniblocks-modal .uniblocks-modal__icon {
+	width: 1em;
+	height: 1em;
+	fill: currentColor;
+}
+
+.uniblocks-lightbox .uniblocks-modal__content {
+	box-sizing: border-box;
+	width: min(90vw, 40rem);
+	max-height: 85vh;
+	padding: 1.5rem;
+	border-radius: 0.5rem;
+	background: #fff;
+	color: #1d2327;
+	overflow: auto;
+}
+
+.uniblocks-lightbox .uniblocks-modal__image {
+	display: block;
+	max-width: 100%;
+	max-height: 40vh;
+	height: auto;
+	margin: 0 auto 1rem;
+}
+
+.uniblocks-lightbox .uniblocks-modal__title {
+	margin: 0 0 0.5em;
+	color: inherit;
+}
+
+.uniblocks-lightbox .uniblocks-modal__content > :last-child {
+	margin-bottom: 0;
+}

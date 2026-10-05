@@ -1,0 +1,91 @@
+/* Social icons. Themable values are --uniblocks-* custom properties; without a shape the icons take the text colour of the theme. */
+/* Specificity: themes and page builders style every list, list item and link of their content with rules such as
+	`.content ul` (one class and one element: 0,1,1), which beat a single class (0,1,0). The rules that remove the
+	list markers and indents and the rules of the link are therefore written with two of the component's own classes
+	(0,2,0); the other rules keep one class. */
+/* The root is the list. Its top margin is cleared with one class only: that beats the list margin of a browser
+	or of a bare `ul` rule without outweighing the gap a layout puts above its children. The other margins, which
+	no layout needs, are cleared with two classes. */
+.uniblocks-social-icons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--uniblocks-social-icons-gap, var(--uniblocks-space, 0.5rem));
+	margin-top: 0;
+}
+
+.uniblocks-social-icons.uniblocks-social-icons--left,
+.uniblocks-social-icons.uniblocks-social-icons--center,
+.uniblocks-social-icons.uniblocks-social-icons--right {
+	margin-right: 0;
+	margin-bottom: 0;
+	margin-left: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* Left is the start of the row and right its end, so both follow the reading direction. */
+.uniblocks-social-icons--center {
+	justify-content: center;
+}
+
+.uniblocks-social-icons--right {
+	justify-content: flex-end;
+}
+
+/* An item is never wider than the list: on a narrow screen a large icon shrinks with its shape. */
+.uniblocks-social-icons .uniblocks-social-icons__item {
+	max-width: 100%;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* A theme may draw its bullets as pseudo-elements. */
+.uniblocks-social-icons .uniblocks-social-icons__item::before {
+	content: none;
+}
+
+/* The icon is 1em wide and high, so the font size of the link is the size of the icon. */
+.uniblocks-social-icons .uniblocks-social-icons__link {
+	display: flex;
+	box-sizing: border-box;
+	max-width: 100%;
+	color: inherit;
+	font-size: var(--uniblocks-social-icons-size, 1.5rem);
+	line-height: 1;
+	text-decoration: none;
+}
+
+.uniblocks-social-icons .uniblocks-social-icons__link[href]:hover {
+	opacity: 0.8;
+}
+
+.uniblocks-social-icons .uniblocks-social-icons__link:focus-visible {
+	outline: 2px solid var(--uniblocks-accent, currentColor);
+	outline-offset: 2px;
+}
+
+/* The colour is set on the icon, not on the link, so the link colours of a theme (hover included) cannot repaint an icon on its shape. */
+.uniblocks-social-icons__icon {
+	max-width: 100%;
+	height: auto;
+	color: var(--uniblocks-social-icons-color, currentColor);
+}
+
+/* A shape is a filled box around the icon, half the icon size larger on every side. */
+.uniblocks-social-icons:not(.uniblocks-social-icons--none) .uniblocks-social-icons__link {
+	padding: var(--uniblocks-social-icons-padding, 0.5em);
+	background: var(--uniblocks-social-icons-bg, var(--uniblocks-accent, #334155));
+}
+
+.uniblocks-social-icons:not(.uniblocks-social-icons--none) .uniblocks-social-icons__icon {
+	color: var(--uniblocks-social-icons-color, #fff);
+}
+
+.uniblocks-social-icons--circle .uniblocks-social-icons__link {
+	border-radius: 50%;
+}
+
+.uniblocks-social-icons--rounded .uniblocks-social-icons__link {
+	border-radius: var(--uniblocks-radius, 0.25em);
+}

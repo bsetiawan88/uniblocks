@@ -1,0 +1,14 @@
+{
+	"name": "site-logo",
+	"title": "Site Logo",
+	"description": "The logo of the site (Customizer or Site Identity), optionally linked to the home page. Prints nothing without a logo.",
+	"category": "content",
+	"icon": "gem",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"width": { "type": "number", "label": "Width", "unit": "px", "min": 20, "max": 600, "step": 1, "cssVar": "--uniblocks-site-logo-width" },
+		"linkHome": { "type": "boolean", "label": "Link to the home page", "default": true }
+	}
+}

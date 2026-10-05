@@ -1,0 +1,228 @@
+/* Info box. Themable values are --uniblocks-* custom properties; font and text colour come from the theme. */
+/* Specificity: themes and page builders style every image and link of their content with rules such as
+	`.content img` (one class and one element: 0,1,1), which beat a single class (0,1,0). The image and link rules
+	are therefore written with two of the component's own classes (0,2,0); the other rules keep one class. */
+.uniblocks-info-box {
+	display: grid;
+	gap: var(--uniblocks-space, 0.75rem);
+}
+
+.uniblocks-info-box--left {
+	text-align: left;
+}
+
+.uniblocks-info-box--center {
+	text-align: center;
+}
+
+.uniblocks-info-box--right {
+	text-align: right;
+}
+
+.uniblocks-info-box__media {
+	line-height: 1;
+}
+
+/* The icon is 1em wide and high, so its font size is its size. */
+.uniblocks-info-box__icon {
+	color: var(--uniblocks-accent, currentColor);
+	font-size: var(--uniblocks-info-box-icon-size, var(--uniblocks-icon-size, 3rem));
+}
+
+.uniblocks-info-box .uniblocks-info-box__image {
+	display: inline-block;
+	max-width: 100%;
+	height: auto;
+	border-radius: var(--uniblocks-radius, 0);
+}
+
+/* The title carries its own gap under it; unset, the variable falls back to the zero margin of before. */
+.uniblocks-info-box__title {
+	margin: 0 0 var(--uniblocks-info-box-title-gap, 0);
+}
+
+/* A linked title keeps the colour of the title and takes the accent on hover and focus. */
+.uniblocks-info-box .uniblocks-info-box__title a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.uniblocks-info-box .uniblocks-info-box__title a:hover,
+.uniblocks-info-box .uniblocks-info-box__title a:focus-visible,
+.uniblocks-info-box .uniblocks-info-box__link {
+	color: var(--uniblocks-accent, currentColor);
+}
+
+/* The text inherits the colour and size of the box unless its own are set. */
+.uniblocks-info-box__text {
+	color: var(--uniblocks-info-box-text-color, inherit);
+	font-size: var(--uniblocks-info-box-text-size, inherit);
+}
+
+.uniblocks-info-box__text > :first-child {
+	margin-top: 0;
+}
+
+.uniblocks-info-box__text > :last-child {
+	margin-bottom: 0;
+}
+
+/* Card variant: a soft panel with a roomy gap between the media, the title and the text. */
+.uniblocks-info-box--card {
+	background: #FAFAFA;
+	padding: 50px;
+	border-radius: 24px;
+	gap: 24px;
+}
+
+.uniblocks-info-box--card .uniblocks-info-box__icon {
+	font-size: 36px;
+}
+
+.uniblocks-info-box--card .uniblocks-info-box__title {
+	font-size: var(--uniblocks-info-box-title-size, 24px);
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+.uniblocks-info-box--card .uniblocks-info-box__text {
+	font-size: var(--uniblocks-info-box-text-size, 16px);
+	line-height: 1.7;
+}
+
+/* Feature variant: a larger panel whose image spans the width. */
+.uniblocks-info-box--feature {
+	background: #FAFAFA;
+	padding: 40px;
+	border-radius: 32px;
+}
+
+.uniblocks-info-box--feature .uniblocks-info-box__image {
+	width: 100%;
+	border-radius: 20px;
+	object-fit: cover;
+}
+
+.uniblocks-info-box--feature .uniblocks-info-box__title {
+	font-size: 28px;
+	font-weight: 500;
+	line-height: 1.2;
+}
+
+.uniblocks-info-box--feature .uniblocks-info-box__text {
+	font-size: var(--uniblocks-info-box-text-size, 18px);
+	line-height: 1.7;
+}
+
+/* Tile variant (R35): a white card whose media spans its top edge, the title and text padded below it (`tilePadding`, R41). */
+.uniblocks-info-box--tile {
+	align-content: start;
+	gap: 0;
+	overflow: hidden;
+	height: 100%;
+	box-sizing: border-box;
+	border: 1px solid rgba(68, 37, 11, 0.09);
+	border-radius: 15px;
+	background: var(--uniblocks-info-box-bg, #FFFFFF);
+	box-shadow: 0 5px 18px rgba(68, 37, 11, 0.04);
+}
+
+.uniblocks-info-box--tile > :not(.uniblocks-info-box__media) {
+	padding-inline: var(--uniblocks-info-box-tile-padding, 18px);
+}
+
+.uniblocks-info-box--tile > .uniblocks-info-box__media + * {
+	padding-top: var(--uniblocks-info-box-tile-padding, 15px);
+}
+
+.uniblocks-info-box--tile > :last-child:not(.uniblocks-info-box__media) {
+	padding-bottom: var(--uniblocks-info-box-tile-padding, 17px);
+}
+
+.uniblocks-info-box--tile .uniblocks-info-box__image {
+	display: block;
+	width: 100%;
+	border-radius: 0;
+}
+
+.uniblocks-info-box--tile .uniblocks-info-box__title {
+	font-family: inherit;
+	font-size: var(--uniblocks-info-box-title-size, 1.04rem);
+	font-weight: 700;
+	line-height: 1.4;
+}
+
+.uniblocks-info-box--tile .uniblocks-info-box__text > * {
+	margin: 0;
+}
+
+.uniblocks-info-box--tile .uniblocks-info-box__text strong {
+	font-weight: 800;
+}
+
+.uniblocks-info-box--tile .uniblocks-info-box__text > * + * {
+	margin-top: 8px;
+}
+
+/* Only the text's first paragraph on phones (R41); the class is printed only when it is chosen. */
+@media (max-width: 767px) {
+	.uniblocks-info-box--text-first .uniblocks-info-box__text > :not(:first-child) {
+		display: none;
+	}
+}
+
+/* An image height crops the image across the box (R35); the class is printed only when one is set. */
+.uniblocks-info-box--fit .uniblocks-info-box__image {
+	display: block;
+	width: 100%;
+	height: var(--uniblocks-info-box-image-height, auto);
+	object-fit: cover;
+}
+
+/* Icon ring: a padding and a border (a width alone paints with the icon colour), each invalid and so inert while unset. The
+	icon keeps its 1em box inside them: two classes, so a builder's `* {box-sizing: border-box}` reset (Beaver Builder's
+	`.fl-builder-content *`, loaded later) does not squeeze the icon into the padding. */
+.uniblocks-info-box .uniblocks-info-box__icon {
+	padding: var(--uniblocks-info-box-icon-padding);
+	border: var(--uniblocks-info-box-icon-border-width) solid var(--uniblocks-info-box-icon-border-color, currentColor);
+	box-sizing: content-box;
+}
+
+/* Circle icon shape: the padding draws the badge around the icon (16 px unless an icon padding is set). */
+.uniblocks-info-box .uniblocks-info-box__icon--circle {
+	background: var(--uniblocks-accent, #5EA977);
+	color: #fff;
+	padding: var(--uniblocks-info-box-icon-padding, 16px);
+	border-radius: 999px;
+	box-sizing: content-box;
+}
+
+/* A title colour needs its class: unset, the title keeps the colour the theme gives its tag. */
+.uniblocks-info-box--title-custom .uniblocks-info-box__title {
+	color: var(--uniblocks-info-box-title-color, inherit);
+}
+
+/* A title weight or line height chosen in the component replaces the one of the theme and of the variants; the modifiers keep two of the component's own classes. */
+.uniblocks-info-box--tw-400 .uniblocks-info-box__title {
+	font-weight: 400;
+}
+
+.uniblocks-info-box--tw-500 .uniblocks-info-box__title {
+	font-weight: 500;
+}
+
+.uniblocks-info-box--tw-600 .uniblocks-info-box__title {
+	font-weight: 600;
+}
+
+.uniblocks-info-box--tlh-12 .uniblocks-info-box__title {
+	line-height: 1.2;
+}
+
+.uniblocks-info-box--tlh-13 .uniblocks-info-box__title {
+	line-height: 1.3;
+}
+
+.uniblocks-info-box--tlh-14 .uniblocks-info-box__title {
+	line-height: 1.4;
+}

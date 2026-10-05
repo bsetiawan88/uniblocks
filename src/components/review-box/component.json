@@ -1,0 +1,48 @@
+{
+	"name": "review-box",
+	"title": "Review Box",
+	"description": "Review of an item with an overall rating, scores per criterion, a summary and review structured data.",
+	"category": "content",
+	"icon": "star-half",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"features": ["link", "entrance", "sticky", "visibility"],
+	"requires": ["star-rating"],
+	"properties": {
+		"itemName": { "type": "text", "label": "Name of the reviewed item", "default": "" },
+		"itemType": {
+			"type": "select",
+			"label": "Type of the reviewed item (structured data)",
+			"options": { "Product": "Product", "Book": "Book", "Course": "Course", "Event": "Event", "Movie": "Movie", "Recipe": "Recipe", "SoftwareApplication": "Software", "LocalBusiness": "Local business", "Organization": "Organization", "Thing": "Other" },
+			"default": "Product"
+		},
+		"titleTag": {
+			"type": "select",
+			"label": "Name HTML tag",
+			"options": { "h2": "H2", "h3": "H3", "h4": "H4", "h5": "H5", "h6": "H6", "div": "div" },
+			"default": "h3"
+		},
+		"rating": { "type": "number", "label": "Overall rating (0 for none)", "min": 0, "max": 5, "step": 0.5, "default": 0 },
+		"criteria": {
+			"type": "repeater",
+			"label": "Criteria",
+			"titleField": "label",
+			"fields": {
+				"label": { "type": "text", "label": "Label", "default": "Criterion" },
+				"score": { "type": "number", "label": "Score", "min": 0, "max": 5, "step": 0.5, "default": 4 }
+			},
+			"default": [
+				{ "label": "Design", "score": 4.5 },
+				{ "label": "Features", "score": 4 },
+				{ "label": "Value", "score": 5 }
+			]
+		},
+		"summary": { "type": "richtext", "label": "Summary", "default": "A short verdict: what stands out, what could be better and who it is for." },
+		"author": { "type": "text", "label": "Author of the review (needed for the structured data)", "default": "" },
+		"accentColor": { "type": "color", "label": "Bar color", "default": "", "cssVar": "--uniblocks-accent" },
+		"starColor": { "type": "color", "label": "Star color", "default": "", "cssVar": "--uniblocks-star-rating-color" },
+		"backgroundColor": { "type": "color", "label": "Background color", "default": "", "cssVar": "--uniblocks-review-box-bg" },
+		"textColor": { "type": "color", "label": "Text color", "default": "", "cssVar": "--uniblocks-review-box-color" }
+	}
+}

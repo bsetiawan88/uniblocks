@@ -1,0 +1,19 @@
+{
+	"name": "content-carousel",
+	"title": "Content Carousel",
+	"description": "Any blocks, widgets or modules in a swipeable row: each direct child is one slide.",
+	"category": "interactive",
+	"icon": "gallery-horizontal",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"helpers": ["carousel"],
+	"slot": true,
+	"properties": {
+		"perView": { "type": "number", "label": "Slides per view", "min": 1, "max": 6, "step": 1, "default": 1, "cssVar": "--uniblocks-content-carousel-per-view" },
+		"gap": { "type": "number", "label": "Gap", "unit": "px", "min": 0, "max": 100, "step": 1, "cssVar": "--uniblocks-content-carousel-gap" },
+		"arrows": { "type": "boolean", "label": "Show arrows", "default": true },
+		"dots": { "type": "boolean", "label": "Show dots", "default": true },
+		"autoplay": { "type": "number", "label": "Autoplay (ms, 0 for off)", "unit": "ms", "min": 0, "max": 20000, "step": 500, "default": 0 }
+	}
+}

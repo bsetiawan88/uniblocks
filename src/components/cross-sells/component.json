@@ -1,0 +1,17 @@
+{
+	"name": "cross-sells",
+	"title": "Cross-sells",
+	"description": "The products WooCommerce suggests for the visitor's cart. It prints nothing with an empty cart or without suggestions. WooCommerce's own cart page already shows cross-sells.",
+	"category": "store",
+	"plugin": "woocommerce",
+	"icon": "gift",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"limit": { "type": "number", "label": "Products to show", "min": 1, "max": 12, "step": 1, "default": 2 },
+		"columns": { "type": "number", "label": "Columns", "min": 1, "max": 6, "step": 1, "default": 2 },
+		"orderBy": { "type": "select", "label": "Order by", "options": { "rand": "Random", "menu_order": "Menu order", "price": "Price", "date": "Newest" }, "default": "rand" },
+		"order": { "type": "select", "label": "Order", "options": { "DESC": "Descending", "ASC": "Ascending" }, "default": "DESC" }
+	}
+}

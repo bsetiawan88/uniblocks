@@ -1,0 +1,31 @@
+{
+	"name": "product-grid",
+	"title": "Product Grid",
+	"description": "A grid of WooCommerce products by preset, category or tag, in WooCommerce's own product list.",
+	"category": "store",
+	"plugin": "woocommerce",
+	"icon": "layout-grid",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"preset": {
+			"type": "select",
+			"label": "Show",
+			"options": { "all": "All products", "featured": "Featured", "on_sale": "On sale", "best_selling": "Best selling", "top_rated": "Top rated" },
+			"default": "all"
+		},
+		"category": { "type": "text", "label": "Categories (slugs, comma separated, e.g. shoes,bags)", "default": "" },
+		"tag": { "type": "text", "label": "Tags (slugs, comma separated)", "default": "" },
+		"limit": { "type": "number", "label": "Products to show (per page when paginated)", "min": 1, "max": 48, "step": 1, "default": 8 },
+		"columns": { "type": "number", "label": "Columns", "min": 1, "max": 6, "step": 1, "default": 4 },
+		"orderBy": {
+			"type": "select",
+			"label": "Order by",
+			"options": { "date": "Newest", "title": "Title", "price": "Price", "popularity": "Popularity", "rating": "Rating", "menu_order": "Menu order", "rand": "Random" },
+			"default": "date"
+		},
+		"order": { "type": "select", "label": "Order", "options": { "DESC": "Descending", "ASC": "Ascending" }, "default": "DESC" },
+		"paginate": { "type": "boolean", "label": "Paginate", "default": false }
+	}
+}

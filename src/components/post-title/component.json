@@ -1,0 +1,19 @@
+{
+	"name": "post-title",
+	"title": "Post Title",
+	"description": "The title of the current post, optionally as a link to it.",
+	"category": "content",
+	"icon": "heading-2",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["elementor", "beaver"],
+	"properties": {
+		"tag": {
+			"type": "select",
+			"label": "HTML tag",
+			"options": { "h1": "H1", "h2": "H2", "h3": "H3", "h4": "H4", "h5": "H5", "h6": "H6", "p": "p" },
+			"default": "h1"
+		},
+		"link": { "type": "boolean", "label": "Link to the post", "default": false }
+	}
+}

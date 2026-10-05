@@ -1,0 +1,7 @@
+/* Add to cart form. WooCommerce styles the form; the preview fieldset must look like plain markup. */
+.uniblocks-add-to-cart-form fieldset {
+	margin: 0;
+	border: 0;
+	padding: 0;
+	min-width: 0;
+}

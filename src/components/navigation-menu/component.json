@@ -1,0 +1,17 @@
+{
+	"name": "navigation-menu",
+	"title": "Navigation Menu",
+	"description": "A menu of the site (Appearance > Menus) with dropdown submenus, as a bar or a vertical list, and a toggle button below a breakpoint. Works from the keyboard.",
+	"category": "content",
+	"icon": "navigation",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["elementor", "beaver"],
+	"properties": {
+		"menu": { "type": "pick", "from": "menus", "label": "Menu" },
+		"layout": { "type": "select", "label": "Layout", "options": { "horizontal": "Horizontal", "vertical": "Vertical" }, "default": "horizontal" },
+		"breakpoint": { "type": "number", "label": "Collapse below (px, 0 for never)", "unit": "px", "min": 0, "max": 2000, "step": 1, "default": 768 },
+		"submenuIcon": { "type": "icon", "label": "Submenu icon", "default": "chevron-down" },
+		"toggleLabel": { "type": "text", "label": "Toggle button label", "default": "Menu" }
+	}
+}

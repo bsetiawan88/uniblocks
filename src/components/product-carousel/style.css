@@ -1,0 +1,51 @@
+/* Product Carousel. The snap layout is the carousel helper's; WooCommerce's list is the track and its floated cards become slides. */
+.uniblocks-product-carousel {
+	--uniblocks-carousel-slide: calc((100% - (var(--uniblocks-product-carousel-per-view, 4) - 1) * var(--uniblocks-product-carousel-gap, 24px)) / var(--uniblocks-product-carousel-per-view, 4));
+	position: relative;
+}
+
+.uniblocks-product-carousel .woocommerce ul.products[class*="columns-"] {
+	gap: var(--uniblocks-product-carousel-gap, 24px);
+	margin: 0;
+	scrollbar-width: none;
+}
+
+.uniblocks-product-carousel .woocommerce ul.products[class*="columns-"]::-webkit-scrollbar,
+.uniblocks-product-carousel .woocommerce ul.products[class*="columns-"]::before,
+.uniblocks-product-carousel .woocommerce ul.products[class*="columns-"]::after {
+	display: none;
+}
+
+.uniblocks-product-carousel .woocommerce ul.products[class*="columns-"] li.product {
+	float: none;
+	width: auto;
+	margin: 0;
+}
+
+.uniblocks-product-carousel.is-preview .button { pointer-events: none; }
+
+.uniblocks-product-carousel__arrow {
+	position: absolute;
+	top: 40%;
+	z-index: 1;
+	width: 2.25rem;
+	height: 2.25rem;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: rgba(0, 0, 0, 0.6);
+	color: #fff;
+	font-size: 1.4rem;
+	line-height: 1;
+	cursor: pointer;
+	transform: translateY(-50%);
+}
+
+.uniblocks-product-carousel__arrow--prev { left: 0; }
+.uniblocks-product-carousel__arrow--next { right: 0; }
+.uniblocks-product-carousel__arrow:disabled { opacity: 0.3; cursor: default; }
+.uniblocks-product-carousel__arrow:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+@media (max-width: 640px) {
+	.uniblocks-product-carousel { --uniblocks-carousel-slide: calc((100% - var(--uniblocks-product-carousel-gap, 24px)) / 2); }
+}

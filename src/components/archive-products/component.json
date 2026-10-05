@@ -1,0 +1,17 @@
+{
+	"name": "archive-products",
+	"title": "Archive Products",
+	"description": "The products of the current shop or product category, tag and attribute page, from WooCommerce's own loop. Prints nothing elsewhere; use it in an archive template.",
+	"category": "store",
+	"plugin": "woocommerce",
+	"icon": "package",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"columns": { "type": "number", "label": "Columns", "min": 1, "max": 6, "step": 1, "default": 4 },
+		"showResultCount": { "type": "boolean", "label": "Show the result count", "default": false },
+		"showSorting": { "type": "boolean", "label": "Show the sorting menu", "default": false },
+		"showPagination": { "type": "boolean", "label": "Show the pagination", "default": true }
+	}
+}

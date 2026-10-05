@@ -1,0 +1,44 @@
+{
+	"name": "text-editor",
+	"title": "Text",
+	"description": "Formatted text in one to three columns, with an optional drop cap.",
+	"category": "content",
+	"icon": "text",
+	"schemaVersion": 1,
+	"version": "1.4.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"content": { "type": "richtext", "label": "Content", "default": "Write your text here." },
+		"columns": {
+			"type": "select",
+			"label": "Columns",
+			"options": { "1": "1", "2": "2", "3": "3" },
+			"default": "1"
+		},
+		"dropCap": { "type": "boolean", "label": "Drop cap", "default": false },
+		"alignment": {
+			"type": "select",
+			"label": "Alignment",
+			"options": { "left": "Left", "center": "Center", "right": "Right", "justify": "Justified" },
+			"default": "left"
+		},
+		"lineHeight": {
+			"type": "select",
+			"label": "Line height",
+			"options": { "inherit": "Inherit", "1.5": "1.5", "1.6": "1.6", "1.7": "1.7", "1.8": "1.8" },
+			"default": "inherit"
+		},
+		"weight": {
+			"type": "select",
+			"label": "Weight",
+			"options": { "inherit": "Inherit", "300": "Light", "400": "Regular", "500": "Medium" },
+			"default": "inherit"
+		},
+		"textColor": { "type": "color", "label": "Text color", "default": "", "cssVar": "--uniblocks-text-editor-color" },
+		"linkColor": { "type": "color", "label": "Link color", "default": "", "cssVar": "--uniblocks-text-editor-link-color" },
+		"columnGap": { "type": "number", "label": "Column gap", "unit": "px", "min": 0, "max": 200, "step": 1, "cssVar": "--uniblocks-text-editor-column-gap" },
+		"size": { "type": "number", "label": "Size", "unit": "px", "min": 0, "max": 100, "step": 1, "presets": [13, 14, 15, 16, 17, 18, 20], "cssVar": "--uniblocks-text-editor-size" },
+		"maxWidth": { "type": "number", "label": "Max width", "unit": "px", "min": 0, "max": 2000, "presets": [470, 560, 567, 575, 586, 594, 667, 720], "cssVar": "--uniblocks-text-editor-max-width" },
+		"paragraphGap": { "type": "number", "label": "Paragraph gap", "unit": "px", "min": 0, "max": 100, "step": 1, "presets": [0, 16, 24, 32, 36], "cssVar": "--uniblocks-text-gap" }
+	}
+}

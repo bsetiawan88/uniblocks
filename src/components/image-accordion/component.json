@@ -1,0 +1,43 @@
+{
+	"name": "image-accordion",
+	"title": "Image Accordion",
+	"description": "Image panels side by side; the open one grows and shows its title and text.",
+	"category": "media",
+	"icon": "gallery-vertical",
+	"schemaVersion": 2,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"items": {
+			"type": "repeater",
+			"label": "Panels",
+			"titleField": "title",
+			"fields": {
+				"image": { "type": "image", "label": "Image" },
+				"title": { "type": "text", "label": "Title", "default": "Panel" },
+				"text": { "type": "text", "label": "Text", "default": "" },
+				"link": { "type": "link", "label": "Link" },
+				"linkLabel": { "type": "text", "label": "Link label", "default": "Learn more" }
+			},
+			"default": [
+				{ "title": "First panel", "text": "Text of the first panel.", "image": { "url": "assets/placeholder.svg", "alt": "Placeholder image 1" } },
+				{ "title": "Second panel", "text": "Text of the second panel.", "image": { "url": "assets/placeholder.svg", "alt": "Placeholder image 2" } },
+				{ "title": "Third panel", "text": "Text of the third panel.", "image": { "url": "assets/placeholder.svg", "alt": "Placeholder image 3" } }
+			]
+		},
+		"trigger": {
+			"type": "select",
+			"label": "Open on",
+			"options": { "hover": "Hover", "click": "Click" },
+			"default": "hover"
+		},
+		"direction": {
+			"type": "select",
+			"label": "Direction",
+			"options": { "horizontal": "Horizontal", "vertical": "Vertical" },
+			"default": "horizontal"
+		},
+		"height": { "type": "number", "label": "Height", "unit": "px", "min": 150, "max": 900, "step": 10, "default": 400, "cssVar": "--uniblocks-image-accordion-height" },
+		"accentColor": { "type": "color", "label": "Accent color", "default": "", "cssVar": "--uniblocks-accent" }
+	}
+}

@@ -1,0 +1,108 @@
+/* Testimonial carousel. The snap layout is the carousel helper's; each slide is a Testimonial. */
+.uniblocks-testimonial-carousel {
+	--uniblocks-carousel-slide: calc((100% - (var(--uniblocks-testimonial-carousel-per-view, 1) - 1) * var(--uniblocks-testimonial-carousel-gap, 16px)) / var(--uniblocks-testimonial-carousel-per-view, 1));
+	position: relative;
+}
+
+.uniblocks-testimonial-carousel .uniblocks-testimonial-carousel__track {
+	gap: var(--uniblocks-testimonial-carousel-gap, 16px);
+	scrollbar-width: none;
+}
+
+.uniblocks-testimonial-carousel .uniblocks-testimonial-carousel__track::-webkit-scrollbar {
+	display: none;
+}
+
+.uniblocks-testimonial-carousel .uniblocks-testimonial-carousel__track > .uniblocks-testimonial {
+	box-sizing: border-box;
+	min-width: 0;
+}
+
+.uniblocks-testimonial-carousel__arrow {
+	position: absolute;
+	top: 50%;
+	z-index: 1;
+	width: 2.25rem;
+	height: 2.25rem;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: rgba(0, 0, 0, 0.6);
+	color: #fff;
+	font-size: 1.4rem;
+	line-height: 1;
+	cursor: pointer;
+	transform: translateY(-50%);
+}
+
+.uniblocks-testimonial-carousel__arrow--prev {
+	left: 0.5rem;
+}
+
+.uniblocks-testimonial-carousel__arrow--next {
+	right: 0.5rem;
+}
+
+.uniblocks-testimonial-carousel__arrow:disabled {
+	opacity: 0.3;
+	cursor: default;
+}
+
+.uniblocks-testimonial-carousel__arrow:focus-visible,
+.uniblocks-testimonial-carousel__dots button:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
+.uniblocks-testimonial-carousel__dots {
+	display: flex;
+	justify-content: center;
+	gap: 0.5rem;
+	margin-top: 0.75rem;
+}
+
+.uniblocks-testimonial-carousel__dots button {
+	width: 0.625rem;
+	height: 0.625rem;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: var(--uniblocks-testimonial-carousel-dot, currentColor);
+	opacity: 0.3;
+	cursor: pointer;
+}
+
+.uniblocks-testimonial-carousel__dots button[aria-current="true"] {
+	opacity: 1;
+}
+
+/* Small screens: one slide per view, and the arrows leave the slide (where they would cover its text) for a row below it, around the dots. */
+@media (max-width: 640px) {
+	.uniblocks-testimonial-carousel {
+		--uniblocks-carousel-slide: 100%;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		gap: 0.75rem 1rem;
+	}
+
+	.uniblocks-testimonial-carousel > .uniblocks-carousel__track {
+		flex: 0 0 100%;
+	}
+
+	.uniblocks-testimonial-carousel__arrow {
+		position: static;
+		order: 1;
+		transform: none;
+	}
+
+	.uniblocks-testimonial-carousel__dots {
+		order: 2;
+		margin-top: 0;
+	}
+
+	.uniblocks-testimonial-carousel__arrow--next {
+		order: 3;
+	}
+}

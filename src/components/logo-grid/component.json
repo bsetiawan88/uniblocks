@@ -1,0 +1,32 @@
+{
+	"name": "logo-grid",
+	"title": "Logo Grid",
+	"description": "Client or partner logos in a grid, each with an optional link.",
+	"category": "content",
+	"icon": "layout-grid",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"logos": {
+			"type": "repeater",
+			"label": "Logos",
+			"titleField": "title",
+			"fields": {
+				"image": { "type": "image", "label": "Logo" },
+				"title": { "type": "text", "label": "Name (alt text; shown while there is no logo)", "default": "" },
+				"link": { "type": "link", "label": "Link" }
+			},
+			"default": [
+				{ "title": "Client one" },
+				{ "title": "Client two" },
+				{ "title": "Client three" },
+				{ "title": "Client four" }
+			]
+		},
+		"grayscale": { "type": "boolean", "label": "Grayscale until hover", "default": false },
+		"columns": { "type": "number", "label": "Columns", "min": 1, "max": 6, "step": 1, "default": 4, "cssVar": "--uniblocks-logo-grid-columns" },
+		"gap": { "type": "number", "label": "Gap", "unit": "px", "min": 0, "max": 100, "step": 1, "cssVar": "--uniblocks-logo-grid-gap" },
+		"logoHeight": { "type": "number", "label": "Logo height", "unit": "px", "min": 16, "max": 300, "step": 1, "cssVar": "--uniblocks-logo-grid-height" }
+	}
+}

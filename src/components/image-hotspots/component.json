@@ -1,0 +1,32 @@
+{
+	"name": "image-hotspots",
+	"title": "Image Hotspots",
+	"description": "Points on an image that open a short popover with a title, text and link.",
+	"category": "media",
+	"icon": "map-pin",
+	"schemaVersion": 2,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"image": { "type": "image", "label": "Image", "default": { "url": "assets/placeholder.svg", "alt": "Placeholder image" } },
+		"points": {
+			"type": "repeater",
+			"label": "Hotspots",
+			"titleField": "title",
+			"fields": {
+				"x": { "type": "number", "label": "Horizontal position", "unit": "%", "min": 0, "max": 100, "step": 1, "default": 50 },
+				"y": { "type": "number", "label": "Vertical position", "unit": "%", "min": 0, "max": 100, "step": 1, "default": 50 },
+				"title": { "type": "text", "label": "Title", "default": "Hotspot" },
+				"text": { "type": "text", "label": "Text", "default": "" },
+				"link": { "type": "link", "label": "Link" },
+				"linkLabel": { "type": "text", "label": "Link label", "default": "Learn more" },
+				"icon": { "type": "icon", "label": "Icon", "default": "" }
+			},
+			"default": [
+				{ "x": 30, "y": 40, "title": "First hotspot", "text": "Text of the first hotspot." },
+				{ "x": 70, "y": 60, "title": "Second hotspot", "text": "Text of the second hotspot." }
+			]
+		},
+		"accentColor": { "type": "color", "label": "Accent color", "default": "", "cssVar": "--uniblocks-accent" }
+	}
+}

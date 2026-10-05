@@ -1,0 +1,14 @@
+{
+	"name": "dynamic-field",
+	"title": "Dynamic Field",
+	"description": "A custom field of the current post, printed as text.",
+	"category": "content",
+	"icon": "database",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"key": { "type": "text", "label": "Field key", "default": "" },
+		"label": { "type": "text", "label": "Label", "default": "" }
+	}
+}

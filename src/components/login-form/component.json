@@ -1,0 +1,16 @@
+{
+	"name": "login-form",
+	"title": "Login Form",
+	"description": "WordPress's own login form (it posts to wp-login.php), with a lost password link. Logged in visitors see a message and a log out link.",
+	"category": "interactive",
+	"icon": "log-in",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"redirect": { "type": "link", "label": "Redirect after login (empty: this page; only this site)" },
+		"showRemember": { "type": "boolean", "label": "Show \"Remember me\"", "default": true },
+		"showLostPassword": { "type": "boolean", "label": "Show the lost password link", "default": true },
+		"loggedInText": { "type": "text", "label": "Text for logged in visitors", "default": "You are logged in." }
+	}
+}

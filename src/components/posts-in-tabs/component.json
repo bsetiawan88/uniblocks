@@ -1,0 +1,22 @@
+{
+	"name": "posts-in-tabs",
+	"title": "Posts in Tabs",
+	"description": "Published posts in tabs, one tab for each picked term. Drafts, private and password-protected posts never show.",
+	"category": "content",
+	"icon": "folder-tree",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"requires": ["tabs", "post-grid"],
+	"query": true,
+	"properties": {
+		"terms": { "type": "pick", "from": "terms", "multiple": true, "label": "Tabs (one for each term)" },
+		"pagination": { "type": "select", "label": "Pagination (tabs have none)", "options": { "none": "None" }, "default": "none" },
+		"count": { "type": "number", "label": "Posts per tab", "default": 3, "min": 1, "max": 24 },
+		"columns": { "type": "number", "label": "Columns", "min": 1, "max": 6, "step": 1, "default": 3, "cssVar": "--uniblocks-post-grid-columns" },
+		"showImage": { "type": "boolean", "label": "Show the featured image", "default": true },
+		"showMeta": { "type": "boolean", "label": "Show the date", "default": true },
+		"showExcerpt": { "type": "boolean", "label": "Show the excerpt", "default": true },
+		"accentColor": { "type": "color", "label": "Accent color", "default": "", "cssVar": "--uniblocks-accent" }
+	}
+}

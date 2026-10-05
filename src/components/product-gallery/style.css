@@ -1,0 +1,13 @@
+/* Product gallery. WooCommerce styles the gallery; this only keeps it inside its column. */
+.uniblocks-product-gallery .woocommerce-product-gallery {
+	float: none;
+	width: 100%;
+	margin: 0;
+}
+
+/* WooCommerce hides the gallery until its slider script runs, which never happens in a builder preview. */
+.elementor-editor-active .uniblocks-product-gallery .woocommerce-product-gallery,
+.fl-builder-edit .uniblocks-product-gallery .woocommerce-product-gallery,
+.editor-styles-wrapper .uniblocks-product-gallery .woocommerce-product-gallery {
+	opacity: 1 !important;
+}

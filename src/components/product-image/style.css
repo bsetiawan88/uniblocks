@@ -1,0 +1,8 @@
+/* Product image. The sale badge is positioned over the image; WooCommerce styles the badge itself. */
+.uniblocks-product-image { position: relative; }
+
+.uniblocks-product-image img {
+	display: block;
+	max-width: 100%;
+	height: auto;
+}

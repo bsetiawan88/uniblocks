@@ -1,0 +1,19 @@
+{
+	"name": "circle-progress",
+	"title": "Circle Progress",
+	"description": "A ring that fills to a percentage when it scrolls into view.",
+	"category": "interactive",
+	"icon": "circle-dot",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"helpers": ["in-view"],
+	"properties": {
+		"percent": { "type": "number", "label": "Percent", "unit": "%", "min": 0, "max": 100, "step": 1, "default": 75 },
+		"text": { "type": "text", "label": "Inner text (empty shows the percent)", "default": "" },
+		"size": { "type": "number", "label": "Size", "unit": "px", "min": 60, "max": 400, "step": 1, "default": 160, "cssVar": "--uniblocks-circle-size" },
+		"stroke": { "type": "number", "label": "Stroke width", "unit": "px", "min": 1, "max": 20, "step": 1, "default": 8, "cssVar": "--uniblocks-circle-stroke" },
+		"accentColor": { "type": "color", "label": "Ring color", "default": "", "cssVar": "--uniblocks-accent" },
+		"trackColor": { "type": "color", "label": "Track color", "default": "", "cssVar": "--uniblocks-track" }
+	}
+}

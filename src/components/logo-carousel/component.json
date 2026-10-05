@@ -1,0 +1,37 @@
+{
+	"name": "logo-carousel",
+	"title": "Logo Carousel",
+	"description": "Client or partner logos in a swipeable row with arrows, dots and autoplay.",
+	"category": "content",
+	"icon": "gallery-horizontal-end",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"helpers": ["carousel"],
+	"properties": {
+		"logos": {
+			"type": "repeater",
+			"label": "Logos",
+			"titleField": "title",
+			"fields": {
+				"image": { "type": "image", "label": "Logo" },
+				"title": { "type": "text", "label": "Name (alt text; shown while there is no logo)", "default": "" },
+				"link": { "type": "link", "label": "Link" }
+			},
+			"default": [
+				{ "title": "Client one" },
+				{ "title": "Client two" },
+				{ "title": "Client three" },
+				{ "title": "Client four" },
+				{ "title": "Client five" }
+			]
+		},
+		"grayscale": { "type": "boolean", "label": "Grayscale until hover", "default": true },
+		"arrows": { "type": "boolean", "label": "Show arrows", "default": false },
+		"dots": { "type": "boolean", "label": "Show dots", "default": false },
+		"autoplay": { "type": "number", "label": "Autoplay (ms, 0 for off)", "unit": "ms", "min": 0, "max": 20000, "step": 500, "default": 3000 },
+		"perView": { "type": "number", "label": "Logos per view", "min": 1, "max": 8, "step": 1, "default": 4, "cssVar": "--uniblocks-logo-carousel-per-view" },
+		"gap": { "type": "number", "label": "Gap", "unit": "px", "min": 0, "max": 100, "step": 1, "cssVar": "--uniblocks-logo-carousel-gap" },
+		"logoHeight": { "type": "number", "label": "Logo height", "unit": "px", "min": 16, "max": 300, "step": 1, "cssVar": "--uniblocks-logo-carousel-height" }
+	}
+}

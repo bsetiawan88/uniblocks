@@ -1,0 +1,118 @@
+/* How-to. Themable values are --uniblocks-* custom properties; font and text colour come from the theme. */
+/* Specificity: themes and page builders style every heading, list, list item and image of their content with rules
+	such as `.content ol` (one class and one element: 0,1,1), which beat a single class (0,1,0). The rules of the
+	title, the lists, their items and the image are therefore written with two of the component's own classes (0,2,0). */
+.uniblocks-how-to {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--uniblocks-space, 1.25rem);
+	overflow-wrap: anywhere;
+}
+
+/* The title keeps the font of a theme heading. */
+.uniblocks-how-to .uniblocks-how-to__title {
+	margin: 0;
+}
+
+.uniblocks-how-to__summary > :first-child,
+.uniblocks-how-to__text > :first-child {
+	margin-top: 0;
+}
+
+.uniblocks-how-to__summary > :last-child,
+.uniblocks-how-to__text > :last-child {
+	margin-bottom: 0;
+}
+
+/* The supplies and the tools sit side by side in one box, and under each other where they do not fit. */
+.uniblocks-how-to__groups {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+	gap: 1rem 2rem;
+	padding: 1rem 1.25rem;
+	border-radius: var(--uniblocks-radius, 0.5rem);
+	background: var(--uniblocks-how-to-box, rgba(128, 128, 128, 0.1));
+}
+
+.uniblocks-how-to__label {
+	margin-bottom: 0.5em;
+	font-weight: 700;
+}
+
+.uniblocks-how-to .uniblocks-how-to__needs,
+.uniblocks-how-to .uniblocks-how-to__steps {
+	display: grid;
+	gap: 0.375em;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.uniblocks-how-to .uniblocks-how-to__steps {
+	gap: var(--uniblocks-how-to-gap, 1.5rem);
+}
+
+.uniblocks-how-to .uniblocks-how-to__need,
+.uniblocks-how-to .uniblocks-how-to__step {
+	display: flex;
+	align-items: flex-start;
+	gap: 0.5em;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.uniblocks-how-to .uniblocks-how-to__step {
+	gap: 1rem;
+}
+
+/* A theme may draw its bullets and its numbers as pseudo-elements. */
+.uniblocks-how-to .uniblocks-how-to__need::before,
+.uniblocks-how-to .uniblocks-how-to__step::before {
+	content: none;
+}
+
+/* The mark is centred on the first line of its text. */
+.uniblocks-how-to__mark {
+	flex: none;
+	margin-top: max(0px, (1lh - 1em) / 2);
+	color: var(--uniblocks-accent, currentColor);
+}
+
+/* The number of a step is a disc; the first line of the step is centred on it. */
+.uniblocks-how-to__number {
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: var(--uniblocks-how-to-number-size, 2rem);
+	height: var(--uniblocks-how-to-number-size, 2rem);
+	border-radius: 50%;
+	background: var(--uniblocks-accent, #1f2937);
+	color: var(--uniblocks-how-to-number-color, #fff);
+	font-weight: 700;
+	line-height: 1;
+	font-variant-numeric: tabular-nums;
+}
+
+.uniblocks-how-to__body {
+	flex: 1;
+	min-width: 0;
+	padding-top: max(0px, (var(--uniblocks-how-to-number-size, 2rem) - 1lh) / 2);
+}
+
+.uniblocks-how-to__name {
+	font-weight: 700;
+}
+
+.uniblocks-how-to__text {
+	margin-top: 0.25em;
+}
+
+.uniblocks-how-to .uniblocks-how-to__image {
+	display: block;
+	max-width: 100%;
+	height: auto;
+	margin-top: 0.75em;
+	border-radius: var(--uniblocks-radius, 0.5rem);
+}

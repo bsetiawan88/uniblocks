@@ -1,0 +1,45 @@
+{
+	"name": "pricing-table",
+	"title": "Pricing Table",
+	"description": "One plan with its price, period, feature list, ribbon and button.",
+	"category": "content",
+	"icon": "badge-dollar-sign",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"requires": ["button"],
+	"properties": {
+		"ribbon": { "type": "text", "label": "Ribbon text", "default": "" },
+		"title": { "type": "text", "label": "Plan title", "default": "Standard" },
+		"titleTag": {
+			"type": "select",
+			"label": "Title HTML tag",
+			"options": { "h2": "H2", "h3": "H3", "h4": "H4", "h5": "H5", "h6": "H6", "div": "div" },
+			"default": "h3"
+		},
+		"summary": { "type": "text", "label": "Short description", "default": "Everything a growing team needs." },
+		"currency": { "type": "text", "label": "Currency", "default": "$" },
+		"price": { "type": "text", "label": "Price", "default": "29" },
+		"period": { "type": "text", "label": "Period", "default": "/ month" },
+		"features": {
+			"type": "repeater",
+			"label": "Features",
+			"titleField": "text",
+			"fields": {
+				"text": { "type": "text", "label": "Text", "default": "Feature" },
+				"excluded": { "type": "boolean", "label": "Not included (cross instead of check)", "default": false }
+			},
+			"default": [
+				{ "text": "10 projects" },
+				{ "text": "Unlimited members" },
+				{ "text": "Email support" },
+				{ "text": "Cancel anytime" }
+			]
+		},
+		"buttonLabel": { "type": "text", "label": "Button label", "default": "Choose plan" },
+		"buttonLink": { "type": "link", "label": "Button link" },
+		"accentColor": { "type": "color", "label": "Accent color", "default": "", "cssVar": "--uniblocks-accent" },
+		"backgroundColor": { "type": "color", "label": "Background color", "default": "", "cssVar": "--uniblocks-pricing-table-bg" },
+		"textColor": { "type": "color", "label": "Text color", "default": "", "cssVar": "--uniblocks-pricing-table-color" }
+	}
+}

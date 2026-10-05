@@ -1,0 +1,2 @@
+/* Product Grid. WooCommerce styles the product list; in a builder preview its add to cart buttons do nothing. */
+.uniblocks-product-grid.is-preview .button { pointer-events: none; }

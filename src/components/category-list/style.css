@@ -1,0 +1,4 @@
+/* Category List. WooCommerce's widget markup, restyled as a plain list. */
+.uniblocks-category-list ul { margin: 0; padding-left: 0; list-style: none; }
+.uniblocks-category-list ul ul { padding-left: 1em; }
+.uniblocks-category-list .count { opacity: 0.6; }

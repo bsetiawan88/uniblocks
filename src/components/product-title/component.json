@@ -1,0 +1,28 @@
+{
+	"name": "product-title",
+	"title": "Product Title",
+	"description": "The name of a WooCommerce product, optionally as a link.",
+	"category": "store",
+	"plugin": "woocommerce",
+	"icon": "heading-3",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"product": { "type": "product", "label": "Product" },
+		"tag": {
+			"type": "select",
+			"label": "HTML tag",
+			"options": { "h1": "H1", "h2": "H2", "h3": "H3", "h4": "H4", "h5": "H5", "h6": "H6", "p": "p" },
+			"default": "h1"
+		},
+		"link": { "type": "boolean", "label": "Link to the product", "default": false },
+		"alignment": {
+			"type": "select",
+			"label": "Alignment",
+			"options": { "left": "Left", "center": "Center", "right": "Right" },
+			"default": "left"
+		},
+		"size": { "type": "number", "label": "Size", "unit": "px", "min": 10, "max": 200, "step": 1, "cssVar": "--uniblocks-product-title-size" }
+	}
+}

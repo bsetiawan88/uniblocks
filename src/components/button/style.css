@@ -1,0 +1,191 @@
+/* Button. Themable values are --uniblocks-* custom properties; the font comes from the theme. */
+/* Specificity: themes and page builders style every link of their content with rules such as `.content a`
+	(one class and one element: 0,1,1), which beat a single class (0,1,0), and its states with rules such as
+	`.content a:hover` (0,2,1). The link rules are therefore written with two of the component's own classes
+	(0,2,0), and the colours and the underline are set again for the hover and focus states (0,3,0). */
+.uniblocks-button {
+	display: flex;
+}
+
+.uniblocks-button--left {
+	justify-content: flex-start;
+}
+
+.uniblocks-button--center {
+	justify-content: center;
+}
+
+.uniblocks-button--right {
+	justify-content: flex-end;
+}
+
+.uniblocks-button--stretch .uniblocks-button__link {
+	flex: 1 1 auto;
+}
+
+.uniblocks-button .uniblocks-button__link {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--uniblocks-button-icon-gap, 0.5em);
+	box-sizing: border-box;
+	max-width: 100%;
+	padding: var(--uniblocks-button-padding-y, var(--uniblocks-button-padding-y-size, 0.7em)) var(--uniblocks-button-padding-x, var(--uniblocks-button-padding-x-size, 1.5em));
+	border: 1px solid transparent;
+	border-radius: var(--uniblocks-button-radius, var(--uniblocks-radius, 4px));
+	font-size: var(--uniblocks-button-font-size, 1em);
+	line-height: 1.3;
+	text-align: center;
+	transition: background-color 0.15s, color 0.15s, opacity 0.15s;
+}
+
+/* A pill has fully rounded ends unless a corner radius is set. */
+.uniblocks-button .uniblocks-button__link--pill {
+	border-radius: var(--uniblocks-button-radius, 999px);
+}
+
+/* Filled: the background colour fills the button and the text colour is its label. An outline button looks the same while it is hovered or focused from the keyboard. */
+.uniblocks-button .uniblocks-button__link,
+.uniblocks-button .uniblocks-button__link:is(:hover, :focus-visible) {
+	border-color: transparent;
+	background: var(--uniblocks-button-bg, var(--uniblocks-accent, #1f2937));
+	color: var(--uniblocks-button-color, #fff);
+	text-decoration: none;
+}
+
+.uniblocks-button .uniblocks-button__link--filled:hover {
+	opacity: 0.85;
+}
+
+/* Outline and text: no fill. The label takes the text colour, else the background colour, else the colour of the text around it; the border of an outline button follows the label. */
+.uniblocks-button .uniblocks-button__link--outline,
+.uniblocks-button .uniblocks-button__link--text,
+.uniblocks-button .uniblocks-button__link--text:is(:hover, :focus-visible) {
+	background: transparent;
+	color: var(--uniblocks-button-color, var(--uniblocks-button-bg, var(--uniblocks-accent, currentColor)));
+}
+
+.uniblocks-button .uniblocks-button__link--outline {
+	border-color: currentColor;
+}
+
+/* Sizes publish their padding through the size variables, so a padding chosen in the component still wins; a font size chosen in the component wins over each size's own. */
+.uniblocks-button .uniblocks-button__link--small {
+	--uniblocks-button-padding-y-size: 0.45em;
+	--uniblocks-button-padding-x-size: 1em;
+	font-size: var(--uniblocks-button-font-size, 0.875em);
+}
+
+.uniblocks-button .uniblocks-button__link--large {
+	--uniblocks-button-padding-y-size: 0.9em;
+	--uniblocks-button-padding-x-size: 2em;
+	font-size: var(--uniblocks-button-font-size, 1.125em);
+}
+
+.uniblocks-button .uniblocks-button__link--xlarge {
+	--uniblocks-button-padding-y-size: 16px;
+	--uniblocks-button-padding-x-size: 20px;
+	padding-left: var(--uniblocks-button-padding-x, 32px);
+	font-size: var(--uniblocks-button-font-size, 18px);
+}
+
+.uniblocks-button .uniblocks-button__link--hero {
+	--uniblocks-button-padding-y-size: 8px;
+	--uniblocks-button-padding-x-size: 8px;
+	padding-left: var(--uniblocks-button-padding-x, 28px);
+	font-size: var(--uniblocks-button-font-size, 18px);
+	line-height: 1.5rem;
+}
+
+.uniblocks-button .uniblocks-button__link--text {
+	padding-right: 0;
+	padding-left: 0;
+}
+
+.uniblocks-button .uniblocks-button__link:focus-visible {
+	outline: 2px solid var(--uniblocks-button-bg, var(--uniblocks-accent, #1f2937));
+	outline-offset: 2px;
+}
+
+.uniblocks-button .uniblocks-button__link--text:is(:hover, :focus-visible) {
+	outline-color: currentColor;
+	text-decoration: underline;
+}
+
+/* A long label wraps inside the button; the icon keeps its size. */
+.uniblocks-button__label {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.uniblocks-button__icon {
+	flex: none;
+}
+
+/* An icon in a circle, filled like the button's variant: the accent on a filled button, a light disc on an outline one, and no disc on a text button, whose label colour the icon takes. */
+.uniblocks-button .uniblocks-button__icon-wrap {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: none;
+	padding: 10px;
+	border-radius: 50%;
+	font-size: 20px;
+	line-height: 1;
+	background: var(--uniblocks-button-icon-bg, #DCF986);
+	color: var(--uniblocks-button-icon-color, #1D1D1D);
+}
+
+.uniblocks-button .uniblocks-button__link--outline .uniblocks-button__icon-wrap {
+	background: var(--uniblocks-button-icon-bg, #F6F6F6);
+}
+
+.uniblocks-button .uniblocks-button__link--text .uniblocks-button__icon-wrap {
+	background: var(--uniblocks-button-icon-bg, transparent);
+	color: var(--uniblocks-button-icon-color, currentColor);
+}
+
+/* A chosen weight replaces what the theme gives the link. */
+.uniblocks-button--w-400 .uniblocks-button__link {
+	font-weight: 400;
+}
+
+.uniblocks-button--w-500 .uniblocks-button__link {
+	font-weight: 500;
+}
+
+.uniblocks-button--w-600 .uniblocks-button__link {
+	font-weight: 600;
+}
+
+/* A chosen border replaces the transparent one of the base rule, also in the states that set it again. The colour is
+	painted with its opacity; without a colour it is the colour of the label. */
+.uniblocks-button--border-custom .uniblocks-button__link,
+.uniblocks-button--border-custom .uniblocks-button__link:is(:hover, :focus-visible) {
+	border-style: solid;
+	border-width: var(--uniblocks-button-border-width, 0);
+	border-color: color-mix(in srgb, var(--uniblocks-button-border-color, currentColor) var(--uniblocks-button-border-opacity, 100%), transparent);
+}
+
+/* Chosen hover colours replace the opacity of the default hover; a button that sets none keeps it. */
+.uniblocks-button--hover-custom .uniblocks-button__link--filled:is(:hover, :focus-visible) {
+	background: var(--uniblocks-button-hover-bg, var(--uniblocks-button-bg, var(--uniblocks-accent, #1f2937)));
+	color: var(--uniblocks-button-hover-color, var(--uniblocks-button-color, #fff));
+	opacity: 1;
+}
+
+.uniblocks-button--hover-custom .uniblocks-button__link--outline:is(:hover, :focus-visible) {
+	background: var(--uniblocks-button-hover-bg, var(--uniblocks-button-bg, var(--uniblocks-accent, #1f2937)));
+	color: var(--uniblocks-button-hover-color, var(--uniblocks-button-color, #fff));
+	opacity: 1;
+}
+
+.uniblocks-button--hover-custom .uniblocks-button__link--text:is(:hover, :focus-visible) {
+	background: var(--uniblocks-button-hover-bg, transparent);
+	color: var(--uniblocks-button-hover-color, var(--uniblocks-button-color, var(--uniblocks-button-bg, var(--uniblocks-accent, currentColor))));
+	opacity: 1;
+}
+
+.uniblocks-button--hover-custom .uniblocks-button__link:is(:hover, :focus-visible) .uniblocks-button__icon-wrap {
+	color: var(--uniblocks-button-hover-icon-color, var(--uniblocks-button-icon-color, #1D1D1D));
+}

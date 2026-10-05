@@ -1,0 +1,16 @@
+{
+	"name": "payment-icons",
+	"title": "Payment Icons",
+	"description": "The enabled payment methods of the store. A method's icon shows only when it is served from this site, otherwise its title shows; nothing is requested from an outside host.",
+	"category": "store",
+	"plugin": "woocommerce",
+	"icon": "wallet",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"showTitles": { "type": "boolean", "label": "Show the titles", "default": false },
+		"alignment": { "type": "select", "label": "Alignment", "options": { "start": "Start", "center": "Center", "end": "End" }, "default": "start" },
+		"size": { "type": "number", "label": "Icon height", "unit": "px", "min": 12, "max": 96, "step": 2, "default": 24, "cssVar": "--uniblocks-payment-icons-size" }
+	}
+}

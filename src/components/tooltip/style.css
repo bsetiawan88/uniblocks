@@ -1,0 +1,83 @@
+/* Tooltip. Hover and focus (or the class `is-open` for the click trigger) show the tip next to the trigger.
+	The root is a block so the theme's content width applies to it; the inline anchor positions the tip at the trigger. */
+.uniblocks-tooltip {
+	display: block;
+	max-width: 100%;
+}
+
+.uniblocks-tooltip__anchor {
+	position: relative;
+	display: inline-block;
+	max-width: 100%;
+}
+
+.uniblocks-tooltip__trigger {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35em;
+	padding: 0;
+	border: 0;
+	border-bottom: 1px dotted currentColor;
+	background: none;
+	color: inherit;
+	font: inherit;
+	cursor: help;
+}
+
+.uniblocks-tooltip__trigger:focus-visible {
+	outline: 2px solid var(--uniblocks-accent, currentColor);
+	outline-offset: 2px;
+}
+
+.uniblocks-tooltip__tip {
+	position: absolute;
+	z-index: 10;
+	width: max-content;
+	max-width: 16rem;
+	padding: 0.4rem 0.6rem;
+	border-radius: var(--uniblocks-radius, 4px);
+	background: var(--uniblocks-accent, CanvasText);
+	color: Canvas;
+	font-size: 0.875em;
+	line-height: 1.4;
+	visibility: hidden;
+	opacity: 0;
+	transition: opacity 0.15s;
+	pointer-events: none;
+}
+
+.uniblocks-tooltip--hover:not(.is-dismissed) .uniblocks-tooltip__anchor:is(:hover, :focus-within) > .uniblocks-tooltip__tip,
+.uniblocks-tooltip.is-open .uniblocks-tooltip__tip {
+	visibility: visible;
+	opacity: 1;
+}
+
+.uniblocks-tooltip--top .uniblocks-tooltip__tip {
+	bottom: calc(100% + 0.4rem);
+	left: 50%;
+	translate: -50% 0;
+}
+
+.uniblocks-tooltip--bottom .uniblocks-tooltip__tip {
+	top: calc(100% + 0.4rem);
+	left: 50%;
+	translate: -50% 0;
+}
+
+.uniblocks-tooltip--left .uniblocks-tooltip__tip {
+	right: calc(100% + 0.4rem);
+	top: 50%;
+	translate: 0 -50%;
+}
+
+.uniblocks-tooltip--right .uniblocks-tooltip__tip {
+	left: calc(100% + 0.4rem);
+	top: 50%;
+	translate: 0 -50%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.uniblocks-tooltip__tip {
+		transition: none;
+	}
+}

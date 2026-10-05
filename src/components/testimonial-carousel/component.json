@@ -1,0 +1,47 @@
+{
+	"name": "testimonial-carousel",
+	"title": "Testimonial Carousel",
+	"description": "Customer testimonials in a swipeable row with arrows, dots and autoplay.",
+	"category": "content",
+	"icon": "message-square-quote",
+	"schemaVersion": 1,
+	"version": "1.2.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"helpers": ["carousel"],
+	"requires": ["testimonial"],
+	"properties": {
+		"items": {
+			"type": "repeater",
+			"label": "Testimonials",
+			"titleField": "author",
+			"fields": {
+				"quote": { "type": "richtext", "label": "Quote", "default": "This is exactly what we were looking for." },
+				"author": { "type": "text", "label": "Name", "default": "Jane Doe" },
+				"role": { "type": "text", "label": "Role", "default": "" },
+				"photo": { "type": "image", "label": "Photo" },
+				"rating": { "type": "number", "label": "Rating (0 for none)", "min": 0, "max": 5, "step": 0.5, "default": 5 }
+			},
+			"default": [
+				{ "quote": "Clear, fast and easy to work with.", "author": "Jane Doe", "role": "Founder, Example Co." },
+				{ "quote": "The best decision we made this year.", "author": "John Smith", "role": "Marketing lead" },
+				{ "quote": "Support answered within minutes.", "author": "Alex Lee", "role": "Designer" }
+			]
+		},
+		"arrows": { "type": "boolean", "label": "Show arrows", "default": true },
+		"dots": { "type": "boolean", "label": "Show dots", "default": true },
+		"autoplay": { "type": "number", "label": "Autoplay (ms, 0 for off)", "unit": "ms", "min": 0, "max": 20000, "step": 500, "default": 0 },
+		"perView": { "type": "number", "label": "Slides per view", "min": 1, "max": 4, "step": 1, "default": 1, "cssVar": "--uniblocks-testimonial-carousel-per-view", "presets": [1, 2, 3, 4] },
+		"gap": { "type": "number", "label": "Gap", "unit": "px", "min": 0, "max": 100, "step": 1, "cssVar": "--uniblocks-testimonial-carousel-gap", "presets": [16, 20, 24, 30] },
+		"variant": { "type": "select", "label": "Variant", "options": { "plain": "Plain", "card": "Card" }, "default": "plain" },
+		"order": {
+			"type": "select",
+			"label": "Order",
+			"options": { "quote-first": "Quote first", "author-first": "Author first" },
+			"default": "quote-first"
+		},
+		"textColor": { "type": "color", "label": "Text color", "default": "", "cssVar": "--uniblocks-testimonial-color" },
+		"nameColor": { "type": "color", "label": "Name color", "default": "", "cssVar": "--uniblocks-testimonial-name-color" },
+		"roleColor": { "type": "color", "label": "Role color", "default": "", "cssVar": "--uniblocks-testimonial-role-color" },
+		"dotColor": { "type": "color", "label": "Dot color", "default": "", "cssVar": "--uniblocks-testimonial-carousel-dot" }
+	}
+}

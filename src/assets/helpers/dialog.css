@@ -1,0 +1,45 @@
+/* Dialog helper: a native <dialog> that stays in the page; centred by default, sliding in from a side with a modifier. */
+.uniblocks-dialog {
+	max-width: calc(100vw - 2rem);
+	max-height: calc(100vh - 2rem);
+	padding: 1.5rem;
+	border: 0;
+	overflow: auto;
+}
+
+.uniblocks-dialog::backdrop {
+	background: rgba(0, 0, 0, 0.6);
+}
+
+.uniblocks-dialog--side-left,
+.uniblocks-dialog--side-right {
+	height: 100%;
+	max-height: none;
+	margin: 0;
+}
+
+.uniblocks-dialog--side-right {
+	margin-left: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.uniblocks-dialog--side-left[open] {
+		animation: uniblocks-dialog-left 0.25s ease-out;
+	}
+
+	.uniblocks-dialog--side-right[open] {
+		animation: uniblocks-dialog-right 0.25s ease-out;
+	}
+}
+
+@keyframes uniblocks-dialog-left {
+	from {
+		transform: translateX(-100%);
+	}
+}
+
+@keyframes uniblocks-dialog-right {
+	from {
+		transform: translateX(100%);
+	}
+}

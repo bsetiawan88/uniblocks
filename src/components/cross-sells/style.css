@@ -1,0 +1,2 @@
+/* Cross-sells. WooCommerce styles the list. */
+.uniblocks-cross-sells::after { content: ""; display: block; clear: both; }

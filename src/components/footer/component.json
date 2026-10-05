@@ -1,0 +1,85 @@
+{
+	"name": "footer",
+	"title": "Footer",
+	"description": "Page footer with a logo, a short text, two link columns, a newsletter block, social icons and a copyright line. The newsletter block is visual only: its email field and button send nothing anywhere, so connect a form plugin before you collect addresses.",
+	"category": "content",
+	"icon": "panel-bottom",
+	"schemaVersion": 2,
+	"version": "1.1.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"features": [],
+	"requires": ["social-icons"],
+	"properties": {
+		"variant": {
+			"type": "select",
+			"label": "Variant",
+			"options": { "classic": "Classic", "columns": "Columns" },
+			"default": "classic"
+		},
+		"logo": { "type": "image", "label": "Logo" },
+		"brand": { "type": "text", "label": "Brand name", "default": "Your brand" },
+		"text": { "type": "text", "label": "Text", "default": "One short line about what you do." },
+		"firstTitle": { "type": "text", "label": "First column title", "default": "Menu" },
+		"firstLinks": {
+			"type": "repeater",
+			"label": "First column links",
+			"titleField": "label",
+			"fields": {
+				"label": { "type": "text", "label": "Label", "default": "Link" },
+				"link": { "type": "link", "label": "Link" }
+			},
+			"default": [ { "label": "Home" }, { "label": "Features" }, { "label": "Pricing" }, { "label": "Blog" } ]
+		},
+		"secondTitle": { "type": "text", "label": "Second column title", "default": "Info" },
+		"secondLinks": {
+			"type": "repeater",
+			"label": "Second column links",
+			"titleField": "label",
+			"fields": {
+				"label": { "type": "text", "label": "Label", "default": "Link" },
+				"link": { "type": "link", "label": "Link" }
+			},
+			"default": [ { "label": "Terms" }, { "label": "Privacy policy" }, { "label": "Support" } ]
+		},
+		"newsletterTitle": { "type": "text", "label": "Newsletter title", "default": "Newsletter" },
+		"newsletterText": { "type": "text", "label": "Newsletter text", "default": "News and updates, now and then." },
+		"placeholder": { "type": "text", "label": "Email field placeholder", "default": "Email address" },
+		"buttonLabel": { "type": "text", "label": "Button label", "default": "Subscribe" },
+		"newsletterVisibility": {
+			"type": "select",
+			"label": "Newsletter visibility",
+			"help": "Hides the newsletter block on tablets or phones, as the Visibility effect hides a whole component.",
+			"options": { "always": "Always", "hide-tablet": "Hide on tablet", "hide-mobile": "Hide on mobile", "hide-tablet-mobile": "Hide on tablet and mobile" },
+			"default": "always"
+		},
+		"social": {
+			"type": "repeater",
+			"label": "Social icons",
+			"titleField": "icon",
+			"fields": {
+				"icon": { "type": "icon", "label": "Icon", "default": "brand-facebook" },
+				"link": { "type": "link", "label": "Link" },
+				"label": { "type": "text", "label": "Accessible label", "default": "" }
+			},
+			"default": [ { "icon": "brand-facebook" }, { "icon": "brand-x" }, { "icon": "brand-instagram" } ]
+		},
+		"copyright": { "type": "text", "label": "Copyright", "default": "© Your brand. All rights reserved." },
+		"backgroundColor": { "type": "color", "label": "Background color", "default": "", "cssVar": "--uniblocks-footer-bg" },
+		"textColor": { "type": "color", "label": "Text color", "default": "", "cssVar": "--uniblocks-footer-color" },
+		"buttonColor": { "type": "color", "label": "Button color", "default": "", "cssVar": "--uniblocks-footer-button-bg" },
+		"buttonTextColor": { "type": "color", "label": "Button text color", "default": "", "cssVar": "--uniblocks-footer-button-color" },
+		"gap": { "type": "number", "label": "Gap", "unit": "px", "min": 0, "max": 100, "step": 1, "presets": [16, 20, 36], "cssVar": "--uniblocks-footer-gap" },
+		"columnGap": { "type": "number", "label": "Column gap", "unit": "px", "min": 0, "max": 100, "step": 1, "presets": [16, 20, 40], "cssVar": "--uniblocks-footer-column-gap" },
+		"linkGap": { "type": "number", "label": "Link gap", "unit": "px", "min": 0, "max": 100, "step": 1, "presets": [12, 16], "cssVar": "--uniblocks-footer-link-gap" },
+		"headingSize": { "type": "number", "label": "Heading size", "unit": "px", "min": 0, "max": 100, "step": 1, "presets": [16, 18], "cssVar": "--uniblocks-footer-heading-size" },
+		"headingWeight": {
+			"type": "select",
+			"label": "Heading weight",
+			"options": { "inherit": "Inherit", "500": "Medium", "600": "Semibold", "700": "Bold" },
+			"default": "inherit"
+		},
+		"newsletterGap": { "type": "number", "label": "Newsletter gap", "unit": "px", "min": 0, "max": 100, "step": 1, "presets": [24, 36], "cssVar": "--uniblocks-footer-newsletter-gap" },
+		"copyrightColor": { "type": "color", "label": "Copyright color", "default": "", "cssVar": "--uniblocks-footer-copyright-color" },
+		"textSize": { "type": "number", "label": "Text size", "unit": "px", "min": 0, "max": 100, "step": 1, "presets": [16, 18], "cssVar": "--uniblocks-footer-text-size" }
+	}
+}

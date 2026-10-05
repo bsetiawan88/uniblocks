@@ -1,0 +1,22 @@
+{
+	"name": "inline-svg",
+	"title": "Inline SVG",
+	"description": "SVG markup pasted into the page. Only safe SVG elements and attributes are kept.",
+	"category": "media",
+	"icon": "file-code-2",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"svg": { "type": "code", "sanitize": "svg", "label": "SVG source", "default": "<svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"12\" cy=\"12\" r=\"10\" fill=\"currentColor\"/></svg>" },
+		"title": { "type": "text", "label": "Title (read by screen readers; empty hides the image from them)", "default": "" },
+		"alignment": {
+			"type": "select",
+			"label": "Alignment",
+			"options": { "left": "Left", "center": "Center", "right": "Right" },
+			"default": "left"
+		},
+		"color": { "type": "color", "label": "Color (used by currentColor)", "default": "", "cssVar": "--uniblocks-inline-svg-color" },
+		"width": { "type": "number", "label": "Width", "unit": "px", "min": 8, "max": 2000, "step": 4, "cssVar": "--uniblocks-inline-svg-width" }
+	}
+}

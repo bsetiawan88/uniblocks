@@ -1,0 +1,4 @@
+/* Sorting. */
+.uniblocks-sorting--start { text-align: start; }
+.uniblocks-sorting--end { text-align: end; }
+.uniblocks-sorting .woocommerce-ordering { float: none; margin: 0; }

@@ -1,0 +1,85 @@
+{
+	"name": "call-to-action",
+	"title": "Call to Action",
+	"description": "Panel with a title, a text and a button, and an optional icon and background image.",
+	"category": "content",
+	"icon": "mouse-pointer-click",
+	"schemaVersion": 1,
+	"version": "1.2.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"requires": ["button"],
+	"properties": {
+		"icon": { "type": "icon", "label": "Icon", "default": "" },
+		"image": { "type": "image", "label": "Background image" },
+		"title": { "type": "text", "label": "Title", "default": "Ready to get started?" },
+		"titleTag": {
+			"type": "select",
+			"label": "Title HTML tag",
+			"options": { "h2": "H2", "h3": "H3", "h4": "H4", "h5": "H5", "h6": "H6", "div": "div" },
+			"default": "h2"
+		},
+		"text": { "type": "richtext", "label": "Text", "default": "Join the teams that already get more done with us." },
+		"buttonLabel": { "type": "text", "label": "Button label", "default": "Get started" },
+		"buttonLink": { "type": "link", "label": "Button link" },
+		"alignment": {
+			"type": "select",
+			"label": "Alignment",
+			"options": { "left": "Left", "center": "Center", "right": "Right" },
+			"default": "center"
+		},
+		"buttonShape": {
+			"type": "select",
+			"label": "Button shape",
+			"options": { "rounded": "Rounded", "pill": "Pill" },
+			"default": "rounded"
+		},
+		"backgroundColor": { "type": "color", "label": "Background color", "default": "", "cssVar": "--uniblocks-call-to-action-bg" },
+		"textColor": { "type": "color", "label": "Text color", "default": "", "cssVar": "--uniblocks-call-to-action-color" },
+		"buttonColor": { "type": "color", "label": "Button color", "default": "", "cssVar": "--uniblocks-button-bg" },
+		"buttonTextColor": { "type": "color", "label": "Button text color", "default": "", "cssVar": "--uniblocks-button-color" },
+		"padding": {
+			"type": "select",
+			"label": "Padding",
+			"options": { "default": "Default", "compact": "Compact", "roomy": "Roomy" },
+			"default": "default"
+		},
+		"radius": { "type": "number", "label": "Corner radius", "unit": "px", "min": 0, "max": 100, "step": 1, "presets": [0, 16, 24, 40], "cssVar": "--uniblocks-call-to-action-radius" },
+		"titleSize": { "type": "number", "label": "Title size", "unit": "px", "min": 0, "max": 200, "step": 1, "presets": [24, 40, 48, 52, 64], "cssVar": "--uniblocks-call-to-action-title-size" },
+		"textSize": { "type": "number", "label": "Text size", "unit": "px", "min": 0, "max": 100, "step": 1, "presets": [16, 18, 20], "cssVar": "--uniblocks-call-to-action-text-size" },
+		"contentWidth": { "type": "number", "label": "Content width", "unit": "px", "min": 0, "max": 1200, "step": 1, "presets": [560, 575, 586, 720], "cssVar": "--uniblocks-call-to-action-content-width" },
+		"gap": { "type": "number", "label": "Gap", "unit": "px", "min": 0, "max": 100, "step": 1, "presets": [16, 20, 24], "cssVar": "--uniblocks-call-to-action-gap" },
+		"backgroundFit": {
+			"type": "select",
+			"label": "Background fit",
+			"options": { "cover": "Cover", "contain": "Contain", "auto": "Auto" },
+			"default": "cover"
+		},
+		"buttonIcon": { "type": "icon", "label": "Button icon", "default": "" },
+		"buttonSize": {
+			"type": "select",
+			"label": "Button size",
+			"options": { "small": "Small", "medium": "Medium", "large": "Large", "xlarge": "Extra large", "hero": "Hero" },
+			"default": "medium"
+		},
+		"buttonIconStyle": {
+			"type": "select",
+			"label": "Button icon style",
+			"options": { "plain": "Plain", "bubble": "Circle" },
+			"default": "plain"
+		},
+		"layout": {
+			"type": "select",
+			"label": "Layout",
+			"help": "Split puts the button beside the title and text, stacked again on phones.",
+			"options": { "stack": "Stacked", "split": "Split" },
+			"default": "stack"
+		},
+		"titleWeight": {
+			"type": "select",
+			"label": "Title weight",
+			"options": { "inherit": "Inherit", "400": "Regular", "600": "Semibold", "700": "Bold" },
+			"default": "inherit"
+		},
+		"buttonFontSize": { "type": "number", "label": "Button font size", "unit": "px", "min": 8, "max": 100, "step": 1, "presets": [14, 15, 16, 18], "cssVar": "--uniblocks-button-font-size" }
+	}
+}

@@ -1,0 +1,81 @@
+/* Form (display only). Themable values are --uniblocks-* custom properties; the font comes from the theme. */
+/* Specificity: themes style form controls with element rules (`input`, `.content input`, 0,1,1), so the control and
+	button rules carry two of the component's own classes (0,2,0). Read-only controls keep the look of live ones. */
+.uniblocks-form-display {
+	box-sizing: border-box;
+	display: grid;
+	gap: 15px;
+	padding: var(--uniblocks-form-display-padding, 28px);
+	border: 1px solid var(--uniblocks-form-display-field-border, rgba(0, 0, 0, 0.1));
+	border-radius: var(--uniblocks-form-display-radius, 16px);
+	background: var(--uniblocks-form-display-bg, #FFFFFF);
+	font-size: var(--uniblocks-form-display-size, inherit);
+}
+
+.uniblocks-form-display .uniblocks-form-display__title {
+	margin: 0 0 5px;
+	color: var(--uniblocks-form-display-title-color, inherit);
+	font-size: var(--uniblocks-form-display-title-size, 1.65rem);
+	font-weight: 700;
+	line-height: 1.2;
+}
+
+.uniblocks-form-display__field {
+	display: grid;
+	gap: 6px;
+}
+
+.uniblocks-form-display__label {
+	font-size: 0.88rem;
+	font-weight: 700;
+}
+
+.uniblocks-form-display .uniblocks-form-display__control {
+	box-sizing: border-box;
+	width: 100%;
+	margin: 0;
+	padding: 12px 13px;
+	border: 1px solid var(--uniblocks-form-display-field-border, rgba(0, 0, 0, 0.15));
+	border-radius: 9px;
+	background: var(--uniblocks-form-display-field-bg, #FFFFFF);
+	color: inherit;
+	font: inherit;
+	font-weight: 400;
+	line-height: 1.6;
+	opacity: 1;
+	pointer-events: none;
+	-webkit-text-fill-color: currentColor;
+}
+
+.uniblocks-form-display .uniblocks-form-display__control::placeholder {
+	color: inherit;
+	opacity: 0.6;
+	-webkit-text-fill-color: currentColor;
+}
+
+.uniblocks-form-display textarea.uniblocks-form-display__control {
+	min-height: 92px;
+	resize: none;
+}
+
+.uniblocks-form-display .uniblocks-form-display__button {
+	display: inline-flex;
+	justify-self: start;
+	align-items: center;
+	gap: 10px;
+	margin-top: 5px;
+	padding: 13px 23px;
+	border: 1px solid var(--uniblocks-form-display-accent, #111);
+	border-radius: 10px;
+	background: var(--uniblocks-form-display-accent, #111);
+	color: var(--uniblocks-form-display-button-color, #FFFFFF);
+	font: inherit;
+	font-weight: 700;
+	line-height: 1.6;
+	cursor: default;
+}
+
+.uniblocks-form-display__icon {
+	width: 1em;
+	height: 1em;
+}

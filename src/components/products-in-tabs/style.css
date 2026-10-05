@@ -1,0 +1,2 @@
+/* Products in Tabs. Tabs' style and script run the tabs; in a builder preview the add to cart buttons do nothing. */
+.uniblocks-products-in-tabs.is-preview .button { pointer-events: none; }

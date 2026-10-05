@@ -1,0 +1,20 @@
+{
+	"name": "product-meta",
+	"title": "Product Meta",
+	"description": "SKU, categories and tags of a WooCommerce product.",
+	"category": "store",
+	"plugin": "woocommerce",
+	"icon": "tags",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"product": { "type": "product", "label": "Product" },
+		"layout": {
+			"type": "select",
+			"label": "Layout",
+			"options": { "stacked": "Stacked", "inline": "Inline" },
+			"default": "stacked"
+		}
+	}
+}

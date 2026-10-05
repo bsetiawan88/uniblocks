@@ -1,0 +1,46 @@
+/* Filterable gallery. Themable values are --uniblocks-* custom properties. */
+.uniblocks-filterable-gallery__filters {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin-bottom: 1rem;
+}
+
+.uniblocks-filterable-gallery__filter {
+	padding: 0.4rem 1rem;
+	border: 1px solid var(--uniblocks-accent, currentColor);
+	border-radius: 999px;
+	background: none;
+	color: inherit;
+	font: inherit;
+	cursor: pointer;
+}
+
+.uniblocks-filterable-gallery__filter[aria-pressed="true"] {
+	background: var(--uniblocks-accent, var(--wp--preset--color--contrast, CanvasText));
+	color: var(--wp--preset--color--base, Canvas);
+}
+
+.uniblocks-filterable-gallery__filter:focus-visible,
+.uniblocks-filterable-gallery__item:focus-visible {
+	outline: 2px solid var(--uniblocks-accent, currentColor);
+	outline-offset: 2px;
+}
+
+.uniblocks-filterable-gallery__grid {
+	display: grid;
+	grid-template-columns: repeat(var(--uniblocks-filterable-gallery-columns, 3), 1fr);
+	gap: var(--uniblocks-filterable-gallery-gap, 8px);
+}
+
+.uniblocks-filterable-gallery__item[hidden] {
+	display: none;
+}
+
+.uniblocks-filterable-gallery__item img {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 1;
+	object-fit: cover;
+}

@@ -1,0 +1,17 @@
+{
+	"name": "show-more",
+	"title": "Show More",
+	"description": "Long text cut to a height, with a button that shows the rest.",
+	"category": "interactive",
+	"icon": "chevrons-down",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"content": { "type": "richtext", "label": "Content", "default": "<p>Long text goes here.</p>" },
+		"height": { "type": "number", "label": "Collapsed height", "unit": "px", "min": 40, "max": 1000, "step": 10, "default": 120, "cssVar": "--uniblocks-show-more-height" },
+		"moreLabel": { "type": "text", "label": "Show more label", "default": "Show more" },
+		"lessLabel": { "type": "text", "label": "Show less label", "default": "Show less" },
+		"accentColor": { "type": "color", "label": "Accent color", "default": "", "cssVar": "--uniblocks-accent" }
+	}
+}

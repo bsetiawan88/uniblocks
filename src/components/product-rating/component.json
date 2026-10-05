@@ -1,0 +1,14 @@
+{
+	"name": "product-rating",
+	"title": "Product Rating",
+	"description": "The review stars of a WooCommerce product.",
+	"category": "store",
+	"plugin": "woocommerce",
+	"icon": "star-half",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"product": { "type": "product", "label": "Product" }
+	}
+}

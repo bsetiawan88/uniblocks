@@ -1,0 +1,85 @@
+/* Video popup. The dialog is the lightbox helper's and sits in <body>: its player is styled by its own classes. */
+.uniblocks-video-popup .uniblocks-video-popup__trigger {
+	position: relative;
+	display: grid;
+	grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+	place-items: center;
+	max-width: var(--uniblocks-video-popup-max-width, none);
+	aspect-ratio: 16 / 9;
+	overflow: hidden;
+	border-radius: var(--uniblocks-radius, 0);
+	background: var(--uniblocks-video-popup-bg, #3f3f46);
+	color: var(--uniblocks-video-popup-color, #fff);
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.uniblocks-video-popup--4-3 .uniblocks-video-popup__trigger {
+	aspect-ratio: 4 / 3;
+}
+
+.uniblocks-video-popup--1-1 .uniblocks-video-popup__trigger {
+	aspect-ratio: 1;
+}
+
+.uniblocks-video-popup .uniblocks-video-popup__poster {
+	grid-area: 1 / 1;
+	width: 100%;
+	max-width: none;
+	height: 100%;
+	min-height: 0;
+	object-fit: cover;
+}
+
+.uniblocks-video-popup .uniblocks-video-popup__plate {
+	grid-area: 1 / 1;
+	align-self: end;
+	z-index: 1;
+	box-sizing: border-box;
+	width: 100%;
+	padding: 1em;
+	background: rgba(0, 0, 0, 0.6);
+	color: #fff;
+	font-weight: 600;
+	text-align: center;
+}
+
+.uniblocks-video-popup .uniblocks-video-popup__icon {
+	box-sizing: content-box;
+	grid-area: 1 / 1;
+	width: 1.75em;
+	height: 1.75em;
+	padding: 1.125em;
+	border-radius: 50%;
+	background: var(--uniblocks-accent, rgb(0 0 0 / 0.7));
+	fill: currentColor;
+	transition: transform 0.15s;
+}
+
+.uniblocks-video-popup .uniblocks-video-popup__trigger:is(:hover, :focus-visible) .uniblocks-video-popup__icon {
+	transform: scale(1.08);
+}
+
+.uniblocks-video-popup .uniblocks-video-popup__trigger:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
+.uniblocks-lightbox .uniblocks-video-popup__stage {
+	width: min(90vw, 150vh);
+	aspect-ratio: 16 / 9;
+}
+
+.uniblocks-lightbox .uniblocks-video-popup__player {
+	display: block;
+	width: 100%;
+	height: 100%;
+	border: 0;
+	background: #000;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.uniblocks-video-popup .uniblocks-video-popup__icon {
+		transition: none;
+	}
+}

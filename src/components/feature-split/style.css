@@ -1,0 +1,74 @@
+/* Feature split. Themable values are --uniblocks-* custom properties; the font comes from the theme. */
+/* The image takes the percentage of the row set by its variable and the content the rest; the row is centred. */
+.uniblocks-feature-split {
+	display: grid;
+	grid-template-columns: calc(var(--uniblocks-feature-split-image-width, 50) * 1%) minmax(0, 1fr);
+	align-items: center;
+	gap: var(--uniblocks-feature-split-gap, 40px);
+}
+
+/* Right swaps the two columns, so the image sits at the end of the row. */
+.uniblocks-feature-split--right {
+	grid-template-columns: minmax(0, 1fr) calc(var(--uniblocks-feature-split-image-width, 50) * 1%);
+}
+
+.uniblocks-feature-split--align-start {
+	align-items: start;
+}
+
+/* Content only: one column, whichever side the image would have taken. */
+.uniblocks-feature-split--no-media {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+/* The padding sizes are the root's; the default has no padding of its own. */
+.uniblocks-feature-split--padding-compact {
+	padding: 18px 30px;
+}
+
+.uniblocks-feature-split--padding-roomy {
+	padding: 40px;
+}
+
+/* The media column keeps its image inside it and takes the media padding. */
+.uniblocks-feature-split__media {
+	min-width: 0;
+	padding: var(--uniblocks-feature-split-media-padding, 0);
+}
+
+/* The soft panel is the media column's background; it clips the image to its rounded corners. */
+.uniblocks-feature-split--panel-soft .uniblocks-feature-split__media {
+	background: #FAFAFA;
+	border-radius: 20px;
+	overflow: hidden;
+}
+
+/* The image fills the media column, covers it by default and takes its own corner radius. */
+.uniblocks-feature-split__image {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	border-radius: var(--uniblocks-feature-split-image-radius, 0);
+}
+
+.uniblocks-feature-split--fit-contain .uniblocks-feature-split__image {
+	object-fit: contain;
+}
+
+/* The content is one column of stacked children, centred vertically, with the content gap. */
+.uniblocks-feature-split__content {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	align-content: center;
+	gap: var(--uniblocks-feature-split-content-gap, 16px);
+	min-width: 0;
+}
+
+/* Below a tablet the two columns stack; the image stays first because it comes first in the source. */
+@media (max-width: 900px) {
+	.uniblocks-feature-split,
+	.uniblocks-feature-split--right {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}

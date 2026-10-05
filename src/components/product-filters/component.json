@@ -1,0 +1,34 @@
+{
+	"name": "product-filters",
+	"title": "Product Filters",
+	"description": "WooCommerce's own filters for a product archive: price slider, attribute, rating, active filters and categories. Filtering is WooCommerce's query. Prints nothing outside a product archive.",
+	"category": "store",
+	"plugin": "woocommerce",
+	"icon": "sliders-horizontal",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"filters": {
+			"type": "repeater",
+			"label": "Filters",
+			"fields": {
+				"type": {
+					"type": "select",
+					"label": "Filter",
+					"options": { "price": "Price", "attribute": "Attribute", "rating": "Rating", "active": "Active filters", "category": "Categories" },
+					"default": "price"
+				},
+				"title": { "type": "text", "label": "Title", "default": "" },
+				"attribute": { "type": "text", "label": "Attribute slug (Attribute filter), such as color", "default": "" },
+				"queryType": { "type": "select", "label": "Match (Attribute filter)", "options": { "and": "All selected", "or": "Any selected" }, "default": "and" },
+				"display": { "type": "select", "label": "Display (Attribute filter)", "options": { "list": "List", "dropdown": "Dropdown" }, "default": "list" }
+			},
+			"default": [
+				{ "type": "price", "title": "Price", "attribute": "", "queryType": "and", "display": "list" },
+				{ "type": "active", "title": "Active filters", "attribute": "", "queryType": "and", "display": "list" },
+				{ "type": "category", "title": "Categories", "attribute": "", "queryType": "and", "display": "list" }
+			]
+		}
+	}
+}

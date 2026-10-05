@@ -1,0 +1,9 @@
+/* Payment icons: the icon height comes from --uniblocks-payment-icons-size. */
+.uniblocks-payment-icons { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.uniblocks-payment-icons--start { justify-content: flex-start; }
+.uniblocks-payment-icons--center { justify-content: center; }
+.uniblocks-payment-icons--end { justify-content: flex-end; }
+.uniblocks-payment-icons__item { display: inline-flex; align-items: center; gap: 6px; margin: 0; }
+.uniblocks-payment-icons__item img { display: block; width: auto; max-width: none; height: var(--uniblocks-payment-icons-size, 24px); margin: 0; }
+.uniblocks-payment-icons__title { padding: 2px 8px; border: 1px solid currentColor; border-radius: 4px; font-size: 0.85em; line-height: 1.4; }
+.uniblocks-payment-icons__item img + .uniblocks-payment-icons__title { padding: 0; border: 0; }

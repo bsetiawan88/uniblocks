@@ -1,0 +1,83 @@
+/* Ticker: a track of two identical lists slides by one list width in a loop; the second list is decoration only. */
+.uniblocks-ticker {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+	overflow: hidden;
+}
+
+.uniblocks-ticker__label {
+	flex: none;
+	font-weight: 700;
+	color: var(--uniblocks-accent, inherit);
+}
+
+/* The viewport is the only box the moving track paints in: clipped (also where a builder drops overflow) and faded at both edges, so no text reaches the label. */
+.uniblocks-ticker__viewport {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	clip-path: inset(0);
+	-webkit-mask-image: linear-gradient(90deg, transparent, #000 3rem, #000 calc(100% - 3rem), transparent);
+	mask-image: linear-gradient(90deg, transparent, #000 3rem, #000 calc(100% - 3rem), transparent);
+}
+
+.uniblocks-ticker__track {
+	display: flex;
+	width: max-content;
+	animation: uniblocks-ticker var(--uniblocks-ticker-duration, 30s) linear infinite;
+}
+
+.uniblocks-ticker--right .uniblocks-ticker__track {
+	animation-direction: reverse;
+}
+
+.uniblocks-ticker--pause:hover .uniblocks-ticker__track {
+	animation-play-state: paused;
+}
+
+.uniblocks-ticker__list {
+	display: flex;
+	flex: none;
+	gap: var(--uniblocks-ticker-gap, 2rem);
+	margin: 0;
+	padding: 0 var(--uniblocks-ticker-item-padding, 1rem);
+	list-style: none;
+	color: var(--uniblocks-ticker-color, inherit);
+}
+
+/* Image mode: every item is a picture of its own height, scrolled by the same track. */
+.uniblocks-ticker__image {
+	display: block;
+	width: auto;
+	max-width: none;
+	height: var(--uniblocks-ticker-image-height, 2rem);
+}
+
+/* Without the fade the viewport is clipped but not masked, so no item fades at either edge. */
+.uniblocks-ticker--no-fade .uniblocks-ticker__viewport {
+	-webkit-mask-image: none;
+	mask-image: none;
+}
+
+.uniblocks-ticker__item {
+	white-space: nowrap;
+}
+
+@keyframes uniblocks-ticker {
+	to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.uniblocks-ticker__viewport {
+		overflow-x: auto;
+	}
+
+	.uniblocks-ticker__track {
+		animation: none;
+	}
+
+	.uniblocks-ticker__list[inert] {
+		display: none;
+	}
+}

@@ -1,0 +1,52 @@
+{
+	"name": "form-display",
+	"title": "Form (display only)",
+	"description": "The look of a form for a page design: a title, labelled fields and a button. Display only: no form element, no action, no field names, inputs read-only, the button does nothing and nothing is collected or sent. Use Form Embed for a working form.",
+	"category": "interactive",
+	"icon": "file-input",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"title": { "type": "text", "label": "Title", "default": "Request a Reservation" },
+		"titleTag": {
+			"type": "select",
+			"label": "Title HTML tag",
+			"options": { "h2": "H2", "h3": "H3", "h4": "H4", "h5": "H5", "h6": "H6", "div": "div" },
+			"default": "h3"
+		},
+		"fields": {
+			"type": "repeater",
+			"label": "Fields",
+			"titleField": "label",
+			"fields": {
+				"label": { "type": "text", "label": "Label", "default": "Field" },
+				"type": {
+					"type": "select",
+					"label": "Type",
+					"options": { "text": "Text", "email": "Email", "tel": "Phone", "date": "Date", "number": "Number", "select": "Select", "textarea": "Text area" },
+					"default": "text"
+				},
+				"placeholder": { "type": "text", "label": "Placeholder", "default": "" },
+				"options": { "type": "text", "label": "Options of a select, separated by commas", "default": "" }
+			},
+			"default": [
+				{ "label": "Name", "type": "text", "placeholder": "Your full name" },
+				{ "label": "Email", "type": "email", "placeholder": "you@example.com" },
+				{ "label": "Message", "type": "textarea", "placeholder": "How can we help?" }
+			]
+		},
+		"buttonLabel": { "type": "text", "label": "Button label", "default": "Send" },
+		"buttonIcon": { "type": "icon", "label": "Button icon", "default": "" },
+		"backgroundColor": { "type": "color", "label": "Background color", "default": "", "cssVar": "--uniblocks-form-display-bg" },
+		"titleColor": { "type": "color", "label": "Title color", "default": "", "cssVar": "--uniblocks-form-display-title-color" },
+		"titleSize": { "type": "number", "label": "Title size", "unit": "px", "min": 10, "max": 100, "step": 1, "presets": [20, 24, 26, 28, 32], "cssVar": "--uniblocks-form-display-title-size" },
+		"fieldBackground": { "type": "color", "label": "Field background", "default": "", "cssVar": "--uniblocks-form-display-field-bg" },
+		"fieldBorderColor": { "type": "color", "label": "Field border color", "default": "", "cssVar": "--uniblocks-form-display-field-border" },
+		"accentColor": { "type": "color", "label": "Button color", "default": "", "cssVar": "--uniblocks-form-display-accent" },
+		"buttonTextColor": { "type": "color", "label": "Button text color", "default": "", "cssVar": "--uniblocks-form-display-button-color" },
+		"radius": { "type": "number", "label": "Corner radius", "unit": "px", "min": 0, "max": 60, "step": 1, "presets": [0, 8, 12, 16, 24], "cssVar": "--uniblocks-form-display-radius" },
+		"padding": { "type": "number", "label": "Padding", "unit": "px", "min": 0, "max": 100, "step": 1, "presets": [0, 20, 24, 28, 32, 40], "cssVar": "--uniblocks-form-display-padding" },
+		"fontSize": { "type": "number", "label": "Font size", "unit": "px", "min": 8, "max": 100, "step": 1, "presets": [14, 15, 16, 18], "cssVar": "--uniblocks-form-display-size" }
+	}
+}

@@ -1,0 +1,2 @@
+/* Brand showcase. WooCommerce styles the brands. */
+.uniblocks-brand-showcase::after { content: ""; display: block; clear: both; }

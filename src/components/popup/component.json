@@ -1,0 +1,37 @@
+{
+	"name": "popup",
+	"title": "Popup",
+	"description": "Any blocks, widgets or modules in a dialog opened by a button, a link to its ID, a delay, a scroll or an exit intent. The content is in the page source: not for private content.",
+	"category": "interactive",
+	"icon": "message-square-more",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"features": [],
+	"helpers": ["dialog"],
+	"slot": true,
+	"properties": {
+		"trigger": {
+			"type": "select",
+			"label": "Opens by",
+			"options": { "button": "A button", "delay": "A delay", "scroll": "Scrolling", "exit": "Exit intent (desktop)", "link": "A link to its ID" },
+			"default": "button"
+		},
+		"openId": { "type": "text", "label": "ID (a link to #ID opens the popup)", "default": "" },
+		"triggerLabel": { "type": "text", "label": "Button text", "default": "Open" },
+		"triggerIcon": { "type": "icon", "label": "Button icon", "default": "" },
+		"delay": { "type": "number", "label": "Delay (seconds)", "unit": "s", "min": 0, "max": 120, "step": 1, "default": 5 },
+		"scroll": { "type": "number", "label": "Scroll depth (%)", "unit": "%", "min": 0, "max": 100, "step": 5, "default": 50 },
+		"repeat": {
+			"type": "select",
+			"label": "Show again (delay, scroll, exit)",
+			"options": { "always": "On every page view", "session": "Once per browser session", "days": "Once every few days" },
+			"default": "session"
+		},
+		"days": { "type": "number", "label": "Days between views", "unit": "days", "min": 1, "max": 365, "step": 1, "default": 7 },
+		"closeLabel": { "type": "text", "label": "Close button label", "default": "Close" },
+		"width": { "type": "number", "label": "Width", "unit": "px", "min": 200, "max": 1600, "step": 10, "cssVar": "--uniblocks-popup-width" },
+		"overlayColor": { "type": "color", "label": "Overlay color", "default": "", "cssVar": "--uniblocks-popup-overlay" },
+		"backgroundColor": { "type": "color", "label": "Background color", "default": "", "cssVar": "--uniblocks-popup-bg" }
+	}
+}

@@ -1,0 +1,20 @@
+{
+	"name": "mini-cart",
+	"title": "Mini Cart",
+	"description": "A cart link that opens a drawer with WooCommerce's mini cart. Without JavaScript the link opens the cart page.",
+	"category": "store",
+	"plugin": "woocommerce",
+	"icon": "shopping-basket",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"requires": ["cart-link"],
+	"properties": {
+		"icon": { "type": "icon", "label": "Icon", "default": "shopping-cart" },
+		"label": { "type": "text", "label": "Label", "default": "Cart" },
+		"showCount": { "type": "boolean", "label": "Show the item count", "default": true },
+		"showSubtotal": { "type": "boolean", "label": "Show the subtotal", "default": false },
+		"side": { "type": "select", "label": "Drawer side", "options": { "right": "Right", "left": "Left" }, "default": "right" },
+		"title": { "type": "text", "label": "Drawer title", "default": "Your cart" }
+	}
+}

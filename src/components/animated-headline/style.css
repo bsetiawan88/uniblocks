@@ -1,0 +1,56 @@
+/* Animated headline: every word shares one grid cell so the line keeps the width of the longest; only the active one shows. */
+.uniblocks-animated-headline__title {
+	margin: 0;
+}
+
+.uniblocks-animated-headline__sr {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.uniblocks-animated-headline__words {
+	display: inline-grid;
+	vertical-align: bottom;
+	color: var(--uniblocks-accent, inherit);
+}
+
+.uniblocks-animated-headline__word {
+	grid-area: 1 / 1;
+	visibility: hidden;
+}
+
+.uniblocks-animated-headline__word.is-active {
+	visibility: visible;
+	animation: uniblocks-headline-fade 0.6s both;
+}
+
+.uniblocks-animated-headline--type .uniblocks-animated-headline__word.is-active {
+	animation-name: uniblocks-headline-type;
+	animation-timing-function: steps(12, end);
+}
+
+.uniblocks-animated-headline--slide .uniblocks-animated-headline__word.is-active {
+	animation-name: uniblocks-headline-slide;
+}
+
+@keyframes uniblocks-headline-fade {
+	from { opacity: 0; }
+}
+
+@keyframes uniblocks-headline-type {
+	from { clip-path: inset(0 100% 0 0); }
+}
+
+@keyframes uniblocks-headline-slide {
+	from { opacity: 0; transform: translateY(0.6em); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.uniblocks-animated-headline__word.is-active {
+		animation: none;
+	}
+}

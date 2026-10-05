@@ -1,0 +1,5 @@
+/* Product tabs. WooCommerce styles the tabs; this only clears the float of its tab panel. */
+.uniblocks-product-tabs .woocommerce-tabs { clear: both; }
+
+/* Beaver Builder's editor leaves every panel hidden and blocks the tab links, so its preview shows all panels. */
+.fl-builder-edit .uniblocks-product-tabs .wc-tab { display: block !important; }

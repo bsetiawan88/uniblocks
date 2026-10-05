@@ -1,0 +1,18 @@
+{
+	"name": "post-timeline",
+	"title": "Post Timeline",
+	"description": "Published posts of a public post type along a timeline, each with its date, title and excerpt. Drafts, private and password-protected posts never show.",
+	"category": "content",
+	"icon": "history",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"requires": ["post-grid", "timeline"],
+	"query": true,
+	"properties": {
+		"layout": { "type": "select", "label": "Alignment", "options": { "side": "One side", "alternating": "Alternating" }, "default": "side" },
+		"showImage": { "type": "boolean", "label": "Show the featured image", "default": false },
+		"showExcerpt": { "type": "boolean", "label": "Show the excerpt", "default": true },
+		"excerptLength": { "type": "number", "label": "Excerpt length (words)", "min": 5, "max": 100, "step": 1, "default": 20 }
+	}
+}

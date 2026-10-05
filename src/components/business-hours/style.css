@@ -1,0 +1,45 @@
+/* Business hours. Themable values are --uniblocks-* custom properties; font and text colour come from the theme. */
+/* Specificity: themes and page builders style every list and list item of their content with rules such as
+	`.content ul` (one class and one element: 0,1,1), which beat a single class (0,1,0). The rules of the list
+	and its rows are therefore written with two of the component's own classes (0,2,0). */
+.uniblocks-business-hours .uniblocks-business-hours__list {
+	display: grid;
+	gap: var(--uniblocks-business-hours-gap, 0);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* A row is the day at the start and its hours at the end; a long text wraps inside its side. */
+.uniblocks-business-hours .uniblocks-business-hours__row {
+	display: flex;
+	justify-content: space-between;
+	gap: 1em;
+	margin: 0;
+	padding: 0.5em 0.75em;
+	border-radius: var(--uniblocks-radius, 0.25em);
+	list-style: none;
+	overflow-wrap: anywhere;
+}
+
+/* A theme may draw its bullets as pseudo-elements. */
+.uniblocks-business-hours .uniblocks-business-hours__row::before {
+	content: none;
+}
+
+.uniblocks-business-hours__time {
+	font-variant-numeric: tabular-nums;
+	text-align: end;
+}
+
+.uniblocks-business-hours__row--closed .uniblocks-business-hours__time {
+	color: var(--uniblocks-muted, inherit);
+	opacity: 0.7;
+}
+
+/* Today: the script adds this class to the rows of the visitor's weekday. */
+.uniblocks-business-hours .uniblocks-business-hours__row--today {
+	background: var(--uniblocks-business-hours-today-bg, rgba(128, 128, 128, 0.15));
+	color: var(--uniblocks-business-hours-today-color, inherit);
+	font-weight: 600;
+}

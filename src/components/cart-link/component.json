@@ -1,0 +1,17 @@
+{
+	"name": "cart-link",
+	"title": "Cart Link",
+	"description": "A link to the WooCommerce cart with an icon, the item count and the subtotal. The count updates after an add to cart or a removal without extra requests on load.",
+	"category": "store",
+	"plugin": "woocommerce",
+	"icon": "shopping-cart",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"icon": { "type": "icon", "label": "Icon", "default": "shopping-cart" },
+		"label": { "type": "text", "label": "Label", "default": "Cart" },
+		"showCount": { "type": "boolean", "label": "Show the item count", "default": true },
+		"showSubtotal": { "type": "boolean", "label": "Show the subtotal", "default": false }
+	}
+}

@@ -1,0 +1,113 @@
+/* Pricing table: one plan. Themable values are --uniblocks-* custom properties; the font comes from the theme. */
+/* Specificity: themes and page builders style every heading, list and list item of their content with rules such
+	as `.content ul` (one class and one element: 0,1,1), which beat a single class (0,1,0). The rules of the title,
+	the list and its items are therefore written with two of the component's own classes (0,2,0). */
+/* The button is the Button component and is styled by its stylesheet; it takes the accent colour. */
+.uniblocks-pricing-table {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	align-content: start;
+	gap: var(--uniblocks-space, 1rem);
+	box-sizing: border-box;
+	padding: var(--uniblocks-pricing-table-padding, 2rem 1.5rem);
+	border: 1px solid var(--uniblocks-border, rgba(128, 128, 128, 0.4));
+	border-radius: var(--uniblocks-radius, 0.5rem);
+	background: var(--uniblocks-pricing-table-bg, transparent);
+	color: var(--uniblocks-pricing-table-color, inherit);
+	text-align: center;
+	overflow-wrap: anywhere;
+}
+
+/* The ribbon is a pill above the title, in the accent colour. */
+.uniblocks-pricing-table__ribbon {
+	justify-self: center;
+	max-width: 100%;
+	padding: 0.25em 0.875em;
+	border-radius: 999px;
+	background: var(--uniblocks-accent, #1f2937);
+	color: var(--uniblocks-pricing-table-ribbon-color, #fff);
+	font-size: 0.75em;
+	font-weight: 600;
+	line-height: 1.25;
+}
+
+/* The title keeps the font of a theme heading and follows the text colour of the plan. */
+.uniblocks-pricing-table .uniblocks-pricing-table__title {
+	margin: 0;
+	color: inherit;
+}
+
+.uniblocks-pricing-table__summary,
+.uniblocks-pricing-table__period {
+	color: var(--uniblocks-muted, inherit);
+	font-size: 0.875em;
+}
+
+/* The price is one line that wraps where the plan is too narrow: a small currency, a large amount and the period. */
+.uniblocks-pricing-table__price {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: center;
+	column-gap: 0.25em;
+	line-height: 1.1;
+}
+
+.uniblocks-pricing-table__currency {
+	font-size: 1.25em;
+	font-weight: 600;
+}
+
+.uniblocks-pricing-table__amount {
+	font-size: 3em;
+	font-weight: 700;
+}
+
+.uniblocks-pricing-table .uniblocks-pricing-table__features {
+	display: grid;
+	gap: 0.5em;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	text-align: start;
+}
+
+.uniblocks-pricing-table .uniblocks-pricing-table__feature {
+	display: flex;
+	align-items: flex-start;
+	gap: 0.5em;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* A theme may draw its bullets as pseudo-elements. */
+.uniblocks-pricing-table .uniblocks-pricing-table__feature::before {
+	content: none;
+}
+
+/* The mark is centred on the first line of the text; a check takes the accent colour and a cross the muted text colour of its feature. */
+.uniblocks-pricing-table__mark {
+	flex: none;
+	margin-top: max(0px, (1lh - 1em) / 2);
+	color: var(--uniblocks-accent, currentColor);
+}
+
+.uniblocks-pricing-table__text {
+	min-width: 0;
+}
+
+.uniblocks-pricing-table__feature--excluded > * {
+	color: inherit;
+	opacity: 0.6;
+}
+
+/* Text for assistive technology only. */
+.uniblocks-pricing-table__hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}

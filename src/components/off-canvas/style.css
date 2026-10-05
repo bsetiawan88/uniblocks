@@ -1,0 +1,59 @@
+/* Off-canvas. The dialog helper owns open, close, focus and the slide; this file sizes and colours the panel and styles the trigger. */
+.uniblocks-off-canvas__dialog {
+	position: fixed;
+	top: 0;
+	box-sizing: border-box;
+	width: var(--uniblocks-off-canvas-width, 360px);
+	background: var(--uniblocks-off-canvas-bg, #fff);
+	color: inherit;
+}
+
+.uniblocks-off-canvas__dialog.uniblocks-dialog--side-left {
+	left: 0;
+}
+
+.uniblocks-off-canvas__dialog.uniblocks-dialog--side-right {
+	right: 0;
+}
+
+.uniblocks-off-canvas__dialog::backdrop {
+	background: var(--uniblocks-off-canvas-overlay, rgba(0, 0, 0, 0.6));
+}
+
+.uniblocks-off-canvas__trigger {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5em;
+	padding: 0.6em 1.2em;
+	border: 1px solid currentColor;
+	border-radius: 4px;
+	background: transparent;
+	color: inherit;
+	cursor: pointer;
+}
+
+.uniblocks-off-canvas__close {
+	position: absolute;
+	top: 0.5rem;
+	right: 0.5rem;
+	z-index: 1;
+	border: 0;
+	background: none;
+	color: inherit;
+	font-size: 1.5rem;
+	line-height: 1;
+	cursor: pointer;
+}
+
+/* Builder preview: the panel is open, inline and editable; its buttons do nothing. */
+.uniblocks-off-canvas--preview .uniblocks-off-canvas__dialog:not(:modal) {
+	position: relative;
+	width: auto;
+	height: auto;
+	margin: 0.5rem 0;
+	border: 1px dashed currentColor;
+}
+
+.uniblocks-off-canvas--preview button {
+	pointer-events: none;
+}

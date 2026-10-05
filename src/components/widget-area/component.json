@@ -1,0 +1,13 @@
+{
+	"name": "widget-area",
+	"title": "Widget Area",
+	"description": "Prints a widget area (sidebar) of the theme with the widgets put in it under Appearance > Widgets. Prints nothing when the area is empty.",
+	"category": "content",
+	"icon": "layout-panel-top",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"sidebar": { "type": "pick", "from": "sidebars", "label": "Widget area" }
+	}
+}

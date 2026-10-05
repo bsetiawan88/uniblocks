@@ -1,0 +1,28 @@
+{
+	"name": "tooltip",
+	"title": "Tooltip",
+	"description": "A word or icon that shows a short note on hover, focus or click.",
+	"category": "interactive",
+	"icon": "message-circle-more",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"text": { "type": "text", "label": "Trigger text", "default": "Hover me" },
+		"icon": { "type": "icon", "label": "Trigger icon", "default": "" },
+		"tip": { "type": "text", "label": "Tooltip text", "default": "A short explanation." },
+		"position": {
+			"type": "select",
+			"label": "Position",
+			"options": { "top": "Top", "right": "Right", "bottom": "Bottom", "left": "Left" },
+			"default": "top"
+		},
+		"trigger": {
+			"type": "select",
+			"label": "Trigger",
+			"options": { "hover": "Hover and focus", "click": "Click" },
+			"default": "hover"
+		},
+		"accentColor": { "type": "color", "label": "Accent color", "default": "", "cssVar": "--uniblocks-accent" }
+	}
+}

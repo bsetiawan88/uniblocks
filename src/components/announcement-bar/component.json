@@ -1,0 +1,30 @@
+{
+	"name": "announcement-bar",
+	"title": "Announcement Bar",
+	"description": "A strip with a message and a button, optionally sticky and dismissible.",
+	"category": "interactive",
+	"icon": "megaphone",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"features": [],
+	"requires": ["button"],
+	"properties": {
+		"text": { "type": "richtext", "label": "Text", "default": "Free shipping on every order this week." },
+		"buttonLabel": { "type": "text", "label": "Button label", "default": "Shop now" },
+		"buttonLink": { "type": "link", "label": "Button link" },
+		"position": {
+			"type": "select",
+			"label": "Sticks to",
+			"options": { "top": "Top of the screen", "bottom": "Bottom of the screen" },
+			"default": "top"
+		},
+		"sticky": { "type": "boolean", "label": "Stay in view while scrolling", "default": false },
+		"dismissible": { "type": "boolean", "label": "Visitors can close it", "default": true },
+		"dismissLabel": { "type": "text", "label": "Close button label (read by screen readers)", "default": "Close" },
+		"backgroundColor": { "type": "color", "label": "Background color", "default": "", "cssVar": "--uniblocks-announcement-bar-bg" },
+		"textColor": { "type": "color", "label": "Text color", "default": "", "cssVar": "--uniblocks-announcement-bar-color" },
+		"buttonColor": { "type": "color", "label": "Button color", "default": "", "cssVar": "--uniblocks-button-bg" },
+		"buttonTextColor": { "type": "color", "label": "Button text color", "default": "", "cssVar": "--uniblocks-button-color" }
+	}
+}

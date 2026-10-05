@@ -1,0 +1,34 @@
+/* Post Carousel. The snap layout is the carousel helper's; the card is the post grid's. */
+.uniblocks-post-carousel {
+	--uniblocks-carousel-slide: calc((100% - (var(--uniblocks-post-carousel-per-view, 3) - 1) * var(--uniblocks-post-carousel-gap, 24px)) / var(--uniblocks-post-carousel-per-view, 3));
+	position: relative;
+}
+
+.uniblocks-post-carousel .uniblocks-carousel__track { gap: var(--uniblocks-post-carousel-gap, 24px); scrollbar-width: none; }
+.uniblocks-post-carousel .uniblocks-carousel__track::-webkit-scrollbar { display: none; }
+
+.uniblocks-post-carousel__arrow {
+	position: absolute;
+	top: 30%;
+	z-index: 1;
+	width: 2.25rem;
+	height: 2.25rem;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: rgba(0, 0, 0, 0.6);
+	color: #fff;
+	font-size: 1.4rem;
+	line-height: 1;
+	cursor: pointer;
+	transform: translateY(-50%);
+}
+
+.uniblocks-post-carousel__arrow--prev { left: 0; }
+.uniblocks-post-carousel__arrow--next { right: 0; }
+.uniblocks-post-carousel__arrow:disabled { opacity: 0.3; cursor: default; }
+.uniblocks-post-carousel__arrow:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+@media (max-width: 640px) {
+	.uniblocks-post-carousel { --uniblocks-carousel-slide: calc((100% - var(--uniblocks-post-carousel-gap, 24px)) / 2); }
+}

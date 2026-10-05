@@ -1,0 +1,39 @@
+/* Audio. Themable values are --uniblocks-* custom properties; font and text colour come from the theme. */
+/* Specificity: themes and page builders style every image, paragraph and player of their content with rules such as
+	`.content img` (one class and one element: 0,1,1), which beat a single class (0,1,0). The rules of the cover, the
+	title and the player are therefore written with two of the component's own classes (0,2,0). */
+/* The cover sits beside the player and moves above it where the two no longer fit side by side. */
+.uniblocks-audio {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--uniblocks-audio-gap, 1em);
+}
+
+/* A square cover: the image is cropped to fill it. */
+.uniblocks-audio .uniblocks-audio__cover {
+	flex: none;
+	width: var(--uniblocks-audio-cover-size, 6em);
+	max-width: 100%;
+	height: auto;
+	aspect-ratio: 1;
+	border-radius: var(--uniblocks-radius, 0);
+	object-fit: cover;
+}
+
+.uniblocks-audio__body {
+	flex: 1;
+	min-width: min(100%, 12em);
+}
+
+.uniblocks-audio .uniblocks-audio__title {
+	margin: 0 0 0.5em;
+	font-weight: 700;
+	overflow-wrap: anywhere;
+}
+
+.uniblocks-audio .uniblocks-audio__player {
+	display: block;
+	width: 100%;
+	max-width: 100%;
+}

@@ -1,0 +1,32 @@
+{
+	"name": "video-popup",
+	"title": "Video Popup",
+	"description": "A poster with a play button that plays a video in a dialog; nothing is requested from YouTube or Vimeo before the click.",
+	"category": "media",
+	"icon": "circle-play",
+	"schemaVersion": 2,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"helpers": ["lightbox"],
+	"properties": {
+		"source": {
+			"type": "select",
+			"label": "Source",
+			"options": { "hosted": "Media library", "external": "YouTube or Vimeo" },
+			"default": "hosted"
+		},
+		"file": { "type": "media", "label": "Video file", "mime": "video" },
+		"externalUrl": { "type": "text", "label": "YouTube or Vimeo URL", "default": "" },
+		"poster": { "type": "image", "label": "Poster image", "default": { "url": "assets/placeholder.svg", "alt": "" } },
+		"title": { "type": "text", "label": "Title", "default": "Watch the video" },
+		"buttonLabel": { "type": "text", "label": "Play button label (read by screen readers)", "default": "Play video" },
+		"ratio": {
+			"type": "select",
+			"label": "Aspect ratio",
+			"options": { "16-9": "16:9", "4-3": "4:3", "1-1": "1:1" },
+			"default": "16-9"
+		},
+		"accentColor": { "type": "color", "label": "Play button color", "default": "", "cssVar": "--uniblocks-accent" },
+		"maxWidth": { "type": "number", "label": "Maximum width", "unit": "px", "min": 200, "max": 2000, "step": 10, "cssVar": "--uniblocks-video-popup-max-width" }
+	}
+}

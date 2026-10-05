@@ -1,0 +1,31 @@
+{
+	"name": "blockquote",
+	"title": "Blockquote",
+	"description": "Styled quote with its author and an optional link to the source.",
+	"category": "content",
+	"icon": "quote",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"quote": { "type": "richtext", "label": "Quote", "default": "A quote that deserves a place of its own on the page." },
+		"author": { "type": "text", "label": "Author", "default": "Author name" },
+		"citation": { "type": "text", "label": "Source title", "default": "" },
+		"link": { "type": "link", "label": "Source link" },
+		"variant": {
+			"type": "select",
+			"label": "Variant",
+			"options": { "line": "Line", "icon": "Quotation mark", "plain": "Plain" },
+			"default": "line"
+		},
+		"alignment": {
+			"type": "select",
+			"label": "Alignment",
+			"options": { "left": "Left", "center": "Center", "right": "Right" },
+			"default": "left"
+		},
+		"accentColor": { "type": "color", "label": "Line and quotation mark color", "default": "", "cssVar": "--uniblocks-blockquote-accent" },
+		"textColor": { "type": "color", "label": "Text color", "default": "", "cssVar": "--uniblocks-blockquote-color" },
+		"textSize": { "type": "number", "label": "Text size", "unit": "px", "min": 10, "max": 80, "step": 1, "cssVar": "--uniblocks-blockquote-size" }
+	}
+}

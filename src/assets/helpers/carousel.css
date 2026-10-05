@@ -1,0 +1,20 @@
+/* Carousel helper: the snap layout only. Slides, buttons and dots are styled by the component. */
+.uniblocks-carousel__track {
+	display: flex;
+	position: relative;
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+}
+
+/* Border box: a slide with its own padding or border still fits its share of the track. */
+.uniblocks-carousel__track > * {
+	box-sizing: border-box;
+	flex: 0 0 var(--uniblocks-carousel-slide, 100%);
+	scroll-snap-align: start;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.uniblocks-carousel__track {
+		scroll-behavior: smooth;
+	}
+}

@@ -1,0 +1,14 @@
+{
+	"name": "add-to-cart-form",
+	"title": "Add to Cart Form",
+	"description": "The add to cart form of a WooCommerce product: quantity, variations, grouped items or an external link.",
+	"category": "store",
+	"plugin": "woocommerce",
+	"icon": "clipboard-list",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"product": { "type": "product", "label": "Product" }
+	}
+}

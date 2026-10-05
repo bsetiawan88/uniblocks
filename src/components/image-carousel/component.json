@@ -1,0 +1,26 @@
+{
+	"name": "image-carousel",
+	"title": "Image Carousel",
+	"description": "Images in a swipeable row with arrows, dots, autoplay and an optional lightbox.",
+	"category": "media",
+	"icon": "gallery-horizontal-end",
+	"schemaVersion": 2,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"helpers": ["carousel", "lightbox"],
+	"properties": {
+		"images": { "type": "gallery", "label": "Images", "default": [{ "url": "assets/placeholder.svg", "alt": "Placeholder image 1" }, { "url": "assets/placeholder.svg", "alt": "Placeholder image 2" }, { "url": "assets/placeholder.svg", "alt": "Placeholder image 3" }] },
+		"imageSize": {
+			"type": "select",
+			"label": "Image size",
+			"options": { "thumbnail": "Thumbnail", "medium": "Medium", "large": "Large", "full": "Full" },
+			"default": "large"
+		},
+		"lightbox": { "type": "boolean", "label": "Open in lightbox", "default": false },
+		"arrows": { "type": "boolean", "label": "Show arrows", "default": true },
+		"dots": { "type": "boolean", "label": "Show dots", "default": true },
+		"autoplay": { "type": "number", "label": "Autoplay (ms, 0 for off)", "unit": "ms", "min": 0, "max": 20000, "step": 500, "default": 0 },
+		"perView": { "type": "number", "label": "Slides per view", "min": 1, "max": 6, "step": 1, "default": 3, "cssVar": "--uniblocks-image-carousel-per-view" },
+		"gap": { "type": "number", "label": "Gap", "unit": "px", "min": 0, "max": 100, "step": 1, "cssVar": "--uniblocks-image-carousel-gap" }
+	}
+}

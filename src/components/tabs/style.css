@@ -1,0 +1,89 @@
+/* Tabs. Themable values are --uniblocks-* custom properties; font and text colour come from the theme. */
+.uniblocks-tabs {
+	display: grid;
+	gap: var(--uniblocks-space, 1rem);
+}
+
+.uniblocks-tabs--vertical {
+	grid-template-columns: max-content 1fr;
+	align-items: start;
+}
+
+.uniblocks-tabs__list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem;
+	border-bottom: 1px solid var(--uniblocks-border, rgba(128, 128, 128, 0.4));
+}
+
+.uniblocks-tabs--vertical > .uniblocks-tabs__list {
+	flex-direction: column;
+	border-bottom: 0;
+	border-right: 1px solid var(--uniblocks-border, rgba(128, 128, 128, 0.4));
+}
+
+.uniblocks-tabs--vertical > .uniblocks-tabs__panel {
+	grid-column: 2;
+}
+
+.uniblocks-tabs__tab {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5em;
+	padding: 0.5rem 1rem;
+	border: 0;
+	border-bottom: 2px solid transparent;
+	background: none;
+	color: inherit;
+	font: inherit;
+	cursor: pointer;
+}
+
+.uniblocks-tabs__tab[aria-selected="true"] {
+	border-bottom-color: var(--uniblocks-accent, currentColor);
+	color: var(--uniblocks-accent, inherit);
+}
+
+.uniblocks-tabs__tab:focus-visible,
+.uniblocks-tabs__panel:focus-visible {
+	outline: 2px solid var(--uniblocks-accent, currentColor);
+	outline-offset: 2px;
+}
+
+.uniblocks-tabs__panel[hidden] {
+	display: none;
+}
+
+.uniblocks-tabs__panel > :first-child {
+	margin-top: 0;
+}
+
+.uniblocks-tabs__panel > :last-child {
+	margin-bottom: 0;
+}
+
+/* Narrow screens: a vertical set stacks, and its tab list becomes a column of full-width buttons. */
+@media (max-width: 600px) {
+	.uniblocks-tabs--vertical {
+		grid-template-columns: 1fr;
+	}
+
+	.uniblocks-tabs--vertical > .uniblocks-tabs__panel {
+		grid-column: 1;
+	}
+
+	.uniblocks-tabs__list {
+		flex-direction: column;
+		border: 0;
+	}
+
+	.uniblocks-tabs__tab {
+		justify-content: flex-start;
+		border: 1px solid var(--uniblocks-border, rgba(128, 128, 128, 0.4));
+		border-radius: var(--uniblocks-radius, 6px);
+	}
+
+	.uniblocks-tabs__tab[aria-selected="true"] {
+		border-color: var(--uniblocks-accent, currentColor);
+	}
+}

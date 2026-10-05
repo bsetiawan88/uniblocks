@@ -1,0 +1,70 @@
+/* Map. Themable values are --uniblocks-* custom properties. */
+/* Specificity: themes and page builders style the paragraphs, links and buttons of their content with rules such as
+	`.content p` (0,1,1) and `.content button:hover` (0,2,1). The rules of those parts are therefore written with two of
+	the component's own classes (0,2,0) and those of the button's hover and focus states with three. */
+.uniblocks-map__frame {
+	height: var(--uniblocks-map-height, 400px);
+	overflow: hidden;
+	border-radius: var(--uniblocks-radius, 0);
+	background: var(--uniblocks-map-bg, #f4f4f5);
+}
+
+/* The placeholder fills the frame, its address and button centred. */
+.uniblocks-map__placeholder {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 0.75em;
+	box-sizing: border-box;
+	height: 100%;
+	padding: 1.5em;
+	color: var(--uniblocks-map-color, #3f3f46);
+	text-align: center;
+}
+
+.uniblocks-map .uniblocks-map__title,
+.uniblocks-map .uniblocks-map__address {
+	margin: 0;
+}
+
+.uniblocks-map .uniblocks-map__title {
+	font-weight: 600;
+}
+
+/* The map a click loads fills the frame. */
+.uniblocks-map .uniblocks-map__embed {
+	display: block;
+	width: 100%;
+	max-width: none;
+	height: 100%;
+	border: 0;
+}
+
+.uniblocks-map .uniblocks-map__load,
+.uniblocks-map .uniblocks-map__load:is(:hover, :focus) {
+	border: 1px solid currentColor;
+	background: var(--uniblocks-map-button-bg, #fff);
+	box-shadow: none;
+	color: inherit;
+}
+
+.uniblocks-map .uniblocks-map__load {
+	margin: 0;
+	padding: 0.5em 1.25em;
+	border-radius: 4px;
+	font: inherit;
+	line-height: 1.4;
+	cursor: pointer;
+}
+
+.uniblocks-map .uniblocks-map__load:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
+.uniblocks-map .uniblocks-map__link {
+	display: inline-block;
+	margin-top: 0.5em;
+	font-size: 0.875em;
+}

@@ -1,0 +1,33 @@
+{
+	"name": "tabs",
+	"title": "Tabs",
+	"description": "Titles that switch between panels of content.",
+	"category": "interactive",
+	"icon": "panels-top-left",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"items": {
+			"type": "repeater",
+			"label": "Tabs",
+			"titleField": "title",
+			"fields": {
+				"title": { "type": "text", "label": "Title", "default": "Tab" },
+				"icon": { "type": "icon", "label": "Icon", "default": "" },
+				"content": { "type": "richtext", "label": "Content", "default": "" }
+			},
+			"default": [
+				{ "title": "First tab", "icon": "", "content": "Content of the first tab." },
+				{ "title": "Second tab", "icon": "", "content": "Content of the second tab." }
+			]
+		},
+		"orientation": {
+			"type": "select",
+			"label": "Orientation",
+			"options": { "horizontal": "Horizontal", "vertical": "Vertical" },
+			"default": "horizontal"
+		},
+		"accentColor": { "type": "color", "label": "Accent color", "default": "", "cssVar": "--uniblocks-accent" }
+	}
+}

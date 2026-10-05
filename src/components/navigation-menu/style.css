@@ -1,0 +1,29 @@
+/* Navigation Menu. Colours come from the theme. */
+.uniblocks-navigation-menu .uniblocks-navigation-menu__list,
+.uniblocks-navigation-menu .sub-menu { margin: 0; padding: 0; list-style: none; }
+.uniblocks-navigation-menu li { position: relative; display: flex; flex-wrap: wrap; align-items: center; margin: 0; }
+.uniblocks-navigation-menu a { padding: 0.5rem 0.75rem; color: inherit; text-decoration: none; }
+.uniblocks-navigation-menu--horizontal .uniblocks-navigation-menu__list { display: flex; flex-wrap: wrap; }
+.uniblocks-navigation-menu--horizontal .sub-menu { position: absolute; top: 100%; left: 0; z-index: 10; display: none; min-width: 12rem; background: Canvas; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); }
+.uniblocks-navigation-menu--horizontal .sub-menu .sub-menu { top: 0; left: 100%; }
+.uniblocks-navigation-menu--horizontal li:hover > .sub-menu,
+.uniblocks-navigation-menu--horizontal li.is-open > .sub-menu { display: block; }
+.uniblocks-navigation-menu--vertical .sub-menu { display: none; width: 100%; padding-left: 1rem; }
+.uniblocks-navigation-menu--vertical li.is-open > .sub-menu { display: block; }
+.uniblocks-navigation-menu--horizontal .sub-menu li { display: flex; }
+
+.uniblocks-navigation-menu__sub-toggle,
+.uniblocks-navigation-menu__toggle { padding: 0.25rem 0.5rem; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.uniblocks-navigation-menu__toggle { display: none; padding: 0.5rem 1rem; border: 1px solid currentColor; }
+.uniblocks-navigation-menu__sub-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+.uniblocks-navigation-menu a:focus-visible,
+.uniblocks-navigation-menu button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+.uniblocks-navigation-menu.is-mobile .uniblocks-navigation-menu__toggle { display: inline-flex; }
+.uniblocks-navigation-menu.is-mobile .uniblocks-navigation-menu__panel { display: none; }
+.uniblocks-navigation-menu.is-mobile.is-open .uniblocks-navigation-menu__panel { display: block; }
+.uniblocks-navigation-menu.is-mobile .uniblocks-navigation-menu__list { display: block; }
+.uniblocks-navigation-menu.is-mobile .sub-menu { position: static; display: none; width: 100%; padding-left: 1rem; box-shadow: none; }
+.uniblocks-navigation-menu.is-mobile li:hover > .sub-menu { display: none; }
+.uniblocks-navigation-menu.is-mobile li.is-open > .sub-menu { display: block; }
+.uniblocks-navigation-menu.is-preview a { pointer-events: none; }

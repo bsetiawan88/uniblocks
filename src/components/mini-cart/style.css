@@ -1,0 +1,8 @@
+/* Mini cart. WooCommerce styles the cart list; the drawer is a native dialog. */
+.uniblocks-mini-cart__drawer { position: fixed; top: 0; bottom: 0; margin: 0; padding: 0; width: min(420px, 100vw); max-width: 100vw; height: 100vh; max-height: 100vh; border: 0; background: #fff; color: inherit; }
+.uniblocks-mini-cart--right .uniblocks-mini-cart__drawer { right: 0; left: auto; }
+.uniblocks-mini-cart--left .uniblocks-mini-cart__drawer { left: 0; right: auto; }
+.uniblocks-mini-cart__drawer::backdrop { background: rgba(0, 0, 0, 0.5); }
+.uniblocks-mini-cart__panel { box-sizing: border-box; min-height: 100%; padding: 16px 20px; }
+.uniblocks-mini-cart__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; font-size: 1.25em; }
+.uniblocks-mini-cart__close { border: 0; background: none; color: inherit; font-size: 1.5em; line-height: 1; cursor: pointer; }

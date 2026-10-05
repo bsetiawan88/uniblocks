@@ -1,0 +1,116 @@
+/* Timeline. Themable values are --uniblocks-* custom properties; font and text colour come from the theme. */
+/* Specificity: themes and page builders style every heading, list and list item of their content with rules such
+	as `.content ol` (one class and one element: 0,1,1), which beat a single class (0,1,0). The rules of the list,
+	its items and the title are therefore written with two of the component's own classes (0,2,0). */
+.uniblocks-timeline .uniblocks-timeline__list {
+	position: relative;
+	display: grid;
+	gap: var(--uniblocks-timeline-gap, 2rem);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* The line runs behind the markers, through their middle, over the whole height of the list. */
+.uniblocks-timeline .uniblocks-timeline__list::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	inset-inline-start: calc(var(--uniblocks-timeline-marker-size, 2rem) / 2 - 1px);
+	width: 2px;
+	background: var(--uniblocks-timeline-line, rgba(128, 128, 128, 0.4));
+}
+
+/* An item is its marker on the line and its content beside it; it is positioned, so it lies over the line. */
+.uniblocks-timeline .uniblocks-timeline__item {
+	position: relative;
+	display: grid;
+	grid-template-columns: var(--uniblocks-timeline-marker-size, 2rem) minmax(0, 1fr);
+	column-gap: 1rem;
+	align-items: start;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* A theme may draw its bullets as pseudo-elements. */
+.uniblocks-timeline .uniblocks-timeline__item::before {
+	content: none;
+}
+
+/* The marker is a disc that holds the icon of the item; without an icon it is a dot of half the size. */
+.uniblocks-timeline__marker {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: var(--uniblocks-timeline-marker-size, 2rem);
+	height: var(--uniblocks-timeline-marker-size, 2rem);
+	border-radius: 50%;
+	background: var(--uniblocks-accent, #1f2937);
+	color: var(--uniblocks-timeline-marker-color, #fff);
+	font-size: calc(var(--uniblocks-timeline-marker-size, 2rem) / 2);
+	line-height: 1;
+}
+
+.uniblocks-timeline__marker:empty {
+	transform: scale(0.5);
+}
+
+/* The first line of the content is centred on the marker. */
+.uniblocks-timeline__content {
+	min-width: 0;
+	padding-top: max(0px, (var(--uniblocks-timeline-marker-size, 2rem) - 1lh) / 2);
+	overflow-wrap: anywhere;
+}
+
+.uniblocks-timeline__date {
+	color: var(--uniblocks-muted, inherit);
+	font-size: 0.875em;
+	font-weight: 600;
+	opacity: 0.8;
+}
+
+/* The title keeps the font of a theme heading. */
+.uniblocks-timeline .uniblocks-timeline__title {
+	margin: 0;
+}
+
+.uniblocks-timeline__text {
+	margin-top: 0.25em;
+}
+
+.uniblocks-timeline__text > :first-child {
+	margin-top: 0;
+}
+
+.uniblocks-timeline__text > :last-child {
+	margin-bottom: 0;
+}
+
+/* Alternating: where the screen is wide enough the line is in the middle and the items take turns on its two sides;
+	on a narrow screen the items stay on one side. */
+@media (min-width: 48em) {
+	.uniblocks-timeline--alternating .uniblocks-timeline__list::before {
+		inset-inline-start: calc(50% - 1px);
+	}
+
+	.uniblocks-timeline--alternating .uniblocks-timeline__item {
+		grid-template-columns: minmax(0, 1fr) var(--uniblocks-timeline-marker-size, 2rem) minmax(0, 1fr);
+	}
+
+	.uniblocks-timeline--alternating .uniblocks-timeline__marker {
+		grid-row: 1;
+		grid-column: 2;
+	}
+
+	.uniblocks-timeline--alternating .uniblocks-timeline__content {
+		grid-row: 1;
+		grid-column: 3;
+	}
+
+	.uniblocks-timeline--alternating .uniblocks-timeline__item:nth-child(even) .uniblocks-timeline__content {
+		grid-column: 1;
+		text-align: end;
+	}
+}

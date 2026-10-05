@@ -1,0 +1,132 @@
+/* Content carousel. The snap layout is the carousel helper's; this file sizes the slides and styles the arrows and dots. Each direct child of the track is a slide; the Elementor slot container is `display: contents`, so its children are. */
+.uniblocks-content-carousel {
+	--uniblocks-carousel-slide: calc((100% - (var(--uniblocks-content-carousel-per-view, 1) - 1) * var(--uniblocks-content-carousel-gap, 16px)) / var(--uniblocks-content-carousel-per-view, 1));
+	position: relative;
+}
+
+.uniblocks-content-carousel .uniblocks-content-carousel__track {
+	gap: var(--uniblocks-content-carousel-gap, 16px);
+	scrollbar-width: none;
+}
+
+.uniblocks-content-carousel .uniblocks-content-carousel__track::-webkit-scrollbar {
+	display: none;
+}
+
+.uniblocks-content-carousel__track > .e-con {
+	display: contents;
+}
+
+.uniblocks-content-carousel__track > .e-con > * {
+	flex: 0 0 var(--uniblocks-carousel-slide, 100%);
+	min-width: 0;
+	scroll-snap-align: start;
+}
+
+.uniblocks-content-carousel__track > :not(.e-con) {
+	min-width: 0;
+}
+
+.uniblocks-content-carousel__arrow {
+	position: absolute;
+	top: 50%;
+	z-index: 1;
+	width: 2.5rem;
+	height: 2.5rem;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: rgba(0, 0, 0, 0.6);
+	color: #fff;
+	font-size: 1.5rem;
+	line-height: 1;
+	cursor: pointer;
+	transform: translateY(-50%);
+}
+
+.uniblocks-content-carousel__arrow--prev {
+	left: 0.5rem;
+}
+
+.uniblocks-content-carousel__arrow--next {
+	right: 0.5rem;
+}
+
+.uniblocks-content-carousel__arrow:disabled {
+	opacity: 0.3;
+	cursor: default;
+}
+
+.uniblocks-content-carousel__arrow:focus-visible,
+.uniblocks-content-carousel__dots button:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
+.uniblocks-content-carousel__dots {
+	display: flex;
+	justify-content: center;
+	gap: 0.5rem;
+	margin-top: 0.75rem;
+}
+
+.uniblocks-content-carousel__dots button {
+	width: 0.65rem;
+	height: 0.65rem;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: currentColor;
+	opacity: 0.3;
+	cursor: pointer;
+}
+
+.uniblocks-content-carousel__dots button[aria-current="true"] {
+	opacity: 1;
+}
+
+/* Small screens: one slide per view, and the arrows leave the slide (where they would cover its text) for a row below it, around the dots. */
+@media (max-width: 640px) {
+	.uniblocks-content-carousel {
+		--uniblocks-carousel-slide: 100%;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		gap: 0.75rem 1rem;
+	}
+
+	.uniblocks-content-carousel > .uniblocks-carousel__track {
+		flex: 0 0 100%;
+	}
+
+	.uniblocks-content-carousel__arrow {
+		position: static;
+		order: 1;
+		transform: none;
+	}
+
+	.uniblocks-content-carousel__dots {
+		order: 2;
+		margin-top: 0;
+	}
+
+	.uniblocks-content-carousel__arrow--next {
+		order: 3;
+	}
+}
+
+/* Builder preview: the slides are stacked so each stays editable; the buttons do nothing. */
+.uniblocks-content-carousel--preview .uniblocks-carousel__track {
+	display: block;
+	overflow: visible;
+}
+
+.uniblocks-content-carousel--preview .uniblocks-carousel__track > * {
+	margin-bottom: 1rem;
+	border: 1px dashed currentColor;
+}
+
+.uniblocks-content-carousel--preview button {
+	pointer-events: none;
+}

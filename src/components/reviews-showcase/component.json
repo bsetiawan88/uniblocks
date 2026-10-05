@@ -1,0 +1,14 @@
+{
+	"name": "reviews-showcase",
+	"title": "Reviews Showcase",
+	"description": "The latest approved reviews of the store's products, in WooCommerce's own recent reviews list.",
+	"category": "store",
+	"plugin": "woocommerce",
+	"icon": "star",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"number": { "type": "number", "label": "Reviews to show", "min": 1, "max": 20, "step": 1, "default": 5 }
+	}
+}

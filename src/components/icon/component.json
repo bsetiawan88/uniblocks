@@ -1,0 +1,37 @@
+{
+	"name": "icon",
+	"title": "Icon",
+	"description": "Single icon, plain, framed or filled, with an optional link.",
+	"category": "content",
+	"icon": "sparkles",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"features": ["entrance", "tooltip", "sticky", "visibility"],
+	"properties": {
+		"icon": { "type": "icon", "label": "Icon", "default": "star" },
+		"link": { "type": "link", "label": "Link" },
+		"label": { "type": "text", "label": "Accessible name", "default": "" },
+		"view": {
+			"type": "select",
+			"label": "View",
+			"options": { "plain": "Plain", "framed": "Framed", "filled": "Filled" },
+			"default": "plain"
+		},
+		"shape": {
+			"type": "select",
+			"label": "Shape",
+			"options": { "circle": "Circle", "square": "Square" },
+			"default": "circle"
+		},
+		"alignment": {
+			"type": "select",
+			"label": "Alignment",
+			"options": { "left": "Left", "center": "Center", "right": "Right" },
+			"default": "center"
+		},
+		"iconColor": { "type": "color", "label": "Icon color", "default": "", "cssVar": "--uniblocks-icon-color" },
+		"backgroundColor": { "type": "color", "label": "Background color", "default": "", "cssVar": "--uniblocks-icon-bg" },
+		"size": { "type": "number", "label": "Size", "unit": "px", "min": 8, "max": 400, "step": 1, "cssVar": "--uniblocks-icon-size" }
+	}
+}

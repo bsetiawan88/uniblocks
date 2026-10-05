@@ -1,0 +1,117 @@
+/* Share buttons. Themable values are --uniblocks-* custom properties; without a shape the icons take the text colour of the theme. */
+/* Specificity: themes and page builders style every list, list item and link of their content with rules such as
+	`.content ul` (one class and one element: 0,1,1), which beat a single class (0,1,0). The rules that remove the
+	list markers and indents and the rules of the link are therefore written with two of the component's own classes
+	(0,2,0); the other rules keep one class. */
+/* The root is the list. Its top margin is cleared with one class only: that beats the list margin of a browser
+	or of a bare `ul` rule without outweighing the gap a layout puts above its children. The other margins, which
+	no layout needs, are cleared with two classes. */
+.uniblocks-share-buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--uniblocks-share-buttons-gap, var(--uniblocks-space, 0.5rem));
+	margin-top: 0;
+}
+
+.uniblocks-share-buttons.uniblocks-share-buttons--left,
+.uniblocks-share-buttons.uniblocks-share-buttons--center,
+.uniblocks-share-buttons.uniblocks-share-buttons--right {
+	margin-right: 0;
+	margin-bottom: 0;
+	margin-left: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* Left is the start of the row and right its end, so both follow the reading direction. */
+.uniblocks-share-buttons--center {
+	justify-content: center;
+}
+
+.uniblocks-share-buttons--right {
+	justify-content: flex-end;
+}
+
+/* An item is never wider than the list. */
+.uniblocks-share-buttons .uniblocks-share-buttons__item {
+	max-width: 100%;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* A theme may draw its bullets as pseudo-elements. */
+.uniblocks-share-buttons .uniblocks-share-buttons__item::before {
+	content: none;
+}
+
+/* The colour of a shape is that of its network, darkened where a white icon needs it to keep a contrast of 3:1 or more. */
+.uniblocks-share-buttons__item--facebook {
+	--uniblocks-share-buttons-network: #1877f2;
+}
+
+.uniblocks-share-buttons__item--x {
+	--uniblocks-share-buttons-network: #000;
+}
+
+.uniblocks-share-buttons__item--whatsapp {
+	--uniblocks-share-buttons-network: #128c7e;
+}
+
+/* The icon is 1em wide and high, so the font size of the icon is its size; the name keeps a readable share of it. */
+.uniblocks-share-buttons .uniblocks-share-buttons__link {
+	display: flex;
+	align-items: center;
+	gap: 0.5em;
+	box-sizing: border-box;
+	max-width: 100%;
+	color: inherit;
+	line-height: 1;
+	text-decoration: none;
+}
+
+.uniblocks-share-buttons .uniblocks-share-buttons__link:hover {
+	opacity: 0.8;
+}
+
+.uniblocks-share-buttons .uniblocks-share-buttons__link:focus-visible {
+	outline: 2px solid var(--uniblocks-accent, currentColor);
+	outline-offset: 2px;
+}
+
+/* The colour is set on the icon and the name, not on the link, so the link colours of a theme (hover included) cannot repaint them on their shape. */
+.uniblocks-share-buttons__icon,
+.uniblocks-share-buttons__label {
+	color: var(--uniblocks-share-buttons-color, currentColor);
+}
+
+.uniblocks-share-buttons__icon {
+	flex: none;
+	font-size: var(--uniblocks-share-buttons-size, 1.25rem);
+}
+
+.uniblocks-share-buttons__label {
+	min-width: 0;
+	overflow-wrap: anywhere;
+	font-size: 0.875em;
+	font-weight: 600;
+	line-height: 1.25;
+}
+
+/* A shape is a filled box around the icon and the name. */
+.uniblocks-share-buttons:not(.uniblocks-share-buttons--none) .uniblocks-share-buttons__link {
+	padding: 0.625em;
+	background: var(--uniblocks-share-buttons-bg, var(--uniblocks-share-buttons-network, #475569));
+}
+
+.uniblocks-share-buttons:not(.uniblocks-share-buttons--none) :is(.uniblocks-share-buttons__icon, .uniblocks-share-buttons__label) {
+	color: var(--uniblocks-share-buttons-color, #fff);
+}
+
+.uniblocks-share-buttons--circle .uniblocks-share-buttons__link {
+	border-radius: 999px;
+}
+
+.uniblocks-share-buttons--rounded .uniblocks-share-buttons__link {
+	border-radius: var(--uniblocks-radius, 0.25em);
+}

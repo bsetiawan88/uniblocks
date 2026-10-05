@@ -1,0 +1,42 @@
+{
+	"name": "badge",
+	"title": "Badge",
+	"description": "Short label that marks a status or a category.",
+	"category": "content",
+	"icon": "badge-check",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"features": ["entrance", "tooltip", "sticky", "visibility"],
+	"properties": {
+		"label": { "type": "text", "label": "Label", "default": "New" },
+		"icon": { "type": "icon", "label": "Icon", "default": "" },
+		"link": { "type": "link", "label": "Link" },
+		"variant": {
+			"type": "select",
+			"label": "Variant",
+			"options": { "neutral": "Neutral", "info": "Info", "success": "Success", "warning": "Warning", "danger": "Danger" },
+			"default": "neutral"
+		},
+		"shape": {
+			"type": "select",
+			"label": "Shape",
+			"options": { "pill": "Pill", "rounded": "Rounded", "square": "Square" },
+			"default": "pill"
+		},
+		"size": {
+			"type": "select",
+			"label": "Size",
+			"options": { "small": "Small", "medium": "Medium", "large": "Large" },
+			"default": "medium"
+		},
+		"alignment": {
+			"type": "select",
+			"label": "Alignment",
+			"options": { "left": "Left", "center": "Center", "right": "Right" },
+			"default": "left"
+		},
+		"backgroundColor": { "type": "color", "label": "Background color", "default": "", "cssVar": "--uniblocks-badge-bg" },
+		"textColor": { "type": "color", "label": "Text color", "default": "", "cssVar": "--uniblocks-badge-color" }
+	}
+}

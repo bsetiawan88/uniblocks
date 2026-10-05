@@ -1,0 +1,24 @@
+/* Inline SVG: the width and colour come from the style properties; currentColor in the SVG follows the colour. */
+.uniblocks-inline-svg {
+	display: flex;
+	color: var(--uniblocks-inline-svg-color, inherit);
+}
+
+.uniblocks-inline-svg--center {
+	justify-content: center;
+}
+
+.uniblocks-inline-svg--right {
+	justify-content: flex-end;
+}
+
+.uniblocks-inline-svg > svg {
+	width: var(--uniblocks-inline-svg-width, auto);
+	max-width: 100%;
+	height: auto;
+}
+
+/* An SVG without its own width attribute (the default disc among them) is 48 px wide until a width is set, not the full column. */
+.uniblocks-inline-svg > svg:not([width]) {
+	width: var(--uniblocks-inline-svg-width, 48px);
+}

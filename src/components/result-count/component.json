@@ -1,0 +1,19 @@
+{
+	"name": "result-count",
+	"title": "Result Count",
+	"description": "WooCommerce's result count of the current product archive, such as Showing 1 to 12 of 40 results. Prints nothing elsewhere.",
+	"category": "store",
+	"plugin": "woocommerce",
+	"icon": "list-ordered",
+	"schemaVersion": 1,
+	"version": "1.0.0",
+	"builders": ["gutenberg", "elementor", "beaver"],
+	"properties": {
+		"alignment": {
+			"type": "select",
+			"label": "Alignment",
+			"options": { "start": "Start", "end": "End" },
+			"default": "start"
+		}
+	}
+}
